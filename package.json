@@ -2,7 +2,6 @@
   "name": "teimmo",
   "version": "0.7.7",
   "description": "TeImMo - The Immortal Moon: durable business context, chat skills and verified delivery loops",
-  "private": true,
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -56,5 +55,17 @@
   "bugs": {
     "url": "https://github.com/VinhTimoon/TeImMo/issues"
   },
-  "homepage": "https://github.com/VinhTimoon/TeImMo#readme"
+  "homepage": "https://github.com/VinhTimoon/TeImMo#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "harness",
+    "spec-driven-development",
+    "codex",
+    "antigravity"
+  ]
 }

@@ -6,8 +6,8 @@ const git=spawnSync('git',['ls-files','--cached','--others','--exclude-standard'
 if(git.status!==0)throw new Error(git.stderr);
 const files=[...new Set(git.stdout.split('\0').filter(Boolean))], candidates=new Set(files),errors=[];
 for(const required of ['LICENSE','NOTICE','README.md','CONTRIBUTING.md','SECURITY.md','CHANGELOG.md'])if(!candidates.has(required))errors.push('Missing publication file: '+required);
-const banned=/^(?:\.harness|\.cache|node_modules|reports|examples)\/|(?:^|\/)\.env(?:\.|$)|\.(?:pem|key|tgz|zip|log)$/i;
-const secret=/(?:gh[pousr]_[A-Za-z0-9]{30,}|sk-(?:proj-)?[A-Za-z0-9_-]{40,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)/;
+const banned=/^(?:\.harness|\.cache|node_modules|reports|examples)\/|(?:^|\/)\.env(?:\.|$)|(?:^|\/)\.npmrc$|\.(?:pem|key|tgz|zip|log)$/i;
+const secret=/(?:gh[pousr]_[A-Za-z0-9]{30,}|npm_[A-Za-z0-9]{30,}|sk-(?:proj-)?[A-Za-z0-9_-]{40,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)/;
 for(const file of files){
  if(banned.test(file))errors.push('Private/generated publication candidate: '+file);
  const absolute=path.join(root,file);

@@ -7,12 +7,26 @@ const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const cli=path.resolve(process.argv[2]||path.join(root,'.cache/package-smoke-v07/node_modules/teimmo/cli.mjs'));
 const cwd=fs.mkdtempSync(path.join(root,'.cache/packaged-e2e-'));
 try {
+for(const name of ['teimmo','sddh']){
+ const shim=path.join(path.dirname(path.dirname(cli)),'.bin',name+(process.platform==='win32'?'.cmd':''));
+ let result;
+ if(process.platform==='win32'){
+  const script="& '"+shim.replaceAll("'","''")+"' --help; exit $LASTEXITCODE";
+  result=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(script,'utf16le').toString('base64')],{encoding:'utf8',timeout:15000,windowsHide:true});
+ }else result=spawnSync(shim,['--help'],{encoding:'utf8',timeout:15000});
+ assert.equal(result.status,0,result.error?.message||result.stderr);assert.match(result.stdout,/TeImMo/);
+}
 assert.equal(spawnSync('git',['init','-q'],{cwd}).status,0);
 const run=(...args)=>{
  const result=spawnSync(process.execPath,[cli,...args],{cwd,encoding:'utf8',timeout:30000});
  assert.equal(result.status,0,result.stderr+'\n'+result.stdout);return result.stdout;
 };
 run('new','Packaged task delivery smoke test');
+const skills=JSON.parse(run('skills','install'));assert.equal(skills.installed.length,8);
+const manifest=JSON.parse(fs.readFileSync(path.join(cwd,'.harness/skills.json')));
+assert.equal(fs.realpathSync(manifest.cli),fs.realpathSync(cli));
+const bridge=spawnSync(process.execPath,[path.join(cwd,'.agents/skills/teimmo-resume/scripts/teimmo.mjs'),'context'],{cwd,encoding:'utf8',timeout:30000});
+assert.equal(bridge.status,0,bridge.stderr);assert.equal(JSON.parse(bridge.stdout).phase,'discussion');
 const config=JSON.parse(fs.readFileSync(path.join(cwd,'.harness/config.json')));
 config.adapters.fixture={command:process.execPath,args:[path.join(root,'tests/fixture-agent.mjs'),'{promptFile}']};
 config.agentTimeoutMs=10000;
