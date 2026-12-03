@@ -2,6 +2,7 @@
 
 ## 0.7.7 — experimental, unpublished
 
+- Initial public CI exposed path aliases: compare Git-root filesystem identity on Windows, and resolve the approval-crash injection target on macOS so the intended real process kill is exercised there too.
 - Make `status` a read-only inspection command: no lock acquisition, transaction recovery or report regeneration. Preserve freshness checks and active-lock visibility. This fixes a real `$teimmo-resume` failure in Codex's read-only sandbox.
 - Qualify the desktop-bundled Codex executable with an explicitly provisioned elevated Windows sandbox, using actual file edits and controller-side tests. Qualification is specific to the tested host/CLI; no sandbox bypass or global setting changes.
 - Verify all eight project skills through Codex app-server and Antigravity ACP registries. Document CLI skill invocation separately from unverified desktop menu rendering; use Hydrogen for new Antigravity live tests.

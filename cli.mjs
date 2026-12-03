@@ -600,7 +600,13 @@ async function main() {
       assert(!fs.existsSync(stateFile), 'Already initialized');
       assert(args.join(' ').trim(), 'Provide an idea');
       const git = spawnSync('git', ['rev-parse','--show-toplevel'], { encoding: 'utf8' });
-      if (git.status === 0) assert(fs.realpathSync(git.stdout.trim()).toLowerCase() === fs.realpathSync(root).toLowerCase(), 'Run at Git root');
+      if (git.status === 0) {
+        // Windows short names and macOS /var aliases can name the same directory
+        // differently. Compare filesystem identity, not a spelling of the path.
+        const gitRoot=fs.statSync(git.stdout.trim(),{bigint:true}),cwd=fs.statSync(root,{bigint:true});
+        assert(gitRoot.ino!==0n&&cwd.ino!==0n,'Cannot identify Git root on this filesystem');
+        assert(gitRoot.dev===cwd.dev&&gitRoot.ino===cwd.ino,'Run at Git root');
+      }
       else assert(spawnSync('git', ['init','-q']).status === 0, 'Git init failed');
       assert(!fs.existsSync(spec), 'Existing harness-spec folder found; preserve it and use an empty workspace for new initialization');
       write(path.join(home, '.gitignore'), '*\n');
