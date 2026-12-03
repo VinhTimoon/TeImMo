@@ -1,0 +1,34 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {spawnSync} from 'node:child_process';
+const target=path.resolve(process.argv[2] || path.join(import.meta.dirname, '..'));
+const {startDashboard}=await import(pathToFileURL(path.join(target,'dashboard.mjs')));
+const {buildStatus}=await import(pathToFileURL(path.join(target,'dashboard-state.mjs')));
+const {snapshot}=await import(pathToFileURL(path.join(target,'artifacts.mjs')));
+const {environmentFingerprint}=await import(pathToFileURL(path.join(target,'evidence.mjs')));
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'teimmo-independent-'));
+const results=[];let app;
+const check=async(name,fn)=>{try{await fn();results.push({name,status:'passed'});}catch(e){results.push({name,status:'failed',error:e.message});}};
+try{
+ spawnSync('git',['init','-q'],{cwd:root});fs.mkdirSync(path.join(root,'.harness'));fs.writeFileSync(path.join(root,'.gitignore'),'.harness/\n');fs.writeFileSync(path.join(root,'code.txt'),'original');
+ const cfg={routes:{},adapters:{secret:'DO-NOT-EXPOSE'}};
+ const state={title:'Independent project',phase:'complete',status:'PASS',agent:'codex',model:'independent',history:[],taskRuns:[],checks:[],evidenceVersion:1,sourceHash:snapshot(root),environmentHash:environmentFingerprint(root,cfg)};
+ const save=()=>{fs.writeFileSync(path.join(root,'.harness/state.json'),JSON.stringify(state));fs.writeFileSync(path.join(root,'.harness/config.json'),JSON.stringify(cfg));};save();
+ app=await startDashboard(root);
+ const status=()=>fetch(app.url+'/api/status');
+ await check('fresh evidence is PASS',async()=>assert.equal((await (await status()).json()).status,'PASS'));
+ await check('100 independent source mutations all invalidate evidence',async()=>{for(let i=0;i<100;i++){fs.writeFileSync(path.join(root,'code.txt'),'mutation-'+i);assert.equal(buildStatus(root).status,'STALE');}fs.writeFileSync(path.join(root,'code.txt'),'original');});
+ await check('corrupt config never leaks path or raw error',async()=>{fs.writeFileSync(path.join(root,'.harness/config.json'),'{');const r=await status();assert.equal(r.status,503);assert.doesNotMatch(await r.text(),/\.json|SyntaxError|independent-/);save();});
+ await check('oversized config is rejected before successful serving',async()=>{fs.writeFileSync(path.join(root,'.harness/config.json'),' '.repeat(2*1024*1024+1));assert.equal((await status()).status,503);save();});
+ await check('symlinked state directory cannot expose another run',async()=>{const original=path.join(root,'.harness'),moved=path.join(root,'.harness-backup');fs.renameSync(original,moved);fs.symlinkSync(moved,original,'junction');try{assert.equal((await status()).status,503);}finally{fs.unlinkSync(original);fs.renameSync(moved,original);}});
+ await check('foreign and null origins cannot read dashboard',async()=>{for(const origin of ['null','https://evil.invalid','http://localhost:1234',app.url+'.evil.invalid'])assert.equal((await fetch(app.url+'/api/status',{headers:{Origin:origin}})).status,403);});
+ await check('all mutation methods refuse writes',async()=>{const before=fs.readFileSync(path.join(root,'.harness/state.json'));for(const method of ['POST','PUT','DELETE','PATCH'])assert.equal((await fetch(app.url+'/api/status',{method})).status,405);assert.deepEqual(fs.readFileSync(path.join(root,'.harness/state.json')),before);});
+ await check('nested extension keys never escape allowlisted status',async()=>{state.taskRuns=[{id:'T-01',status:'accepted',criteria:['AC-01'],secret:'DO-NOT-EXPOSE'}];state.history=[{at:'today',stage:'repair',status:'FAIL',detail:'DO-NOT-EXPOSE'}];state.checks=[{id:'test',code:1,log:'DO-NOT-EXPOSE',evidence:{valid:false,tests:[{id:'x',name:'case',status:'failed',private:'DO-NOT-EXPOSE'}]}}];save();assert.doesNotMatch(JSON.stringify(await (await status()).json()),/DO-NOT-EXPOSE/);});
+ await check('HTML escapes every displayed user-controlled field',async()=>{const attack='<img src=x onerror=alert(1)>';state.title=attack;state.taskRuns[0].id=attack;state.checks[0].evidence.tests[0].name=attack;state.history[0].stage=attack;save();const r=await fetch(app.url);assert.doesNotMatch(await r.text(),/<img src=x/);});
+ await check('manual refresh survives script-blocking CSP',async()=>{const r=await fetch(app.url);assert.match(r.headers.get('content-security-policy'),/script-src 'none'|default-src 'none'/);const html=await r.text();assert.doesNotMatch(html,/<script\b|<[^>]+\son\w+\s*=/i);assert.match(html,/<(?:a|button)\b[^>]*(?:href|type)=["'][^"']*["'][^>]*>[^<]*(?:Refresh|refresh|Làm mới)/);});
+}finally{if(app)await app.close();fs.rmSync(root,{recursive:true,force:true});}
+console.log(JSON.stringify({target,oracle:'Independent supervisor-authored tests, never provided to implementation agent',results},null,2));
+if(results.some(r=>r.status!=='passed'))process.exitCode=1;
