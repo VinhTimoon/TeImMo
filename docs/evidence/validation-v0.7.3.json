@@ -1,0 +1,9 @@
+{
+  "version": "0.7.3",
+  "status": "Intermediate discovery run deliberately paused; not an acceptance benchmark",
+  "agentCalls": 3,
+  "skillProbes": "Codex and Antigravity CLI read installed resume skills and used file fallback; native host menus and live bridge execution remain unverified",
+  "frozenBenchmark": true,
+  "globalInstalled": false,
+  "published": false
+}

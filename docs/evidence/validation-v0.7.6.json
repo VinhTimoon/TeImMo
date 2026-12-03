@@ -1,0 +1,2934 @@
+{
+  "version": "0.7.6",
+  "date": "2026-12-04",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "status": "Experimental local supervised build; fixed-package greenfield benchmark complete/PASS",
+  "controller": {
+    "passed": 120,
+    "failed": 0,
+    "recoveryCases": 11,
+    "actualProcessKillCases": 10,
+    "planningRecoveryCases": 11
+  },
+  "packageSmoke": {
+    "verdict": "PASS",
+    "tasks": 2,
+    "dashboard": "PASS",
+    "provider": "deterministic fixture; not a live provider test",
+    "finalRecheck": "PASS after final validation/README files were added"
+  },
+  "dashboardOracle": {
+    "passed": 10,
+    "failed": 0
+  },
+  "greenfield": {
+    "workload": "Synthetic shared-room booking service, Node.js HTTP JSON, one process, atomic JSON storage",
+    "sameRequesterFacts": true,
+    "baseline": {
+      "variant": "072",
+      "version": "0.7.2",
+      "frozenArchiveSha256": "c003dcddf2cae787326a232f560657d2c5969498d3af805a9fa8e6ae19922bbc",
+      "frozenFileCount": 483,
+      "frozenUnchanged": true,
+      "status": "BLOCKED",
+      "phase": "tasks",
+      "agentCalls": 8,
+      "agentMs": 312967,
+      "normalCompletedActions": 1,
+      "technicalInterventions": [],
+      "automaticInvalidResponses": 4,
+      "budgetStops": 0,
+      "events": [
+        {
+          "at": "2026-12-03T15:04:19.043Z",
+          "stage": "domain",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": null
+        },
+        {
+          "at": "2026-12-03T15:04:19.116Z",
+          "stage": "routing",
+          "status": "CHANGED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:04:19.896Z",
+          "stage": "discussion",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T15:04:49.598Z",
+          "stage": "discussion",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T15:04:49.604Z",
+          "stage": "discussion",
+          "status": "WAITING_INPUT",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:05:30.715Z",
+          "stage": "discussion",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T15:06:07.008Z",
+          "stage": "discussion",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T15:06:07.048Z",
+          "stage": "requirements",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:07:24.263Z",
+          "stage": "requirements",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:07:24.316Z",
+          "stage": "design",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:09:10.865Z",
+          "stage": "design",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:09:10.924Z",
+          "stage": "tasks",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:09:28.025Z",
+          "stage": "tasks",
+          "status": "INVALID_RESPONSE",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:09:28.029Z",
+          "stage": "tasks",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:09:42.971Z",
+          "stage": "tasks",
+          "status": "INVALID_RESPONSE",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:09:42.976Z",
+          "stage": "tasks",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:09:59.477Z",
+          "stage": "tasks",
+          "status": "INVALID_RESPONSE",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:09:59.480Z",
+          "stage": "tasks",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:10:14.388Z",
+          "stage": "tasks",
+          "status": "INVALID_RESPONSE",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T15:10:14.391Z",
+          "stage": "tasks",
+          "status": "BLOCKED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        }
+      ],
+      "normalFailedActions": [
+        {
+          "kind": "normal-answer",
+          "exit": 1,
+          "state": {
+            "phase": "tasks",
+            "status": "BLOCKED",
+            "calls": 8
+          }
+        }
+      ],
+      "normalActions": [
+        {
+          "kind": "normal",
+          "exit": 0,
+          "state": {
+            "phase": "discussion",
+            "status": "WAITING_INPUT",
+            "calls": 1
+          }
+        },
+        {
+          "kind": "normal-answer",
+          "exit": 1,
+          "state": {
+            "phase": "tasks",
+            "status": "BLOCKED",
+            "calls": 8
+          }
+        }
+      ],
+      "assistedResumeActions": 0,
+      "supervisorArtifactEdits": 0,
+      "setupNotes": [
+        {
+          "at": "2026-12-03T15:04:18.521Z",
+          "type": "setup-correction",
+          "reason": "Benchmark driver omitted nested git init; no harness project existed and no provider invoked; corrected driver before benchmark execution",
+          "count": 1,
+          "affectsHarness": false
+        }
+      ]
+    },
+    "otherFailedAttempts": [
+      {
+        "variant": "074",
+        "version": "0.7.4",
+        "frozenArchiveSha256": "01d10f2a1cc8a41713a21d914a589eb89431584bed6a1dccf23826b9a600f3d4",
+        "frozenFileCount": 485,
+        "frozenUnchanged": true,
+        "status": "BLOCKED",
+        "phase": "analysis",
+        "agentCalls": 7,
+        "agentMs": 835719,
+        "normalCompletedActions": 1,
+        "technicalInterventions": [],
+        "automaticInvalidResponses": 0,
+        "budgetStops": 0,
+        "events": [
+          {
+            "at": "2026-12-03T15:12:03.985Z",
+            "stage": "domain",
+            "status": "RECORDED",
+            "agent": "codex",
+            "model": null
+          },
+          {
+            "at": "2026-12-03T15:12:04.056Z",
+            "stage": "routing",
+            "status": "CHANGED",
+            "agent": "codex",
+            "model": "gpt-5.6-sol"
+          },
+          {
+            "at": "2026-12-03T15:12:04.787Z",
+            "stage": "discussion",
+            "status": "RUNNING",
+            "agent": "antigravity",
+            "model": "gemini-4-carbon-low"
+          },
+          {
+            "at": "2026-12-03T15:12:55.834Z",
+            "stage": "discussion",
+            "status": "RECORDED",
+            "agent": "antigravity",
+            "model": "gemini-4-carbon-low"
+          },
+          {
+            "at": "2026-12-03T15:12:55.839Z",
+            "stage": "discussion",
+            "status": "WAITING_INPUT",
+            "agent": "codex",
+            "model": "gpt-5.6-sol"
+          },
+          {
+            "at": "2026-12-03T15:13:17.891Z",
+            "stage": "discussion",
+            "status": "RUNNING",
+            "agent": "antigravity",
+            "model": "gemini-4-carbon-low"
+          },
+          {
+            "at": "2026-12-03T15:14:51.087Z",
+            "stage": "discussion",
+            "status": "RECORDED",
+            "agent": "antigravity",
+            "model": "gemini-4-carbon-low"
+          },
+          {
+            "at": "2026-12-03T15:14:51.138Z",
+            "stage": "requirements",
+            "status": "RUNNING",
+            "agent": "codex",
+            "model": "gpt-5.6-sol"
+          },
+          {
+            "at": "2026-12-03T15:17:10.921Z",
+            "stage": "requirements",
+            "status": "RECORDED",
+            "agent": "codex",
+            "model": "gpt-5.6-sol"
+          },
+          {
+            "at": "2026-12-03T15:17:10.960Z",
+            "stage": "design",
+            "status": "RUNNING",
+            "agent": "codex",
+            "model": "gpt-5.6-sol"
+          },
+          {
+            "at": "2026-12-03T15:19:27.314Z",
+            "stage": "design",
+            "status": "RECORDED",
+            "agent": "codex",
+            "model": "gpt-5.6-sol"
+          },
+          {
+            "at": "2026-12-03T15:19:27.352Z",
+            "stage": "tasks",
+            "status": "RUNNING",
+            "agent": "codex",
+            "model": "gpt-5.6-sol"
+          },
+          {
+            "at": "2026-12-03T15:22:57.668Z",
+            "stage": "tasks",
+            "status": "RECORDED",
+            "agent": "codex",
+            "model": "gpt-5.6-sol"
+          },
+          {
+            "at": "2026-12-03T15:22:57.715Z",
+            "stage": "analysis",
+            "status": "RUNNING",
+            "agent": "antigravity",
+            "model": "gemini-4-carbon-low"
+          },
+          {
+            "at": "2026-12-03T15:24:20.710Z",
+            "stage": "analysis",
+            "status": "CONTEXT_LOADED",
+            "agent": "antigravity",
+            "model": "gemini-4-carbon-low"
+          },
+          {
+            "at": "2026-12-03T15:24:20.714Z",
+            "stage": "analysis",
+            "status": "RUNNING",
+            "agent": "antigravity",
+            "model": "gemini-4-carbon-low"
+          },
+          {
+            "at": "2026-12-03T15:26:22.774Z",
+            "stage": "analysis",
+            "status": "BLOCKED",
+            "agent": "codex",
+            "model": "gpt-5.6-sol"
+          }
+        ],
+        "normalFailedActions": [
+          {
+            "kind": "normal-answer",
+            "exit": 1,
+            "state": {
+              "phase": "analysis",
+              "status": "BLOCKED",
+              "calls": 7
+            }
+          }
+        ],
+        "normalActions": [
+          {
+            "kind": "normal",
+            "exit": 0,
+            "state": {
+              "phase": "discussion",
+              "status": "WAITING_INPUT",
+              "calls": 1
+            }
+          },
+          {
+            "kind": "normal-answer",
+            "exit": 1,
+            "state": {
+              "phase": "analysis",
+              "status": "BLOCKED",
+              "calls": 7
+            }
+          }
+        ],
+        "assistedResumeActions": 0,
+        "supervisorArtifactEdits": 0,
+        "setupNotes": []
+      }
+    ],
+    "candidate": {
+      "variant": "076",
+      "version": "0.7.6",
+      "frozenArchiveSha256": "648779450b8d103b5cf6b0ccbfadf8e4d0884808c0f7009b9380cd4495706e2a",
+      "frozenFileCount": 489,
+      "frozenUnchanged": true,
+      "status": "PASS",
+      "phase": "complete",
+      "agentCalls": 42,
+      "agentMs": 2349485,
+      "normalCompletedActions": 2,
+      "technicalInterventions": [
+        {
+          "at": "2026-12-03T16:17:50.327Z",
+          "reason": "Initial Antigravity CLI discussion returned authentication failed or timed out with zero token usage; another Antigravity review later succeeded",
+          "action": "Explicit one-time retry after other project execution completed; no login/token changes, source edits, provider/model switch or budget changes"
+        },
+        {
+          "at": "2026-12-03T16:36:32.317Z",
+          "reason": "Codex tasks correction failed HTTP401 missing bearer; read-only login status now reports ChatGPT login",
+          "action": "Explicit resume same controller/provider/model/config; no credential changes or artifact edits"
+        },
+        {
+          "at": "2026-12-03T16:55:51.218Z",
+          "reason": "Five bounded product attempts ended without converging on the same header assertion",
+          "action": "Supervisor reproduced on isolated copy and supplied the verified listener-order diagnosis through a focused context note; no product, assertion or contract edits"
+        }
+      ],
+      "automaticInvalidResponses": 0,
+      "budgetStops": 2,
+      "events": [
+        {
+          "at": "2026-12-03T16:15:17.903Z",
+          "stage": "domain",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": null
+        },
+        {
+          "at": "2026-12-03T16:15:17.979Z",
+          "stage": "routing",
+          "status": "CHANGED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:15:25.547Z",
+          "stage": "discussion",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:16:26.042Z",
+          "stage": "discussion",
+          "status": "BLOCKED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:18:00.952Z",
+          "stage": "discussion",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:19:04.777Z",
+          "stage": "discussion",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:19:04.781Z",
+          "stage": "discussion",
+          "status": "WAITING_INPUT",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:19:17.597Z",
+          "stage": "discussion",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:21:13.049Z",
+          "stage": "discussion",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:21:13.096Z",
+          "stage": "requirements",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:22:53.314Z",
+          "stage": "requirements",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:22:53.348Z",
+          "stage": "design",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:24:29.433Z",
+          "stage": "design",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:24:29.481Z",
+          "stage": "tasks",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:28:35.257Z",
+          "stage": "tasks",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:28:35.298Z",
+          "stage": "analysis",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:30:35.452Z",
+          "stage": "analysis",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:30:35.465Z",
+          "stage": "analysis",
+          "status": "PLANNING_REPAIR",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:30:35.514Z",
+          "stage": "tasks",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:31:11.587Z",
+          "stage": "tasks",
+          "status": "BLOCKED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:36:32.791Z",
+          "stage": "tasks",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:38:32.244Z",
+          "stage": "tasks",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:38:32.301Z",
+          "stage": "analysis",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:39:59.609Z",
+          "stage": "analysis",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:39:59.630Z",
+          "stage": "analysis",
+          "status": "PLANNING_REPAIR",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:39:59.683Z",
+          "stage": "analysis",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:42:16.937Z",
+          "stage": "analysis",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:42:16.967Z",
+          "stage": "plan",
+          "status": "WAITING_APPROVAL",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:43:50.598Z",
+          "stage": "baseline",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:43:51.713Z",
+          "stage": "baseline",
+          "status": "FAIL",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:43:51.725Z",
+          "stage": "plan",
+          "status": "APPROVED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:43:58.979Z",
+          "stage": "implementation",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:46:01.204Z",
+          "stage": "implementation",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:46:01.253Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:46:01.679Z",
+          "stage": "verification",
+          "status": "FAIL",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:46:01.932Z",
+          "stage": "repair",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:47:33.487Z",
+          "stage": "repair",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:47:33.512Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:47:33.844Z",
+          "stage": "verification",
+          "status": "PASS",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:47:33.937Z",
+          "stage": "review-spec",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:47:45.176Z",
+          "stage": "review-spec",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:47:45.327Z",
+          "stage": "review-quality",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:48:02.941Z",
+          "stage": "review-quality",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:48:03.006Z",
+          "stage": "review-quality",
+          "status": "FAIL",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:48:03.180Z",
+          "stage": "repair",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:49:09.753Z",
+          "stage": "repair",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:49:09.776Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:49:10.106Z",
+          "stage": "verification",
+          "status": "FAIL",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:49:10.264Z",
+          "stage": "repair",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:50:37.985Z",
+          "stage": "repair",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:50:38.010Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:50:38.354Z",
+          "stage": "verification",
+          "status": "FAIL",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:50:38.526Z",
+          "stage": "repair",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:51:52.071Z",
+          "stage": "repair",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:51:52.097Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:51:52.451Z",
+          "stage": "verification",
+          "status": "FAIL",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:51:52.515Z",
+          "stage": "loop",
+          "status": "BUDGET_EXHAUSTED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:55:51.502Z",
+          "stage": "repair",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:56:52.393Z",
+          "stage": "repair",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:56:52.433Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:56:52.788Z",
+          "stage": "verification",
+          "status": "PASS",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:56:52.904Z",
+          "stage": "review-spec",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:57:08.761Z",
+          "stage": "review-spec",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:57:08.919Z",
+          "stage": "review-quality",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:57:25.084Z",
+          "stage": "review-quality",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:57:25.160Z",
+          "stage": "review-quality",
+          "status": "FAIL",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:57:25.327Z",
+          "stage": "repair",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:58:28.482Z",
+          "stage": "repair",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:58:28.527Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:58:28.872Z",
+          "stage": "verification",
+          "status": "PASS",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:58:28.998Z",
+          "stage": "review-spec",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:58:42.632Z",
+          "stage": "review-spec",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:58:42.844Z",
+          "stage": "review-quality",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:58:54.435Z",
+          "stage": "review-quality",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T16:58:54.559Z",
+          "stage": "task",
+          "status": "ACCEPTED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T16:58:54.668Z",
+          "stage": "implementation",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:00:23.823Z",
+          "stage": "implementation",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:00:23.858Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:00:24.633Z",
+          "stage": "verification",
+          "status": "PASS",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:00:24.751Z",
+          "stage": "review-spec",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:00:35.128Z",
+          "stage": "review-spec",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:00:35.366Z",
+          "stage": "review-quality",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:00:48.375Z",
+          "stage": "review-quality",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:00:48.522Z",
+          "stage": "task",
+          "status": "ACCEPTED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:00:48.671Z",
+          "stage": "implementation",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:01:23.997Z",
+          "stage": "implementation",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:01:24.042Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:01:24.423Z",
+          "stage": "verification",
+          "status": "PASS",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:01:24.579Z",
+          "stage": "review-spec",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:01:37.434Z",
+          "stage": "review-spec",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:01:37.603Z",
+          "stage": "review-quality",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:01:51.936Z",
+          "stage": "review-quality",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:01:52.033Z",
+          "stage": "review-quality",
+          "status": "FAIL",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:01:52.222Z",
+          "stage": "repair",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:02:04.810Z",
+          "stage": "repair",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:02:04.853Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:02:05.235Z",
+          "stage": "verification",
+          "status": "PASS",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:02:05.370Z",
+          "stage": "review-spec",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:02:20.967Z",
+          "stage": "review-spec",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:02:21.039Z",
+          "stage": "review-spec",
+          "status": "FAIL",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:02:21.108Z",
+          "stage": "loop",
+          "status": "BUDGET_EXHAUSTED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:03:18.623Z",
+          "stage": "repair",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:04:52.719Z",
+          "stage": "repair",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:04:52.750Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:04:53.306Z",
+          "stage": "verification",
+          "status": "PASS",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:04:53.440Z",
+          "stage": "review-spec",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:05:04.928Z",
+          "stage": "review-spec",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:05:05.115Z",
+          "stage": "review-quality",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:05:16.069Z",
+          "stage": "review-quality",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:05:16.261Z",
+          "stage": "task",
+          "status": "ACCEPTED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:05:16.416Z",
+          "stage": "implementation",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:05:32.267Z",
+          "stage": "implementation",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:05:32.308Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:05:32.870Z",
+          "stage": "verification",
+          "status": "PASS",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:05:32.991Z",
+          "stage": "review-spec",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:05:53.220Z",
+          "stage": "review-spec",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:05:53.279Z",
+          "stage": "review-spec",
+          "status": "FAIL",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:05:53.446Z",
+          "stage": "repair",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:07:37.175Z",
+          "stage": "repair",
+          "status": "RECORDED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:07:37.215Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:07:37.970Z",
+          "stage": "verification",
+          "status": "PASS",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:07:38.086Z",
+          "stage": "review-spec",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:07:49.702Z",
+          "stage": "review-spec",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:07:49.875Z",
+          "stage": "review-quality",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:08:01.709Z",
+          "stage": "review-quality",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:08:01.846Z",
+          "stage": "task",
+          "status": "ACCEPTED",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:08:01.880Z",
+          "stage": "verification",
+          "status": "RUNNING",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:08:03.777Z",
+          "stage": "verification",
+          "status": "PASS",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        },
+        {
+          "at": "2026-12-03T17:08:03.855Z",
+          "stage": "review-spec",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:08:15.060Z",
+          "stage": "review-spec",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:08:15.146Z",
+          "stage": "review-quality",
+          "status": "RUNNING",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:08:37.001Z",
+          "stage": "review-quality",
+          "status": "RECORDED",
+          "agent": "antigravity",
+          "model": "gemini-4-carbon-low"
+        },
+        {
+          "at": "2026-12-03T17:08:37.125Z",
+          "stage": "acceptance",
+          "status": "PASS",
+          "agent": "codex",
+          "model": "gpt-5.6-sol"
+        }
+      ],
+      "normalFailedActions": [
+        {
+          "kind": "normal",
+          "exit": 1,
+          "state": {
+            "phase": "discussion",
+            "status": "BLOCKED",
+            "calls": 1
+          }
+        },
+        {
+          "kind": "normal-answer",
+          "exit": 1,
+          "state": {
+            "phase": "tasks",
+            "status": "BLOCKED",
+            "calls": 8
+          }
+        },
+        {
+          "kind": "normal-run",
+          "exit": 1,
+          "state": {
+            "phase": "repair",
+            "status": "BUDGET_EXHAUSTED",
+            "calls": 18
+          }
+        }
+      ],
+      "normalActions": [
+        {
+          "kind": "normal",
+          "exit": 1,
+          "state": {
+            "phase": "discussion",
+            "status": "BLOCKED",
+            "calls": 1
+          }
+        },
+        {
+          "kind": "normal-answer",
+          "exit": 1,
+          "state": {
+            "phase": "tasks",
+            "status": "BLOCKED",
+            "calls": 8
+          }
+        },
+        {
+          "kind": "normal-approval",
+          "exit": 0,
+          "state": {
+            "phase": "implementation",
+            "status": "APPROVED",
+            "calls": 11
+          }
+        },
+        {
+          "kind": "normal-run",
+          "exit": 1,
+          "state": {
+            "phase": "repair",
+            "status": "BUDGET_EXHAUSTED",
+            "calls": 18
+          }
+        },
+        {
+          "kind": "normal-budget-resume",
+          "exit": 0,
+          "state": {
+            "phase": "complete",
+            "status": "PASS",
+            "calls": 42
+          }
+        }
+      ],
+      "assistedResumeActions": 3,
+      "supervisorArtifactEdits": 1,
+      "setupNotes": [],
+      "sourceHash": "babcf0c52068f5d10b20e237f284fa4a1d8775a25df43f673d6e9511f79cb5c6",
+      "approvedTestsHash": "dddcb2b4956f90dd3c99c1cb7aa1cea7f4442c8067fa9b6638ffcb8bda84f6cc",
+      "taskAcceptances": [
+        {
+          "id": "T-01",
+          "status": "accepted",
+          "count": 1
+        },
+        {
+          "id": "T-02",
+          "status": "accepted",
+          "count": 1
+        },
+        {
+          "id": "T-03",
+          "status": "accepted",
+          "count": 1
+        },
+        {
+          "id": "T-04",
+          "status": "accepted",
+          "count": 1
+        }
+      ],
+      "checks": [
+        {
+          "id": "check-1",
+          "code": 0,
+          "valid": true,
+          "namedTests": 4
+        },
+        {
+          "id": "check-2",
+          "code": 0,
+          "valid": true,
+          "namedTests": 3
+        },
+        {
+          "id": "check-3",
+          "code": 0,
+          "valid": true,
+          "namedTests": 3
+        },
+        {
+          "id": "check-4",
+          "code": 0,
+          "valid": true,
+          "namedTests": 4
+        },
+        {
+          "id": "check-5",
+          "code": 0,
+          "valid": true,
+          "namedTests": 4
+        },
+        {
+          "id": "regression-1",
+          "code": 0,
+          "valid": true,
+          "namedTests": 1
+        },
+        {
+          "id": "regression-2",
+          "code": 0,
+          "valid": true,
+          "namedTests": 2
+        }
+      ],
+      "domain": {
+        "structuralReady": true,
+        "cases": 13,
+        "notice": "Structural coverage only; assertions and business completeness still require review"
+      },
+      "automaticPlanningCorrections": 2,
+      "contextLoads": 0,
+      "repairCalls": 9,
+      "agentCallsByProvider": {
+        "codex": 18,
+        "antigravity": 24
+      },
+      "originalLimits": {
+        "maxCallsPerRun": 20,
+        "maxRunMs": 2400000,
+        "agentTimeoutMs": 900000,
+        "repairTestTimeouts": true,
+        "maxAttempts": 5
+      },
+      "protocolAmendments": [],
+      "effectiveLimits": {
+        "agentTimeoutMs": 900000,
+        "maxCallsPerRun": 20,
+        "maxRunMs": 2400000,
+        "maxAttempts": 5
+      },
+      "providerTimeouts": 0,
+      "authenticationFailures": 2,
+      "postImplementationFailedVerifications": 4,
+      "reviewRejections": 5,
+      "additiveRegressions": [
+        {
+          "id": "regression-1",
+          "criteria": [
+            "AC-09"
+          ],
+          "files": [
+            "tests/oversized-idempotency.regression.mjs",
+            "tests/acceptance-helper.mjs"
+          ],
+          "evidence": {
+            "format": "node-tap",
+            "tests": [
+              {
+                "id": "regression-1",
+                "name": "oversized idempotent create replay is rejected without mutating committed state",
+                "criteria": [
+                  "AC-09"
+                ],
+                "cases": [
+                  "C-10"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "regression-2",
+          "criteria": [
+            "AC-14"
+          ],
+          "files": [
+            "tests/protocol-fallback.regression.mjs",
+            "tests/acceptance-helper.mjs"
+          ],
+          "evidence": {
+            "format": "node-tap",
+            "tests": [
+              {
+                "id": "regression-2a",
+                "name": "protocol fallback precedes endpoint member validation",
+                "criteria": [
+                  "AC-14"
+                ],
+                "cases": [
+                  "C-8"
+                ]
+              },
+              {
+                "id": "regression-2b",
+                "name": "oversized request bodies close the connection without mutation",
+                "criteria": [
+                  "AC-14"
+                ],
+                "cases": [
+                  "C-8"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "elapsedMs": 3191578
+    },
+    "independentOracle": {
+      "passed": 15,
+      "failed": 0,
+      "results": [
+        {
+          "name": "fixed rooms and empty state",
+          "pass": true
+        },
+        {
+          "name": "same room overlap rejected",
+          "pass": true
+        },
+        {
+          "name": "different rooms independent",
+          "pass": true
+        },
+        {
+          "name": "half-open adjacency allowed",
+          "pass": true
+        },
+        {
+          "name": "24 simultaneous conflicting creates have one winner",
+          "pass": true
+        },
+        {
+          "name": "foreign cancellation forbidden",
+          "pass": true
+        },
+        {
+          "name": "owner cancellation repeated and released slot reusable",
+          "pass": true
+        },
+        {
+          "name": "identical and conflicting keyed retries",
+          "pass": true
+        },
+        {
+          "name": "idempotency binding survives cancellation and process restart",
+          "pass": true
+        },
+        {
+          "name": "simultaneous identical keyed requests return one durable booking",
+          "pass": true
+        },
+        {
+          "name": "validation rejects invalid timestamps intervals members and rooms",
+          "pass": true
+        },
+        {
+          "name": "eight-hour boundary accepted",
+          "pass": true
+        },
+        {
+          "name": "acknowledged booking survives real subprocess restart",
+          "pass": true
+        },
+        {
+          "name": "fail closed without overwriting malformed JSON",
+          "pass": true
+        },
+        {
+          "name": "fail closed without overwriting invalid stored schema",
+          "pass": true
+        }
+      ]
+    },
+    "interventionMethod": "Routine requester answers, explicit approval and budget resumes are separate from technical rescue. Failed no-intervention runs are failures. Setup errors before calls are separate.",
+    "comparisonLimit": "The final run uses the same fixed code and requester facts, but any recorded protocol amendments change its operating budget. It is an assisted outcome, not an unassisted success under the original budget.",
+    "runtimeMatchesWorkingSource": {
+      "matched": true,
+      "files": 16,
+      "note": "Benchmark archive predates final evidence/README; runtime code and runner bytes are identical"
+    }
+  },
+  "skillProbes": {
+    "scope": "Actual read-only CLI sessions loading installed skill files; not native desktop/IDE menus or autocomplete",
+    "codex": {
+      "phase": "design",
+      "confirmedFacts": [
+        "Node.js 22+ HTTP JSON API",
+        "Fixed rooms Moon and Sun",
+        "Half-open UTC intervals, maximum 8 hours",
+        "Owner-only idempotent cancellation",
+        "Member-scoped idempotency across cancellation and restart",
+        "Atomic JSON persistence with fail-closed corruption handling"
+      ],
+      "skillFilesRead": [
+        ".agents/skills/teimmo-resume/SKILL.md",
+        ".agents/skills/teimmo-resume/references/runner.md",
+        ".agents/skills/teimmo-resume/references/domain.md"
+      ],
+      "liveContextCommandExecuted": false
+    },
+    "antigravity": {
+      "phase": "discussion",
+      "skillFilesRead": [
+        ".agents/skills/teimmo-resume/SKILL.md",
+        ".agents/skills/teimmo-resume/references/runner.md",
+        ".agents/skills/teimmo-resume/references/domain.md",
+        ".agents/skills/teimmo-resume/scripts/teimmo.mjs"
+      ],
+      "liveContextCommandExecuted": false
+    },
+    "limitations": [
+      "Agents used documented file fallback when live context command was unavailable",
+      "These probes ran during an intermediate discovery checkpoint, not final acceptance"
+    ]
+  },
+  "cleanup": {
+    "preserved": "Regression source, immutable harness snapshots, benchmark projects, ledgers and negative evidence",
+    "at": "2026-12-03T16:56:36.8871283Z",
+    "removedFixtureDirectories": 374,
+    "remainingInaccessible": [],
+    "thisPassRemoved": 62,
+    "remainingPackageSmokeDirectories": [
+      "release-check-mXKJRY",
+      "release-check-sotcQ4",
+      "release-check-TtJ0g7"
+    ],
+    "removedDiagnosticCopy": true,
+    "note": "374 generated fixture directories, package test workspaces and isolated diagnostic were cleaned. Three old sandbox-owned cache prefixes remain due filesystem/process-helper restrictions; excluded from source and package."
+  },
+  "development": {
+    "at": "2026-12-03T15:18:15.072Z",
+    "type": "external-development-summary",
+    "changes": [
+      "Recovery journal hashes plus whole-batch conflict preflight",
+      "Validated planning domain proposals",
+      "Greenfield concrete technical contract and missing-source response",
+      "Bounded protocol syntax retries preserving diagnostics",
+      "Technical planning correction with unanswered-question stop",
+      "Static frozen test dependency gate and task partition instructions"
+    ],
+    "snapshotsEdited": false,
+    "baselineTerminal": "BLOCKED",
+    "normalRequesterFactsIdentical": true,
+    "notes": [
+      "Root test expectation updated for more specific unsafe-path rejection; rejection behavior unchanged",
+      "Readonly resume probes were separate intermediate CLI sessions, not product-edit interventions",
+      "One initial benchmark-driver setup omission nested git init corrected before provider calls",
+      "0.7.4 preserved BLOCKED without manual metadata edit; 0.7.5 starts clean from same requester facts"
+    ]
+  },
+  "controlledFailureProbe": null,
+  "legacyFaultRecovery": {
+    "at": "2026-12-03T16:18:15.605Z",
+    "scope": "Separate controlled fault probe after greenfield acceptance; excluded from original greenfield call/intervention totals",
+    "intentionalFaultEdits": 1,
+    "unexpectedSupervisorRescues": 1,
+    "rescues": [
+      {
+        "at": "2026-12-03T16:14:52.727Z",
+        "type": "technical-intervention",
+        "scope": "Separate post-acceptance controlled failure probe; excluded from original greenfield total",
+        "reason": "0.7.5 halted on a hanging frozen test after intentional product fault",
+        "action": "Upgrade execution controller to frozen 0.7.6 and enable bounded test-timeout repair. Leave the injected product fault and original approved tests untouched; no repair hints sent.",
+        "controllerFrom": "0.7.5",
+        "controllerTo": "0.7.6",
+        "productAndTestsEdited": false
+      }
+    ],
+    "agentCalls": 3,
+    "agentMs": 39307,
+    "failedChecksObserved": true,
+    "codexRepairObserved": true,
+    "allChecksPassed": true,
+    "approvedContractAndOriginalTestsUnchanged": true,
+    "beforeSourceHash": "bef5bb8d2d32a4432cffbb991dea5885c26350df8289ca2ba52a7f02c898baea",
+    "afterSourceHash": "bef5bb8d2d32a4432cffbb991dea5885c26350df8289ca2ba52a7f02c898baea",
+    "sourceRestoredByteForByte": true,
+    "independentOracle": {
+      "passed": 15,
+      "failed": 0
+    },
+    "events": [
+      {
+        "stage": "verification",
+        "status": "RUNNING",
+        "agent": "codex"
+      },
+      {
+        "stage": "verification",
+        "status": "BLOCKED",
+        "agent": "codex"
+      },
+      {
+        "stage": "verification",
+        "status": "RUNNING",
+        "agent": "codex"
+      },
+      {
+        "stage": "verification",
+        "status": "FAIL",
+        "agent": "codex"
+      },
+      {
+        "stage": "repair",
+        "status": "RUNNING",
+        "agent": "codex"
+      },
+      {
+        "stage": "repair",
+        "status": "RECORDED",
+        "agent": "codex"
+      },
+      {
+        "stage": "verification",
+        "status": "RUNNING",
+        "agent": "codex"
+      },
+      {
+        "stage": "verification",
+        "status": "PASS",
+        "agent": "codex"
+      },
+      {
+        "stage": "review-spec",
+        "status": "RUNNING",
+        "agent": "antigravity"
+      },
+      {
+        "stage": "review-spec",
+        "status": "RECORDED",
+        "agent": "antigravity"
+      },
+      {
+        "stage": "review-quality",
+        "status": "RUNNING",
+        "agent": "antigravity"
+      },
+      {
+        "stage": "review-quality",
+        "status": "RECORDED",
+        "agent": "antigravity"
+      },
+      {
+        "stage": "acceptance",
+        "status": "PASS",
+        "agent": "codex"
+      }
+    ],
+    "status": "PASS",
+    "executionController": "0.7.6",
+    "priorAttempt": {
+      "status": "BLOCKED",
+      "phase": "verification",
+      "engineVersion": "0.7.5",
+      "injectedDefects": 1,
+      "automaticRepairObserved": false,
+      "reason": "Frozen acceptance check-4 leaks its initial HTTP server after an assertion fails before close; timed-out check is treated as execution BLOCKED, preventing repair",
+      "checks": [
+        {
+          "id": "check-1",
+          "code": 1,
+          "timedOut": false,
+          "error": null
+        },
+        {
+          "id": "check-2",
+          "code": 1,
+          "timedOut": false,
+          "error": null
+        },
+        {
+          "id": "check-3",
+          "code": 0,
+          "timedOut": false,
+          "error": null
+        },
+        {
+          "id": "check-4",
+          "code": 1,
+          "timedOut": true,
+          "error": null
+        },
+        {
+          "id": "check-5",
+          "code": 1,
+          "timedOut": false,
+          "error": null
+        },
+        {
+          "id": "check-6",
+          "code": 1,
+          "timedOut": false,
+          "error": null
+        },
+        {
+          "id": "check-7",
+          "code": 1,
+          "timedOut": false,
+          "error": null
+        }
+      ],
+      "testsAndContractUnchanged": true
+    }
+  },
+  "assistedComparison075": {
+    "variant": "075",
+    "version": "0.7.5",
+    "frozenArchiveSha256": "39e536fbf65ee006cd445ab8a0f7b2cb9a5106bcb5f78b62934b22db63f9bd50",
+    "frozenFileCount": 487,
+    "frozenUnchanged": true,
+    "status": "PASS",
+    "phase": "complete",
+    "agentCalls": 37,
+    "agentMs": 1801789,
+    "normalCompletedActions": 3,
+    "technicalInterventions": [
+      {
+        "at": "2026-12-03T15:47:06.070Z",
+        "reason": "Antigravity analysis hit the fixed 300-second provider timeout while still streaming; no malformed or partial files applied",
+        "action": "Extend project agentTimeoutMs from 300000 to 900000 and explicitly resume unchanged frozen harness; preserve original protocol and timeout failure"
+      },
+      {
+        "at": "2026-12-03T15:55:44.127Z",
+        "reason": "Deterministic preapproval domain check rejected performance without a linked case and redundant C5 AC-03 binding, although agent analysis approved",
+        "action": "Supported domain save: remove only redundant C5 AC-03 metadata (AC-03 remains covered by C1), tag existing C8/AC-14/check-7 1000-record case as performance. No business facts, requirements, assertion files or product code changed."
+      }
+    ],
+    "automaticInvalidResponses": 0,
+    "budgetStops": 1,
+    "events": [
+      {
+        "at": "2026-12-03T15:31:28.681Z",
+        "stage": "domain",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": null
+      },
+      {
+        "at": "2026-12-03T15:31:28.758Z",
+        "stage": "routing",
+        "status": "CHANGED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:31:37.102Z",
+        "stage": "discussion",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:32:26.824Z",
+        "stage": "discussion",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:32:26.831Z",
+        "stage": "discussion",
+        "status": "WAITING_INPUT",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:32:35.861Z",
+        "stage": "discussion",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:33:47.536Z",
+        "stage": "discussion",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:33:47.576Z",
+        "stage": "requirements",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:35:45.216Z",
+        "stage": "requirements",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:35:45.254Z",
+        "stage": "design",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:37:44.855Z",
+        "stage": "design",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:37:44.892Z",
+        "stage": "tasks",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:41:08.676Z",
+        "stage": "tasks",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:41:08.718Z",
+        "stage": "analysis",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:41:17.158Z",
+        "stage": "analysis",
+        "status": "CONTEXT_LOADED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:41:17.160Z",
+        "stage": "analysis",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:46:17.451Z",
+        "stage": "analysis",
+        "status": "BLOCKED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:47:18.661Z",
+        "stage": "analysis",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:48:50.439Z",
+        "stage": "analysis",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:48:50.451Z",
+        "stage": "analysis",
+        "status": "PLANNING_REPAIR",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:48:50.497Z",
+        "stage": "design",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:50:40.022Z",
+        "stage": "design",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:50:40.075Z",
+        "stage": "tasks",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:51:51.620Z",
+        "stage": "tasks",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:51:51.665Z",
+        "stage": "analysis",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:52:05.320Z",
+        "stage": "analysis",
+        "status": "CONTEXT_LOADED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:52:05.329Z",
+        "stage": "analysis",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:54:35.429Z",
+        "stage": "analysis",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:54:35.443Z",
+        "stage": "plan",
+        "status": "WAITING_APPROVAL",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:55:47.123Z",
+        "stage": "domain",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:56:19.513Z",
+        "stage": "baseline",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:56:20.618Z",
+        "stage": "baseline",
+        "status": "FAIL",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:56:20.625Z",
+        "stage": "plan",
+        "status": "APPROVED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:56:29.103Z",
+        "stage": "implementation",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:58:19.143Z",
+        "stage": "implementation",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:58:19.170Z",
+        "stage": "verification",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:58:19.580Z",
+        "stage": "verification",
+        "status": "PASS",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:58:19.681Z",
+        "stage": "review-spec",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:58:33.151Z",
+        "stage": "review-spec",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:58:33.208Z",
+        "stage": "review-spec",
+        "status": "FAIL",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:58:33.369Z",
+        "stage": "repair",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:58:57.370Z",
+        "stage": "repair",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:58:57.392Z",
+        "stage": "verification",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:58:57.763Z",
+        "stage": "verification",
+        "status": "PASS",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:58:57.855Z",
+        "stage": "review-spec",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:59:06.449Z",
+        "stage": "review-spec",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:59:06.590Z",
+        "stage": "review-quality",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:59:15.910Z",
+        "stage": "review-quality",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:59:16.022Z",
+        "stage": "task",
+        "status": "ACCEPTED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:59:16.122Z",
+        "stage": "implementation",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:59:31.517Z",
+        "stage": "implementation",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:59:31.536Z",
+        "stage": "verification",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:59:32.113Z",
+        "stage": "verification",
+        "status": "PASS",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T15:59:32.213Z",
+        "stage": "review-spec",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:59:44.138Z",
+        "stage": "review-spec",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T15:59:44.280Z",
+        "stage": "review-quality",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:00:04.448Z",
+        "stage": "review-quality",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:00:04.554Z",
+        "stage": "task",
+        "status": "ACCEPTED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:00:04.655Z",
+        "stage": "implementation",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:00:40.208Z",
+        "stage": "implementation",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:00:40.228Z",
+        "stage": "verification",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:00:40.610Z",
+        "stage": "verification",
+        "status": "PASS",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:00:40.711Z",
+        "stage": "review-spec",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:00:51.563Z",
+        "stage": "review-spec",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:00:51.709Z",
+        "stage": "review-quality",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:01:02.083Z",
+        "stage": "review-quality",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:01:02.195Z",
+        "stage": "task",
+        "status": "ACCEPTED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:01:02.336Z",
+        "stage": "implementation",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:01:32.664Z",
+        "stage": "implementation",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:01:32.685Z",
+        "stage": "verification",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:01:33.059Z",
+        "stage": "verification",
+        "status": "PASS",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:01:33.161Z",
+        "stage": "review-spec",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:01:42.232Z",
+        "stage": "review-spec",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:01:42.385Z",
+        "stage": "review-quality",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:01:55.310Z",
+        "stage": "review-quality",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:01:55.429Z",
+        "stage": "task",
+        "status": "ACCEPTED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:01:55.439Z",
+        "stage": "loop",
+        "status": "BUDGET_EXHAUSTED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:02:30.726Z",
+        "stage": "implementation",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:02:42.567Z",
+        "stage": "implementation",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:02:42.589Z",
+        "stage": "verification",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:02:42.946Z",
+        "stage": "verification",
+        "status": "PASS",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:02:43.044Z",
+        "stage": "review-spec",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:02:55.275Z",
+        "stage": "review-spec",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:02:55.433Z",
+        "stage": "review-quality",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:03:06.293Z",
+        "stage": "review-quality",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:03:06.399Z",
+        "stage": "task",
+        "status": "ACCEPTED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:03:06.507Z",
+        "stage": "implementation",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:03:54.845Z",
+        "stage": "implementation",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:03:54.864Z",
+        "stage": "verification",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:03:55.346Z",
+        "stage": "verification",
+        "status": "PASS",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:03:55.446Z",
+        "stage": "review-spec",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:04:07.853Z",
+        "stage": "review-spec",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:04:07.995Z",
+        "stage": "review-quality",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:04:19.912Z",
+        "stage": "review-quality",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:04:20.020Z",
+        "stage": "task",
+        "status": "ACCEPTED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:04:20.117Z",
+        "stage": "implementation",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:04:33.382Z",
+        "stage": "implementation",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:04:33.403Z",
+        "stage": "verification",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:04:33.780Z",
+        "stage": "verification",
+        "status": "PASS",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:04:33.875Z",
+        "stage": "review-spec",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:04:52.869Z",
+        "stage": "review-spec",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:04:53.005Z",
+        "stage": "review-quality",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:05:05.156Z",
+        "stage": "review-quality",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:05:05.258Z",
+        "stage": "task",
+        "status": "ACCEPTED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:05:05.271Z",
+        "stage": "verification",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:05:07.461Z",
+        "stage": "verification",
+        "status": "PASS",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T16:05:07.511Z",
+        "stage": "review-spec",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:05:18.232Z",
+        "stage": "review-spec",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:05:18.283Z",
+        "stage": "review-quality",
+        "status": "RUNNING",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:05:27.856Z",
+        "stage": "review-quality",
+        "status": "RECORDED",
+        "agent": "antigravity",
+        "model": "gemini-4-carbon-low"
+      },
+      {
+        "at": "2026-12-03T16:05:27.955Z",
+        "stage": "acceptance",
+        "status": "PASS",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      }
+    ],
+    "normalFailedActions": [
+      {
+        "kind": "normal-answer",
+        "exit": 1,
+        "state": {
+          "phase": "analysis",
+          "status": "BLOCKED",
+          "calls": 7
+        }
+      },
+      {
+        "kind": "normal-run",
+        "exit": 1,
+        "state": {
+          "phase": "implementation",
+          "status": "BUDGET_EXHAUSTED",
+          "calls": 26
+        }
+      }
+    ],
+    "normalActions": [
+      {
+        "kind": "normal",
+        "exit": 0,
+        "state": {
+          "phase": "discussion",
+          "status": "WAITING_INPUT",
+          "calls": 1
+        }
+      },
+      {
+        "kind": "normal-answer",
+        "exit": 1,
+        "state": {
+          "phase": "analysis",
+          "status": "BLOCKED",
+          "calls": 7
+        }
+      },
+      {
+        "kind": "normal-approval",
+        "exit": 0,
+        "state": {
+          "phase": "implementation",
+          "status": "APPROVED",
+          "calls": 12
+        }
+      },
+      {
+        "kind": "normal-run",
+        "exit": 1,
+        "state": {
+          "phase": "implementation",
+          "status": "BUDGET_EXHAUSTED",
+          "calls": 26
+        }
+      },
+      {
+        "kind": "normal-budget-resume",
+        "exit": 0,
+        "state": {
+          "phase": "complete",
+          "status": "PASS",
+          "calls": 37
+        }
+      }
+    ],
+    "assistedResumeActions": 1,
+    "setupNotes": [
+      {
+        "at": "2026-12-03T15:32:16.041Z",
+        "type": "setup-environment",
+        "beforeProviderCalls": true,
+        "issues": [
+          "npm pack cache permissions required authorized executor",
+          "npm install tarball needed explicit ./ local file prefix; corrected before setup"
+        ],
+        "productOrHarnessEditsDuringRun": 0
+      }
+    ],
+    "sourceHash": "bef5bb8d2d32a4432cffbb991dea5885c26350df8289ca2ba52a7f02c898baea",
+    "approvedTestsHash": "97307dfd592eea9d37b5d0aba379832fc0d1d3dcea1a134bd96318e29d5ab30b",
+    "taskAcceptances": [
+      {
+        "id": "T-01",
+        "status": "accepted",
+        "count": 1
+      },
+      {
+        "id": "T-02",
+        "status": "accepted",
+        "count": 1
+      },
+      {
+        "id": "T-03",
+        "status": "accepted",
+        "count": 1
+      },
+      {
+        "id": "T-04",
+        "status": "accepted",
+        "count": 1
+      },
+      {
+        "id": "T-05",
+        "status": "accepted",
+        "count": 1
+      },
+      {
+        "id": "T-06",
+        "status": "accepted",
+        "count": 1
+      },
+      {
+        "id": "T-07",
+        "status": "accepted",
+        "count": 1
+      }
+    ],
+    "checks": [
+      {
+        "id": "check-1",
+        "code": 0,
+        "valid": true,
+        "namedTests": 1
+      },
+      {
+        "id": "check-2",
+        "code": 0,
+        "valid": true,
+        "namedTests": 1
+      },
+      {
+        "id": "check-3",
+        "code": 0,
+        "valid": true,
+        "namedTests": 1
+      },
+      {
+        "id": "check-4",
+        "code": 0,
+        "valid": true,
+        "namedTests": 1
+      },
+      {
+        "id": "check-5",
+        "code": 0,
+        "valid": true,
+        "namedTests": 1
+      },
+      {
+        "id": "check-6",
+        "code": 0,
+        "valid": true,
+        "namedTests": 1
+      },
+      {
+        "id": "check-7",
+        "code": 0,
+        "valid": true,
+        "namedTests": 1
+      }
+    ],
+    "domain": {
+      "structuralReady": true,
+      "cases": 9,
+      "notice": "Structural coverage only; assertions and business completeness still require review"
+    },
+    "automaticPlanningCorrections": 1,
+    "contextLoads": 2,
+    "repairCalls": 1,
+    "agentCallsByProvider": {
+      "codex": 13,
+      "antigravity": 24
+    },
+    "originalLimits": {
+      "maxCallsPerRun": 20,
+      "maxRunMs": 2400000,
+      "agentTimeoutMs": 300000,
+      "maxAttempts": 5
+    },
+    "protocolAmendments": [
+      {
+        "at": "2026-12-03T15:47:06.070Z",
+        "type": "technical-intervention",
+        "reason": "Antigravity analysis hit the fixed 300-second provider timeout while still streaming; no malformed or partial files applied",
+        "action": "Extend project agentTimeoutMs from 300000 to 900000 and explicitly resume unchanged frozen harness; preserve original protocol and timeout failure",
+        "before": {
+          "agentTimeoutMs": 300000
+        },
+        "after": {
+          "agentTimeoutMs": 900000
+        },
+        "sourceSpecTestsEdited": false
+      }
+    ],
+    "effectiveLimits": {
+      "agentTimeoutMs": 900000,
+      "maxCallsPerRun": 20,
+      "maxRunMs": 2400000,
+      "maxAttempts": 5
+    },
+    "providerTimeouts": 1
+  },
+  "limitations": [
+    "One synthetic greenfield workload per version; not a statistical success rate",
+    "Provider calls are nondeterministic despite identical facts/routes and immutable harness",
+    "CLI skill probes use documented file fallback; actual desktop/IDE menus and native tool execution unverified",
+    "Oracle validates selected behavior, not exhaustive correctness"
+  ],
+  "globalInstalled": false,
+  "published": false,
+  "localBridge": {
+    "phase": "complete",
+    "status": "PASS",
+    "businessReady": true,
+    "executionContext": "Supervisor CLI execution of installed project skill bridge; native host invocation unverified"
+  },
+  "toolchain": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "python": "3.12.10",
+    "codexCLI": "0.146.0",
+    "antigravityCLI": "1.5.23",
+    "scope": "Installed versions queried locally during this test, not a claim about latest upstream releases"
+  }
+}

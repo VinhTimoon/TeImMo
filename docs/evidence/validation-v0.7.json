@@ -1,0 +1,29 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-03",
+  "platform": "Windows",
+  "releaseSource": {
+    "tests": {"passed": 89, "failed": 0},
+    "independentOracle": {"groupsPassed": 10, "groupsFailed": 0, "sourceMutationsChecked": 100},
+    "localPackageSmoke": {"verdict": "PASS", "acceptedTasks": 2, "dashboardHttp": "PASS", "provider": "deterministic fixture"}
+  },
+  "liveCodexPilot": {
+    "workload": "TeImMo codebase copy: persisted dashboard state, HTML, HTTP and CLI",
+    "providerMode": "Codex proposal adapter",
+    "modelsUsed": ["gpt-5.6-sol", "gpt-5.6-luna"],
+    "agentCalls": 58,
+    "tasksAcceptedOnce": ["T-01", "T-02", "T-03"],
+    "originalAcceptanceTestsSha256": "cd63d9a8e63ed3d4443215e44beed7137d863dc388d1ef74762d4b5a37701f24",
+    "beforeFault": "complete/PASS",
+    "faultRecoveryVerifications": ["FAIL", "PASS", "PASS"],
+    "finalVerification": "BLOCKED",
+    "finalReason": "A later repair required O_NOFOLLOW, unavailable on this Windows Node runtime, so the dashboard acceptance checks failed. The release source does not include that repair."
+  },
+  "limits": {
+    "nativeCodexQualified": false,
+    "antigravityCurrentProtocolQualified": false,
+    "visualBrowserVerified": false,
+    "globalInstalled": false,
+    "remoteCiVerified": false
+  }
+}

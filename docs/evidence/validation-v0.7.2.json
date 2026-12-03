@@ -1,0 +1,56 @@
+{
+  "version": "0.7.2",
+  "date": "2026-12-03",
+  "controllerTests": {
+    "passed": 95,
+    "failed": 0
+  },
+  "pilot": {
+    "verdict": "PASS",
+    "namedGroups": 4,
+    "approvedTestsUnchanged": true,
+    "sourceHash": "297e8ffe1be0b219e0990b86c9de7c809a85e3b65bfc9e8f9b6b73e37ec0fbd2",
+    "agentCalls": 7
+  },
+  "soak": {
+    "seconds": 600.3280000000013,
+    "writers": 8,
+    "acknowledged": 148758,
+    "observed": 148758,
+    "missing": 0,
+    "connectionErrors": 5747,
+    "maxAckGapSeconds": 27.70300000000134,
+    "events": [
+      {
+        "kind": "primary_kill_auto_election_rejoin",
+        "seconds": 31.547000000005937
+      },
+      {
+        "kind": "primary_network_partition_auto_election_rejoin",
+        "seconds": 24.4690000000046
+      },
+      {
+        "kind": "etcd_majority_network_partition_fail_closed_and_recover",
+        "seconds": 31.1559999999954
+      }
+    ],
+    "sampledDualPrimaries": false,
+    "samples": 497
+  },
+  "clientDeadline": {
+    "passed": true,
+    "wait_seconds": 5.014999999999418,
+    "connection_closed": true,
+    "server_healthy": true
+  },
+  "limits": [
+    "Ten-minute synthetic soak, not hours/days",
+    "One Docker host, full-node/etcd-majority network disconnect; not multi-host/asymmetric packet faults",
+    "Patroni strict synchronous replication; no universal zero-RPO claim",
+    "SQL role observations are sampled, watchdog off, no hardware fencing proof",
+    "Migration during process crash tested; in-flight migration network-blackhole duration is not fully qualified",
+    "No production security/TLS/RBAC or large production workload qualification"
+  ],
+  "globalInstalled": false,
+  "published": false
+}

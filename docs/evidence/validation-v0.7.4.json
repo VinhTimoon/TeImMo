@@ -1,0 +1,8 @@
+{
+  "version": "0.7.4",
+  "status": "Fixed greenfield benchmark BLOCKED during analysis; no approval or acceptance",
+  "agentCalls": 7,
+  "failure": "Malformed Antigravity JSON stopped without retry; reviewer found technical plan contradictions. Snapshot retained unchanged. No product or assertion edits were made.",
+  "globalInstalled": false,
+  "published": false
+}

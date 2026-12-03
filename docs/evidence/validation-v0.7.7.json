@@ -1,0 +1,68 @@
+{
+  "version": "0.7.7",
+  "date": "2026-12-04",
+  "scope": "Local project skill registries, live read-only handoff and Codex native workspace",
+  "publication": {
+    "globalInstall": false,
+    "public": false
+  },
+  "regression": {
+    "passed": 121,
+    "failed": 0,
+    "skipped": 0
+  },
+  "menus": {
+    "codexAppServer": {
+      "enabledProjectSkills": 8
+    },
+    "antigravityACP": {
+      "projectSlashCommands": 8
+    },
+    "renderedGUI": "NOT_TESTED"
+  },
+  "skillInvocation": {
+    "codex": {
+      "status": "PASS",
+      "fallbackBeforeFix": true,
+      "fallbackAfterFix": false
+    },
+    "antigravity": {
+      "status": "PASS",
+      "model": "gemini-4-hydrogen-low",
+      "fallback": "File reading; terminal deliberately denied"
+    }
+  },
+  "nativeProbe": {
+    "status": "PASS",
+    "provider": "codex",
+    "cli": "0.173.0-alpha.4.1",
+    "sandbox": "elevated",
+    "controllerTestsPassed": 1,
+    "bypass": false
+  },
+  "nativeMultiModule": {
+    "status": "PASS",
+    "phase": "complete",
+    "modules": 6,
+    "calls": 5,
+    "nativeRepairs": 2,
+    "reviews": 3,
+    "checksPassed": 8,
+    "namedTestsPassed": 22,
+    "originalSpecTestFilesUnchanged": 18,
+    "operatorRescues": 0,
+    "newRegressions": 1,
+    "independentOracle": {
+      "passed": 15,
+      "failed": 0
+    }
+  },
+  "antigravityNative": {
+    "status": "NOT_QUALIFIED",
+    "adapter": "proposal only",
+    "hostWindowsBuild": "22621 / 22H2",
+    "reason": "Below documented terminal sandbox requirements"
+  },
+  "packagedSmoke": "PASS",
+  "readiness": "Supervised personal beta; native support remains host-specific"
+}

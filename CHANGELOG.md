@@ -1,0 +1,57 @@
+# Changelog
+
+## 0.7.7 — experimental, unpublished
+
+- Make `status` a read-only inspection command: no lock acquisition, transaction recovery or report regeneration. Preserve freshness checks and active-lock visibility. This fixes a real `$teimmo-resume` failure in Codex's read-only sandbox.
+- Qualify the desktop-bundled Codex executable with an explicitly provisioned elevated Windows sandbox, using actual file edits and controller-side tests. Qualification is specific to the tested host/CLI; no sandbox bypass or global setting changes.
+- Verify all eight project skills through Codex app-server and Antigravity ACP registries. Document CLI skill invocation separately from unverified desktop menu rendering; use Hydrogen for new Antigravity live tests.
+
+## 0.7.6 — experimental, unpublished
+
+- Feed deterministic business mapping gaps back into bounded analysis before approval; unanswered consequential questions still stop rather than becoming implicit consent.
+- New projects enable bounded repair for test timeouts and include exit/timeout diagnostics in repair context. Spawn/output/termination failures still block; legacy projects retain their existing timeout policy unless explicitly enabled.
+- New projects allow 900 seconds per provider call, based on an observed actively streaming Antigravity call exceeding 300 seconds; overall run/call/attempt budgets remain.
+- Require immediate resource cleanup registration in generated tests, including assertion failures before restart. A controlled 0.7.5 fault exposed a leaked server and BLOCKED repair, preserved as negative evidence.
+
+## 0.7.5 — experimental, unpublished
+
+- Retry malformed model JSON within the existing response budget while retaining the original syntax diagnostic; provider/authentication and concurrent-source failures still stop.
+- Technical analysis findings can route back to design/tasks within bounded planning budgets. Consequential unanswered questions still stop for a decision; approval remains explicit.
+- Reject statically referenced local test dependencies missing from frozen check.files, including wrapper-invoked assertion files and relative helpers. Dynamic references still require review.
+- Repeated planning may re-propose byte-identical existing test files; changing existing tests still requires a new filename.
+- Prefer native language test commands and independently executable task checks over a mandatory wrapper or a monolithic suite for every task.
+
+## 0.7.4 — experimental, unpublished
+
+- Planning agents can propose a validated complete business record; implementation stages cannot alter it or bypass validation through file proposals.
+- Greenfield planning chooses concrete technical interfaces and receives explicit absent-file context instead of repeatedly requesting code that cannot exist before implementation.
+- Interrupted proposal recovery verifies the whole batch against prior/proposed hashes before rollback, preserving edits made after a crash. Legacy ambiguous journals require review.
+- Add real subprocess-kill recovery coverage across proposal writes, replanning and persisted approval, plus domain-proposal and missing-source regressions.
+- Fixed-package greenfield benchmark and provider-specific CLI skill probes are documented separately from native desktop/IDE qualification.
+
+## 0.7.2 — experimental, unpublished
+
+- Persist RUNNING at the start of baseline/verification, preventing stale PAUSED/PASS progress during long checks.
+- Add behavioral regression for active long-running recheck status.
+- Record supervised automatic-HA/partition/ten-minute-soak outcomes, failures and limits; project-specific HA client changes stay in the local pilot.
+
+## 0.7.1 — experimental, unpublished
+
+- Reopening any approved plan archives state, specification and frozen check files, including BLOCKED runs.
+- Carries original and active additive checks as obligations; explicit retirement during planning resolves invalid requirements with an audit record.
+- Recovers interrupted replan writes and clears stale context/review state.
+- Repair prompts prohibit inventing platform exclusions in regression tests.
+- Review context retains archived supersessions and scopes lessons to the active plan.
+- Dashboard rejects absolute HTTP targets with foreign authorities, with behavioral coverage.
+- Live multi-module Codex recovery and deliberate-failure loop reached complete/PASS; see docs/VALIDATION-v0.7.1.md.
+
+## 0.7.0 — experimental, unpublished
+
+- Local dashboard for stages, tasks, routing, evidence and stale results.
+- Chat-authored plan adoption and persistent requested context across checkpoints.
+- Additive regression supersession with immutable audit records.
+- Windows atomic checkpoint retry and stronger dashboard file identity checks.
+- Experimental native Codex snapshot guard; native execution remains unqualified on the tested Windows executor.
+- Apache-2.0 for original code, retained bundled dependency notices, contribution guidance and reproducible package smoke checks.
+
+The release source passed its recorded local checks. The final live Codex pilot is BLOCKED after a Windows-incompatible repair; see [validation](docs/VALIDATION-v0.7.md). Earlier version reports remain historical evidence, not current certification.

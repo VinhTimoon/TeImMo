@@ -1,0 +1,161 @@
+{
+  "version": "0.7.1",
+  "date": "2026-12-03",
+  "platform": "Windows",
+  "liveCodex": {
+    "verdict": "PASS",
+    "mode": "proposal",
+    "tasks": {
+      "T-01": 1,
+      "T-02": 1,
+      "T-03": 1
+    },
+    "checksPassed": 15,
+    "originalTestsUnchanged": true,
+    "originalTestsSha256": "cd63d9a8e63ed3d4443215e44beed7137d863dc388d1ef74762d4b5a37701f24",
+    "inheritedActive": 9,
+    "recoveryCalls": 31,
+    "faultRecoveryCalls": 6,
+    "models": [
+      "gpt-5.6-sol",
+      "gpt-5.6-luna"
+    ],
+    "faultEvents": [
+      {
+        "at": "2026-12-03T10:24:10.959Z",
+        "stage": "verification",
+        "status": "FAIL",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:24:11.235Z",
+        "stage": "repair",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:24:40.872Z",
+        "stage": "repair",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:26:55.568Z",
+        "stage": "verification",
+        "status": "PASS",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:26:55.731Z",
+        "stage": "review-spec",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:27:06.177Z",
+        "stage": "review-spec",
+        "status": "CONTEXT_LOADED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:27:06.204Z",
+        "stage": "review-spec",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:27:23.583Z",
+        "stage": "review-spec",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:27:23.831Z",
+        "stage": "review-quality",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:27:48.839Z",
+        "stage": "review-quality",
+        "status": "CONTEXT_LOADED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:27:48.858Z",
+        "stage": "review-quality",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:29:40.295Z",
+        "stage": "recovery",
+        "status": "READY",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:29:40.872Z",
+        "stage": "review-quality",
+        "status": "RUNNING",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:29:59.542Z",
+        "stage": "review-quality",
+        "status": "RECORDED",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "at": "2026-12-03T10:29:59.923Z",
+        "stage": "acceptance",
+        "status": "PASS",
+        "agent": "codex",
+        "model": "gpt-5.6-sol"
+      }
+    ]
+  },
+  "supervisorInterventions": [
+    "Clarified Windows threat model and restored already-tested dashboard state reader",
+    "Explicitly retired contradictory Windows-rejection obligation; retained original tests",
+    "Updated controller context after reviewer lost supersession rationale"
+  ],
+  "limits": {
+    "nativeCodexQualified": false,
+    "currentAntigravityQualified": false,
+    "visualBrowserVerified": false,
+    "remoteCiVerified": false,
+    "globalInstalled": false,
+    "published": false
+  },
+  "releaseSource": {
+    "tests": {
+      "passed": 94,
+      "failed": 0
+    },
+    "independentOracle": {
+      "groupsPassed": 10,
+      "groupsFailed": 0,
+      "sourceMutations": 100
+    },
+    "packageSmoke": {
+      "verdict": "PASS",
+      "tasks": 2,
+      "dashboard": "PASS",
+      "provider": "deterministic fixture"
+    }
+  }
+}
