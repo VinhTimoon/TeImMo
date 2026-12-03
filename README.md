@@ -4,7 +4,7 @@
 
 TeImMo is a local development harness with reusable chat skills and a bounded delivery loop. Start with an idea or an existing Git project, discuss business behavior, define executable acceptance checks, implement, repair failures and review the result. Decisions and cases live in project files so another chat or agent can reload them.
 
-**Status: experimental v0.7.7, for supervised personal development.** The local controller passed 121 regression tests. [Skill/native validation](docs/VALIDATION-v0.7.7.md) separates native menu registries, live skill calls and Codex workspace execution from untested GUI rendering and Antigravity native execution. The [fixed-package greenfield benchmark](docs/P0-FIXED-BENCHMARK.vi.md) and [0.7.6 evidence](docs/evidence/validation-v0.7.6.json) remain separate historical workloads. Source repository: [VinhTimoon/TeImMo](https://github.com/VinhTimoon/TeImMo). No global installation or npm publication has been performed by this validation work.
+**Status: experimental v0.7.7, for supervised personal development.** [Skill/native validation](docs/VALIDATION-v0.7.7.md) separates native menu registries, live skill calls and Codex workspace execution from untested GUI rendering and Antigravity native execution. The [fixed-package greenfield benchmark](docs/P0-FIXED-BENCHMARK.vi.md) and [0.7.6 evidence](docs/evidence/validation-v0.7.6.json) remain separate historical workloads. [Source](https://github.com/VinhTimoon/TeImMo) · [npm package](https://www.npmjs.com/package/teimmo). Global installation is optional; the maintainer's machine is tested with disposable local prefixes.
 
 [Hướng dẫn đầy đủ tiếng Việt](docs/USER-GUIDE.vi.md) · [Bắt đầu nhanh](docs/GETTING-STARTED.vi.md) · [Business record](docs/BUSINESS-CONTEXT.md) · [Architecture and sources](docs/INTEGRATIONS.md) · [P0 benchmark](docs/P0-FIXED-BENCHMARK.vi.md) · [Công bố GitHub](docs/RELEASING.md)
 
@@ -70,7 +70,7 @@ Approved plans can be reopened from BLOCKED with archived evidence, inherited ac
 - Additive regression checks support acceptance entrypoints with shared frozen helper files.
 - [Experimental Codex workspace mode](docs/CODEX-WORKSPACE.md) collects actual changes from independent source snapshots. The desktop-bundled CLI with an explicit elevated sandbox passed a local edit/test probe; qualification is specific to that executable/backend. Proposal mode remains the default. No sandbox bypass is used.
 
-Automatic semantic spec merging, authenticated approval UI, parallel writers and normalized model-cost accounting remain unimplemented. The GitHub Actions matrix is configuration until it runs remotely. Consult [0.7 validation and limits](docs/VALIDATION-v0.7.md) before deciding whether the tool fits your project.
+Automatic semantic spec merging, authenticated approval UI, parallel writers and normalized model-cost accounting remain unimplemented. The [first public CI](https://github.com/VinhTimoon/TeImMo/actions/runs/47167594102) passed all six Windows/macOS/Linux × Node 22/24 jobs after fixing path aliases, with 123 test cases (two platform-specific cases skipped on Unix). This is fixture/package qualification, not proof of live native agent support on every OS.
 
 ## Prerequisites
 
@@ -81,7 +81,34 @@ Automatic semantic spec merging, authenticated approval UI, parallel writers and
 
 Use the provider's official installation/login flow: [Codex](https://developers.openai.com/codex/cli/), [Antigravity](https://antigravity.google/docs/getting-started). Never put access tokens in project JSON or commit provider credentials.
 
-## Install from GitHub
+## Install from npm
+
+Requires Node.js 22+, npm and Git, plus your own authenticated agent CLI and product toolchain:
+
+```sh
+npm i -g teimmo
+teimmo --help
+```
+
+Start in a new project directory:
+
+```sh
+mkdir my-app
+cd my-app
+git init
+teimmo new "A short description of the product idea"
+teimmo domain init
+teimmo skills install
+teimmo doctor codex
+teimmo run
+teimmo status
+```
+
+The runner asks for consequential answers and stops for approval before implementation. Review the actual plan/tests before `teimmo approve`, then `teimmo run`. Authentication and model quota belong to your agent provider; installing TeImMo does not install or log into Codex/Antigravity. Skills remain project-local; open that product directory in your agent app.
+
+For a project-local installation use `npm i -D teimmo` and `npx teimmo --help`. You can then replace `teimmo` above with `npx teimmo` from the product's Git root. Keep TeImMo's installed location available for skill bridges, and reinstall project skills after moving it. See the [full guide](docs/USER-GUIDE.vi.md) for agent routing, native mode and recovery.
+
+## Install from GitHub for development
 
 Clone the source repository:
 
@@ -232,16 +259,16 @@ After an accepted change, `change "next request"` archives the revision and brin
 
 ## Optional global CLI and updating
 
-After evaluating your local pilot, run from the TeImMo clone:
+After evaluating your local pilot, install or update the registry CLI:
 
 ```sh
-npm install --global .
+npm install --global teimmo
 teimmo --help
 ```
 
 Both `teimmo` and the legacy alias `sddh` invoke the same CLI. This does not install account-global chat skills; install project skills separately. No global installation has been performed by this repository's validation work.
 
-To update, preserve local customizations, review the new version, update your checkout, run `npm ci` and `npm test`, then run `skills install` in each project. Keep old project evidence. The skill installer fails before writing if a generated file was customized; reconcile that file explicitly. If moving a clone, use its new CLI path to reinstall bridges. For release verification use `npm pack --ignore-scripts` and install the resulting archive into a disposable local npm prefix.
+To update a registry installation use `npm i -g teimmo@latest` (or `npm i -D teimmo@latest` for a local dependency), review the new version and run `teimmo skills install` in each project to refresh bridges. Clone users update their checkout, run `npm ci` and `npm test`, then invoke that clone's CLI. Keep old evidence and customizations; the skill installer refuses to overwrite customized files. Uninstall the global CLI with `npm uninstall -g teimmo`; project skill files and durable evidence require a separate, deliberate cleanup. For release verification use `npm pack --ignore-scripts` and install the archive into a disposable local prefix.
 
 ## Limits and release status
 
@@ -252,7 +279,7 @@ To update, preserve local customizations, review the new version, update your ch
 - No deployment automation or normalized monetary cost accounting. Test commands execute with your user permissions.
 - Codex/Python and Antigravity/JavaScript demos are small. Chat probes validate selected behaviors, not every skill on every UI. App autocomplete has not been visually tested.
 
-cc-sdd 3.1.0 is bundled with its MIT attribution in [NOTICE](NOTICE). Other framework mechanisms are independently implemented and documented in [INTEGRATIONS](docs/INTEGRATIONS.md). Original TeImMo code is licensed under [Apache-2.0](LICENSE). The manifest remains private to prevent accidental npm publication. See [contributing](CONTRIBUTING.md), [security](SECURITY.md) and [release procedure](docs/RELEASING.md). No trademark or package-name availability claim is made for TeImMo.
+cc-sdd 3.1.0 is bundled with its MIT attribution in [NOTICE](NOTICE). Other framework mechanisms are independently implemented and documented in [INTEGRATIONS](docs/INTEGRATIONS.md). Original TeImMo code is licensed under [Apache-2.0](LICENSE). Publishing targets the public npm registry explicitly; repository source and runtime package have different file lists. See [contributing](CONTRIBUTING.md), [security](SECURITY.md) and [release procedure](docs/RELEASING.md).
 
 ## Comparative assessment
 

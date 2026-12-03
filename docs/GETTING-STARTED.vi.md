@@ -6,6 +6,8 @@ Bản 0.6 yêu cầu test có tên và kết quả thực thi có cấu trúc. L
 
 ## 1. Cài từ GitHub
 
+Người dùng có thể cài nhanh từ npm: `npm i -g teimmo`, rồi `teimmo --help`. Dùng `teimmo COMMAND` thay cho `node $teimmoCli COMMAND` trong các bước dưới. Cài local: `npm i -D teimmo`, gọi `npx teimmo`. Các bước clone sau dành cho contributor hoặc người muốn chạy source.
+
 Cần Node.js 22+, npm, Git và CLI agent đã đăng nhập. Antigravity App/IDE không thay thế CLI `agy`. Xem [cài Antigravity chính thức](https://antigravity.google/docs/getting-started). Codex dùng lệnh `codex`.
 
 Clone repository chính thức:
@@ -107,7 +109,7 @@ Giữ clone ở vị trí ổn định. Bridge skill đọc vị trí clone từ
 Cài global chỉ sau khi đã đánh giá pilot, chạy từ clone:
 
 ```sh
-npm install --global .
+npm install --global teimmo
 teimmo --help
 ```
 

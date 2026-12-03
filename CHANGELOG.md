@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.7.7 — experimental, unpublished
+## 0.7.7 — experimental beta
+
+- Prepare the first public npm distribution, registry installation instructions and temporary-prefix CLI validation. No global installation is performed on the maintainer's machine.
 
 - Initial public CI exposed path aliases: compare Git-root filesystem identity on Windows, and resolve the approval-crash injection target on macOS so the intended real process kill is exercised there too.
 - Make `status` a read-only inspection command: no lock acquisition, transaction recovery or report regeneration. Preserve freshness checks and active-lock visibility. This fixes a real `$teimmo-resume` failure in Codex's read-only sandbox.

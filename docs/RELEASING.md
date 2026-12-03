@@ -2,7 +2,7 @@
 
 Vietnamese first-publication walkthrough: [Công bố GitHub từng bước](PUBLISHING.vi.md). End-user installation and workflow: [Hướng dẫn sử dụng đầy đủ](USER-GUIDE.vi.md).
 
-Original TeImMo code is Apache-2.0. Bundled cc-sdd remains MIT; preserve NOTICE and upstream license files. The npm manifest is deliberately private until an npm publication is explicitly intended. A public GitHub source repository does not require removing that flag.
+Original TeImMo code is Apache-2.0. Bundled cc-sdd remains MIT; preserve NOTICE and upstream license files. The maintainer has authorized npm publication; publishConfig targets the public npm registry. See [npm release procedure](NPM-PUBLISHING.vi.md). Do not publish until the exact runtime archive is inspected and verified.
 
 1. Run `npm ci`, `npm test`, `npm run check:release` and `npm run test:package` from a clean checkout.
 2. Inspect `git status` and the candidate file list. Keep `.harness`, examples containing private runs, reports, caches, credentials and generated archives out of Git. The release checker is a heuristic, not proof that no secret exists.

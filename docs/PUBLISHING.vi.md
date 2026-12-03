@@ -8,7 +8,7 @@
 
 Không đưa lên: `.harness`, `.cache`, `node_modules`, `examples` chứa thử nghiệm local, `reports`, login store, token, `.env`, prompt/log riêng hoặc archive thử. Các thư mục này bị ignore; ignore không có nghĩa nội dung đã được xóa khỏi máy hoặc khỏi Git history cũ. Không dùng `git add -f` để đưa chúng vào.
 
-TeImMo dùng Apache-2.0, cc-sdd giữ MIT. Giữ LICENSE, NOTICE và license của upstream. `private: true` trong package.json chỉ ngăn publish npm nhầm; repo GitHub vẫn có thể công khai. Không cần đổi cờ này để public source.
+TeImMo dùng Apache-2.0, cc-sdd giữ MIT. Giữ LICENSE, NOTICE và license của upstream. Public GitHub và publish npm là hai bước khác nhau. Hiện maintainer đã cho phép phát hành npm, xem [quy trình npm](NPM-PUBLISHING.vi.md); không tự động publish chỉ vì có commit mới trên main.
 
 ## 2. Chuẩn bị repo GitHub thật
 

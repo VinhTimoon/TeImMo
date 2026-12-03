@@ -13,6 +13,19 @@ Không đưa token, mật khẩu hoặc thông tin đăng nhập vào config d�
 
 ## 2. Clone và kiểm tra cài đặt
 
+### Cài nhanh từ npm — dành cho người dùng
+
+```sh
+npm i -g teimmo
+teimmo --help
+```
+
+Sau đó tạo thư mục sản phẩm, `git init`, rồi chạy `teimmo new "Ý tưởng của bạn"`, `teimmo domain init`, `teimmo skills install`, `teimmo doctor codex` và `teimmo run`. Dùng `teimmo COMMAND` thay cho `node $teimmoCli COMMAND` trong hướng dẫn bên dưới; không cần clone công cụ hay tự đặt biến đường dẫn nếu dùng bản npm.
+
+Cài riêng vào dự án: `npm i -D teimmo`, sau đó `npx teimmo COMMAND`. TeImMo không cài hộ agent/model hoặc toolchain của sản phẩm. Các skill vẫn được cài riêng trong `.agents/skills` của từng dự án. Dùng proposal mode mặc định trước.
+
+### Clone source — dành cho phát triển hoặc không cài global
+
 Clone repository chính thức:
 
 ```sh
@@ -233,7 +246,7 @@ Chia sẻ `harness-spec` và `.agents/skills` sau khi kiểm tra nội dung; `.h
 
 Để ngừng dùng, dừng runner/dashboard trước. Giữ backup spec/evidence cần thiết; gỡ đúng tám thư mục `.agents/skills/teimmo-*` đã cài nếu không còn cần, kiểm tra skill tùy chỉnh trước khi xóa. Không xóa code sản phẩm. `.harness` là dữ liệu local của runner; xóa nó sẽ mất checkpoint và bằng chứng, không phải “reset an toàn”.
 
-Cài global là tùy chọn sau khi tự kiểm chứng: từ clone chạy `npm install --global .`; gỡ bằng `npm uninstall --global teimmo`. CLI global không cài skill global. Quá trình chuẩn bị bản công bố này không thực hiện cài global.
+Cài/cập nhật global là tùy chọn: `npm i -g teimmo` / `npm i -g teimmo@latest`; gỡ bằng `npm uninstall -g teimmo`. Cài riêng dùng `npm i -D teimmo` và `npx teimmo`. Sau cập nhật chạy lại `skills install` trong từng sản phẩm. CLI global không cài skill global. Máy chủ dự án không được cài global trong quy trình kiểm thử phát hành; chỉ cài prefix tạm.
 
 ## 12. Giới hạn cần biết
 
