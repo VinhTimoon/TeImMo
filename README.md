@@ -4,9 +4,9 @@
 
 TeImMo is a local development harness with reusable chat skills and a bounded delivery loop. Start with an idea or an existing Git project, discuss business behavior, define executable acceptance checks, implement, repair failures and review the result. Decisions and cases live in project files so another chat or agent can reload them.
 
-**Status: experimental v0.7.7, for supervised personal development.** [Skill/native validation](docs/VALIDATION-v0.7.7.md) separates native menu registries, live skill calls and Codex workspace execution from untested GUI rendering and Antigravity native execution. The [fixed-package greenfield benchmark](docs/P0-FIXED-BENCHMARK.vi.md) and [0.7.6 evidence](docs/evidence/validation-v0.7.6.json) remain separate historical workloads. [Source](https://github.com/VinhTimoon/TeImMo) · [npm package](https://www.npmjs.com/package/teimmo). Global installation is optional; the maintainer's machine is tested with disposable local prefixes.
+**Status: experimental v0.7.7, for supervised personal development.** [Skill/native validation](https://github.com/VinhTimoon/TeImMo/blob/main/docs/VALIDATION-v0.7.7.md) separates native menu registries, live skill calls and Codex workspace execution from untested GUI rendering and Antigravity native execution. The [fixed-package greenfield benchmark](https://github.com/VinhTimoon/TeImMo/blob/main/docs/P0-FIXED-BENCHMARK.vi.md) and [0.7.6 evidence](https://github.com/VinhTimoon/TeImMo/blob/main/docs/evidence/validation-v0.7.6.json) remain separate historical workloads. [Source](https://github.com/VinhTimoon/TeImMo) · [npm package](https://www.npmjs.com/package/teimmo). Global installation is optional; the maintainer's machine is tested with disposable local prefixes.
 
-[Hướng dẫn đầy đủ tiếng Việt](docs/USER-GUIDE.vi.md) · [Bắt đầu nhanh](docs/GETTING-STARTED.vi.md) · [Business record](docs/BUSINESS-CONTEXT.md) · [Architecture and sources](docs/INTEGRATIONS.md) · [P0 benchmark](docs/P0-FIXED-BENCHMARK.vi.md) · [Công bố GitHub](docs/RELEASING.md)
+[Hướng dẫn đầy đủ tiếng Việt](https://github.com/VinhTimoon/TeImMo/blob/main/docs/USER-GUIDE.vi.md) · [Bắt đầu nhanh](https://github.com/VinhTimoon/TeImMo/blob/main/docs/GETTING-STARTED.vi.md) · [Business record](https://github.com/VinhTimoon/TeImMo/blob/main/docs/BUSINESS-CONTEXT.md) · [Architecture and sources](https://github.com/VinhTimoon/TeImMo/blob/main/docs/INTEGRATIONS.md) · [P0 benchmark](https://github.com/VinhTimoon/TeImMo/blob/main/docs/P0-FIXED-BENCHMARK.vi.md) · [Công bố GitHub](https://github.com/VinhTimoon/TeImMo/blob/main/docs/RELEASING.md)
 
 ## What is different from a prompt collection?
 
@@ -31,44 +31,44 @@ Start from `new "your idea"`, enable `domain init`, install skills and `run`; an
 | Implementation/repair | Proposed product files, actual failing/passing checks and bounded retries |
 | Reviews/acceptance | Specification and quality findings, source-bound evidence and final verdict |
 
-Malformed model JSON is retried without applying it; provider failures still stop. Deterministic business mapping gaps return to analysis before approval. New projects allow 900 seconds per provider call and enable bounded repair of test timeouts; execution/termination errors still block. Test-path literals referenced by runners/helpers must be included in the frozen file list. Review dynamic test dependencies manually. [Crash recovery](docs/RECOVERY.md) preserves post-crash user edits instead of silently overwriting them.
+Malformed model JSON is retried without applying it; provider failures still stop. Deterministic business mapping gaps return to analysis before approval. New projects allow 900 seconds per provider call and enable bounded repair of test timeouts; execution/termination errors still block. Test-path literals referenced by runners/helpers must be included in the frozen file list. Review dynamic test dependencies manually. [Crash recovery](https://github.com/VinhTimoon/TeImMo/blob/main/docs/RECOVERY.md) preserves post-crash user edits instead of silently overwriting them.
 
 ## Version 0.6 upgrade
 
 New projects execute bounded tasks with exact file boundaries, named test evidence and durable task checkpoints. Accepted executable checks carry forward across changes. Context reports included/partial/omitted files and supports additional source ranges; UTF-8 source is no longer limited to a short list of language extensions.
 
-Read [evidence formats, task contracts and migration](docs/EVIDENCE-v0.6.md) before upgrading a 0.5 project. Exit-only checks are deliberately rejected rather than silently treated as behavior verification. A named passing test still needs assertion review; reporter output can be wrong or fabricated. Approval receipts do not authenticate a human.
+Read [evidence formats, task contracts and migration](https://github.com/VinhTimoon/TeImMo/blob/main/docs/EVIDENCE-v0.6.md) before upgrading a 0.5 project. Exit-only checks are deliberately rejected rather than silently treated as behavior verification. A named passing test still needs assertion review; reporter output can be wrong or fabricated. Approval receipts do not authenticate a human.
 
 ## Automatic HA and ten-minute soak pilot
 
-The local 0.7.2 controller now reports RUNNING before long verification. A supervised Patroni3/etcd3 pilot exercised automatic elections, primary/DCS network partitions, and an independent ten-minute write load. Codex implemented REST-authoritative migration selection and client I/O deadlines; Antigravity analyzed/reviewed them. See [measured HA outcomes and limits](docs/AUTOMATIC-HA-PILOT.vi.md). These are project-level pilot changes, not a production HA manager embedded in TeImMo.
+The local 0.7.2 controller now reports RUNNING before long verification. A supervised Patroni3/etcd3 pilot exercised automatic elections, primary/DCS network partitions, and an independent ten-minute write load. Codex implemented REST-authoritative migration selection and client I/O deadlines; Antigravity analyzed/reviewed them. See [measured HA outcomes and limits](https://github.com/VinhTimoon/TeImMo/blob/main/docs/AUTOMATIC-HA-PILOT.vi.md). These are project-level pilot changes, not a production HA manager embedded in TeImMo.
 
 ## Live-write, failover and PITR pilot
 
-The isolated resilience extension exercised active writers during migration, fenced manual promotion with interrupted-migration retry, and physical backup/WAL PITR on both sides of a schema migration. Codex implemented the runner and Antigravity reviewed it. See [measured results, interruptions and limits](docs/POSTGRES-RESILIENCE-PILOT.vi.md). This is supervised development evidence, not automatic production HA qualification.
+The isolated resilience extension exercised active writers during migration, fenced manual promotion with interrupted-migration retry, and physical backup/WAL PITR on both sides of a schema migration. Codex implemented the runner and Antigravity reviewed it. See [measured results, interruptions and limits](https://github.com/VinhTimoon/TeImMo/blob/main/docs/POSTGRES-RESILIENCE-PILOT.vi.md). This is supervised development evidence, not automatic production HA qualification.
 
 ## PostgreSQL scale and restore pilot
 
-The scale extension exercised one million rows, eight concurrent migration processes, logical backup/restore and connection-loss rollback. Codex fixed a reproduced migration race; Antigravity reviewed it. See [scale results and limits](docs/POSTGRES-SCALE-PILOT.vi.md). This does not qualify unattended production migrations.
+The scale extension exercised one million rows, eight concurrent migration processes, logical backup/restore and connection-loss rollback. Codex fixed a reproduced migration race; Antigravity reviewed it. See [scale results and limits](https://github.com/VinhTimoon/TeImMo/blob/main/docs/POSTGRES-SCALE-PILOT.vi.md). This does not qualify unattended production migrations.
 
 ## PostgreSQL and migration pilot
 
-A supervised isolated PostgreSQL16.4/Alembic workload completed upgrade/downgrade, transactional failure rollback, API publication and concurrency checks with Codex implementation and Antigravity reviews. A controlled authorization failure was repaired with approved tests unchanged. See [PostgreSQL pilot and daily-use limits](docs/POSTGRES-MIGRATION-PILOT.vi.md).
+A supervised isolated PostgreSQL16.4/Alembic workload completed upgrade/downgrade, transactional failure rollback, API publication and concurrency checks with Codex implementation and Antigravity reviews. A controlled authorization failure was repaired with approved tests unchanged. See [PostgreSQL pilot and daily-use limits](https://github.com/VinhTimoon/TeImMo/blob/main/docs/POSTGRES-MIGRATION-PILOT.vi.md).
 
 ## External SQLite pilot
 
-A supervised Flaskr pilot from the official Flask repository completed with Codex implementation, Antigravity repair/reviews and real file-backed SQLite tests. The pilot exposed and fixed unittest-discovery regression derivation. See [external pilot findings and limits](docs/EXTERNAL-SQLITE-PILOT.vi.md). This adds reference-application evidence; it does not qualify arbitrary database workloads.
+A supervised Flaskr pilot from the official Flask repository completed with Codex implementation, Antigravity repair/reviews and real file-backed SQLite tests. The pilot exposed and fixed unittest-discovery regression derivation. See [external pilot findings and limits](https://github.com/VinhTimoon/TeImMo/blob/main/docs/EXTERNAL-SQLITE-PILOT.vi.md). This adds reference-application evidence; it does not qualify arbitrary database workloads.
 
 ## Version 0.7.1 recovery fix
 
-Approved plans can be reopened from BLOCKED with archived evidence, inherited acceptance obligations and crash recovery. See [recovery procedure](docs/RECOVERY.md). A contradictory additive regression requires an explicit planning decision and replacement coverage; original checks stay protected.
+Approved plans can be reopened from BLOCKED with archived evidence, inherited acceptance obligations and crash recovery. See [recovery procedure](https://github.com/VinhTimoon/TeImMo/blob/main/docs/RECOVERY.md). A contradictory additive regression requires an explicit planning decision and replacement coverage; original checks stay protected.
 
 ## Version 0.7 upgrade
 
-- A [read-only local dashboard](docs/DASHBOARD.md) exposes live persisted stages, task filters, evidence, stale status and agent/model routes without acquiring the execution lock.
+- A [read-only local dashboard](https://github.com/VinhTimoon/TeImMo/blob/main/docs/DASHBOARD.md) exposes live persisted stages, task filters, evidence, stale status and agent/model routes without acquiring the execution lock.
 - `adopt-plan` validates a plan authored in chat, then requires agent analysis and explicit approval. Test helpers and dependency source are prioritized in task context.
 - Additive regression checks support acceptance entrypoints with shared frozen helper files.
-- [Experimental Codex workspace mode](docs/CODEX-WORKSPACE.md) collects actual changes from independent source snapshots. The desktop-bundled CLI with an explicit elevated sandbox passed a local edit/test probe; qualification is specific to that executable/backend. Proposal mode remains the default. No sandbox bypass is used.
+- [Experimental Codex workspace mode](https://github.com/VinhTimoon/TeImMo/blob/main/docs/CODEX-WORKSPACE.md) collects actual changes from independent source snapshots. The desktop-bundled CLI with an explicit elevated sandbox passed a local edit/test probe; qualification is specific to that executable/backend. Proposal mode remains the default. No sandbox bypass is used.
 
 Automatic semantic spec merging, authenticated approval UI, parallel writers and normalized model-cost accounting remain unimplemented. The [first public CI](https://github.com/VinhTimoon/TeImMo/actions/runs/47167594102) passed all six Windows/macOS/Linux × Node 22/24 jobs after fixing path aliases, with 123 test cases (two platform-specific cases skipped on Unix). This is fixture/package qualification, not proof of live native agent support on every OS.
 
@@ -82,6 +82,10 @@ Automatic semantic spec merging, authenticated approval UI, parallel writers and
 Use the provider's official installation/login flow: [Codex](https://developers.openai.com/codex/cli/), [Antigravity](https://antigravity.google/docs/getting-started). Never put access tokens in project JSON or commit provider credentials.
 
 ## Install from npm
+
+The npm archive contains only the harness runtime, generated-skill support, dashboard, Python evidence adapter, README and licensing files. It has no production dependencies and includes no contributor tests, benchmarks, research docs, source scripts, cc-sdd or legacy workflow. The full contributor material remains on GitHub.
+
+New projects receive `harness-spec/WORKSPACE.md` with the stage/output map. Private call artifacts are grouped under `.harness/calls/<stage>/`; the design must define a concrete product module/file tree before tasks implement it. Existing projects retain prior evidence paths; `stageFolders: true` opts future calls into grouping. Product directories follow the actual language/framework and are created for approved files, not as empty workflow folders.
 
 Requires Node.js 22+, npm and Git, plus your own authenticated agent CLI and product toolchain:
 
@@ -106,7 +110,7 @@ teimmo status
 
 The runner asks for consequential answers and stops for approval before implementation. Review the actual plan/tests before `teimmo approve`, then `teimmo run`. Authentication and model quota belong to your agent provider; installing TeImMo does not install or log into Codex/Antigravity. Skills remain project-local; open that product directory in your agent app.
 
-For a project-local installation use `npm i -D teimmo` and `npx teimmo --help`. You can then replace `teimmo` above with `npx teimmo` from the product's Git root. Keep TeImMo's installed location available for skill bridges, and reinstall project skills after moving it. See the [full guide](docs/USER-GUIDE.vi.md) for agent routing, native mode and recovery.
+For a project-local installation use `npm i -D teimmo` and `npx teimmo --help`. You can then replace `teimmo` above with `npx teimmo` from the product's Git root. Keep TeImMo's installed location available for skill bridges, and reinstall project skills after moving it. See the [full guide](https://github.com/VinhTimoon/TeImMo/blob/main/docs/USER-GUIDE.vi.md) for agent routing, native mode and recovery.
 
 ## Install from GitHub for development
 
@@ -279,8 +283,8 @@ To update a registry installation use `npm i -g teimmo@latest` (or `npm i -D tei
 - No deployment automation or normalized monetary cost accounting. Test commands execute with your user permissions.
 - Codex/Python and Antigravity/JavaScript demos are small. Chat probes validate selected behaviors, not every skill on every UI. App autocomplete has not been visually tested.
 
-cc-sdd 3.1.0 is bundled with its MIT attribution in [NOTICE](NOTICE). Other framework mechanisms are independently implemented and documented in [INTEGRATIONS](docs/INTEGRATIONS.md). Original TeImMo code is licensed under [Apache-2.0](LICENSE). Publishing targets the public npm registry explicitly; repository source and runtime package have different file lists. See [contributing](CONTRIBUTING.md), [security](SECURITY.md) and [release procedure](docs/RELEASING.md).
+The npm core has no production dependencies. cc-sdd 3.1.0 is an optional source-development dependency for the legacy workflow, retains its MIT attribution in [NOTICE](NOTICE), and is excluded from the npm runtime. Other framework mechanisms are independently implemented and documented in [INTEGRATIONS](https://github.com/VinhTimoon/TeImMo/blob/main/docs/INTEGRATIONS.md). Original TeImMo code is licensed under [Apache-2.0](LICENSE). Publishing targets the public npm registry explicitly; repository source and runtime package have different file lists. See [contributing](https://github.com/VinhTimoon/TeImMo/blob/main/CONTRIBUTING.md), [security](https://github.com/VinhTimoon/TeImMo/blob/main/SECURITY.md) and [release procedure](https://github.com/VinhTimoon/TeImMo/blob/main/docs/RELEASING.md).
 
 ## Comparative assessment
 
-See [the detailed Vietnamese comparison](docs/TEIMMO-COMPARISON.vi.md) of TeImMo 0.5 with 11 SDD entries and 7 harness entries (16 unique repositories). It separates upstream documentation from local evidence, documents a synthetic false-acceptance probe, and proposes prioritized improvements and a fair benchmark. TeImMo has not demonstrated superiority over those projects.
+See [the detailed Vietnamese comparison](https://github.com/VinhTimoon/TeImMo/blob/main/docs/TEIMMO-COMPARISON.vi.md) of TeImMo 0.5 with 11 SDD entries and 7 harness entries (16 unique repositories). It separates upstream documentation from local evidence, documents a synthetic false-acceptance probe, and proposes prioritized improvements and a fair benchmark. TeImMo has not demonstrated superiority over those projects.

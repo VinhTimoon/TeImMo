@@ -24,7 +24,7 @@ npm run test:package
 npm pack --ignore-scripts --json --pack-destination reports
 ```
 
-Xem manifest từ pack: phải có CLI, các runtime modules, runners, docs, README, LICENSE, NOTICE và cc-sdd được bundle đúng 3.1.0. Không có `.git`, `.harness`, `.cache`, `.env`, `.npmrc`, private reports hoặc project thử. Gói runtime không cần test/scripts contributor; source GitHub vẫn giữ chúng.
+Xem manifest từ pack: chỉ có CLI, runtime modules, dashboard, hỗ trợ skill, runner evidence Python, README, LICENSE, NOTICE và package metadata. Không có docs nghiên cứu, test, scripts contributor, cc-sdd, legacy, node_modules, `.git`, `.harness`, `.cache`, `.env`, `.npmrc`, reports hoặc project thử. Smoke kiểm tra whitelist chính xác, từ chối mọi file ngoài danh sách core. Source GitHub vẫn giữ tài liệu và bộ test; cc-sdd chỉ là devDependency cho legacy source.
 
 Smoke cài vào prefix tạm, chạy cả hai executable shim `teimmo`/`sddh`, chạy fixture hai task đến PASS và kiểm tra dashboard. Prefix/workspace được tự dọn. Không dùng `npm i -g` trên máy maintainer để thử. Ghi SHA/integrity của archive đã kiểm chứng; publish đúng archive đó, tránh pack lại một source đã thay đổi sau khi test.
 

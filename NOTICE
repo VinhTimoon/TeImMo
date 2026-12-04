@@ -2,7 +2,10 @@ TeImMo - The Immortal Moon
 Copyright 2026 TeImMo contributors
 Original code is licensed under Apache-2.0; see LICENSE.
 
-Includes cc-sdd 3.1.0 (https://github.com/gotalab/cc-sdd).
+The source development checkout optionally uses cc-sdd 3.1.0
+(https://github.com/gotalab/cc-sdd) for its legacy workflow.
+cc-sdd and the legacy workflow are not included in the npm core runtime.
+The following attribution applies to that source-only development dependency:
 
 MIT License
 

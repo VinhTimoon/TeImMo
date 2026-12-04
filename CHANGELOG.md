@@ -2,6 +2,9 @@
 
 ## 0.7.7 — experimental beta
 
+- Ship only core runtime files on npm; exclude contributor tests, research docs, scripts, cc-sdd and legacy. Keep source-only compatibility and positive manifest checks.
+- New projects get a stage/output workspace map, concrete product-tree instructions and per-stage call folders. Existing saved evidence paths remain compatible.
+
 - Prepare the first public npm distribution, registry installation instructions and temporary-prefix CLI validation. No global installation is performed on the maintainer's machine.
 - Resolve the invoked CLI path before checking the entrypoint, so npm's Unix symlink launches actually execute commands; keep helper imports passive. This defect was caught by real installed-bin smoke before npm publication.
 

@@ -2,6 +2,8 @@
 
 Checked 2026-12-03. This document records implementation provenance so users can distinguish bundled code from independently implemented patterns.
 
+Distribution update (2026-12-04): npm ships core only, with no production dependencies. cc-sdd and legacy.mjs are excluded; cc-sdd remains a source-only devDependency. The earlier bundled integration descriptions below are historical provenance.
+
 | Source | Mechanism used | Implementation | Verification |
 |---|---|---|---|
 | cc-sdd 3.1.0 | Native workflow skills for supported hosts | Bundled npm dependency, legacy.mjs init | Previous eight-profile installation tests; compatibility remains host-dependent |
