@@ -15,6 +15,7 @@ import {buildContext,readSource} from './context.mjs';
 import {obligations,inheritedChecks,checkObligations,carryObligations,retireObligation} from './obligations.mjs';
 import {activeRegressionChecks,carryableChecks,validateRegressionSupersessions,supersedeRegression,deriveRegressionCommand} from './regression-supersession.mjs';
 import {reopenPlan,recoverReplan,planReviewContext} from './replan.mjs';
+import {workspaceGuide} from './workspace-layout.mjs';
 
 const root = process.cwd();
 const home = path.join(root, '.harness');
@@ -32,6 +33,8 @@ const instructions = {
   'review-spec': 'Review specification compliance using the source and actual test results. Check every AC, missing behavior, scope expansion and vacuous tests. Return no files, approved boolean and findings array. Include concrete file references and affected AC in findings. This is a fresh review invocation.',
   'review-quality': 'Review maintainability, error handling, regressions, portability and test quality. Evaluate source directly. Return no files, approved boolean and findings array. Raise actionable defects with file references. This is a fresh review invocation.'
 };
+for(const stage of Object.keys(instructions))instructions[stage]+=' Follow the workspace map: '+workspaceGuide;
+instructions.design+=' Include a concrete product file tree and explain module responsibilities. Follow existing repo/toolchain conventions; do not create generic stage folders inside product code. Tasks and checks must use the same paths.';
 instructions.tasks += ' Every behavioral check MUST declare evidence:{format:"node-tap",tests:[{id:"test-1",name:"exact top-level node:test name",criteria:["AC-01"],cases:["C-01"]}]}; use node --test --test-reporter=tap tests/file.mjs with flat named tests and real assertions. For other languages use evidence format "json" and emit one JSON line {teimmoEvidence:1,tests:[{id:"test-1",status:"passed"|"failed"|"skipped"}]}. Generic lint/build checks use kind:"command",purpose:"..." and cannot cover AC. Each task must have independently executable checks; keep test names stable. Use NEW filenames, including after a change. Inherited tests remain mandatory.';
 instructions.analysis += ' Each task additionally needs files:["exact/product/path"] and checks:["check-1"] for bounded task execution. Each AC and domain case must bind to named tests through evidence.tests criteria/cases. Do not call generic command results business verification. Re-evaluate prior findings against CURRENT artifacts; resolved findings are history, not a new blocker. All authored documents must agree on scope.';
 instructions.requirements += ' Specify observable product behavior. Evidence metadata belongs in checks.json; do not require a duplicate product test file or metadata strings embedded in product code.';
@@ -71,6 +74,7 @@ function config() {
   assert(Number.isInteger(value.maxAttempts) && value.maxAttempts > 0 && value.maxAttempts <= 20, 'maxAttempts must be 1..20');
   assert(Number.isInteger(value.agentTimeoutMs) && value.agentTimeoutMs > 0 && value.agentTimeoutMs <= 3600000, 'agentTimeoutMs must be 1..3600000');
   assert(value.repairTestTimeouts===undefined||typeof value.repairTestTimeouts==='boolean','repairTestTimeouts must be boolean');
+  assert(value.stageFolders===undefined||typeof value.stageFolders==='boolean','stageFolders must be boolean');
   for(const key of ['maxCallsPerRun','maxRunMs'])if(value[key]!==undefined)assert(Number.isInteger(value[key])&&value[key]>0,key+' must be positive');
   assert(value.executionMode===undefined||['tasks','change'].includes(value.executionMode),'Unknown executionMode');
   assert(value.codexMode===undefined||['proposal','workspace'].includes(value.codexMode),'Unknown codexMode');
@@ -503,7 +507,6 @@ const help = [
   'teimmo regressions supersede <old-id> <replacement-id> <reason> (frozen audit record)',
   'teimmo adopt-plan (validate an authored plan, then require agent analysis and approval)',
   'teimmo serve [port] (read-only local dashboard; default chooses a free port)',
-  'sddh init <native-profile> | verify <legacy-feature> | handoff <legacy-feature>',
   'Start at the project Git root or in a new empty folder. Results: .harness/report.html'
 ].join('\n');
 async function main() {
@@ -556,6 +559,7 @@ async function main() {
     return;
   }
   if (['init','verify','handoff'].includes(command)) {
+    assert(fs.existsSync(fileURLToPath(new URL('./legacy.mjs',import.meta.url))),'Legacy cc-sdd workflow is source-only. Use teimmo new for the core harness workflow.');
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('./legacy.mjs', import.meta.url)), command, ...args], { stdio: 'inherit' });
     process.exitCode = result.status || 0;
     return;
@@ -611,7 +615,8 @@ async function main() {
       assert(!fs.existsSync(spec), 'Existing harness-spec folder found; preserve it and use an empty workspace for new initialization');
       write(path.join(home, '.gitignore'), '*\n');
       write(path.join(spec, 'conversation.md'), '# Idea\n\n' + args.join(' ') + '\n');
-      write(path.join(home, 'config.json'), JSON.stringify({ maxAttempts: 5, agentTimeoutMs: 900000, repairTestTimeouts:true, maxCallsPerRun:30, maxRunMs:1800000, executionMode:'tasks', adapters: {}, routes: {} }, null, 2));
+      write(path.join(spec,'WORKSPACE.md'),workspaceGuide);
+      write(path.join(home, 'config.json'), JSON.stringify({ maxAttempts: 5, agentTimeoutMs: 900000, repairTestTimeouts:true, stageFolders:true, maxCallsPerRun:30, maxRunMs:1800000, executionMode:'tasks', adapters: {}, routes: {} }, null, 2));
       state = { version: 3, title: args.join(' '), phase: 'discussion', status: 'NEW', agent: 'codex', model: null, history: [], metrics: { calls: 0, agentMs: 0 } };
       save(state); report(state); return;
     }

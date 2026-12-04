@@ -15,7 +15,9 @@ try {
 const packed=JSON.parse(run(['pack','--ignore-scripts','--json','--pack-destination',prefix]));
 const names=new Set(packed[0].files.map(file=>file.path));
 const version=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version;
-for(const required of ['LICENSE','NOTICE','README.md','CONTRIBUTING.md','SECURITY.md','replan.mjs',`docs/evidence/validation-v${version}.json`])if(!names.has(required))throw new Error('Package missing '+required);
+const allowed=new Set([...JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).files,'package.json']);
+for(const required of allowed)if(!names.has(required))throw new Error('Package missing '+required);
+for(const file of names)if(!allowed.has(file))throw new Error('Non-core file in package: '+file);
 for(const file of names)if(/^(?:\.harness|\.cache|reports|examples)\/|(?:^|\/)\.env(?:\.|$)/.test(file))throw new Error('Private file in package: '+file);
 run(['install','--prefix',prefix,'--ignore-scripts','--no-audit','--no-fund','--offline',path.join(prefix,packed[0].filename)]);
 const test=spawnSync(process.execPath,[path.join(root,'tests/package-smoke.mjs'),path.join(prefix,'node_modules/teimmo/cli.mjs')],{cwd:root,stdio:'inherit',timeout:120000});

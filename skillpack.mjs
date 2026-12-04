@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {workspaceGuide} from './workspace-layout.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {assert,readJson,relativeFile,write,digest,applyFiles} from './artifacts.mjs';
@@ -50,6 +51,8 @@ For a multi-module project first map actors, modules, contracts, ownership and j
 The gate blocks unresolved questions, proposed decisions, unsourced rules, unreviewed dimensions and missing case/AC/check mappings. It does not judge assertion strength automatically. A frozen domain is included in the acceptance hash. Replan is required to revise it. After change, reconcile inherited cases before accepting new behavior.
 `;
 const runnerReference=`# TeImMo runner bridge
+
+${workspaceGuide}
 
 Run commands from the actual project root using:
 

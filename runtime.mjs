@@ -3,6 +3,7 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { assert, write } from './artifacts.mjs';
 import {prepareWorkspace,collectWorkspace} from './native-workspace.mjs';
+import {callGroup} from './workspace-layout.mjs';
 
 export function agentCommand(agent, model, prompt, custom = {}) {
   if (Object.hasOwn(custom, agent)) {
@@ -131,7 +132,7 @@ export async function execute(argv, timeoutMs, log, cwd = process.cwd(), input =
   });
 }
 export async function invoke(root, route, prompt, config, id, native = null) {
-  const directory = path.join(root, '.harness', 'calls');
+  const directory = path.join(root, '.harness', 'calls',...(config.stageFolders?[callGroup(id)]:[]));
   const promptFile = path.join(directory, id + '.prompt.txt');
   const answerFile = path.join(directory, id + '.answer.json');
   write(promptFile, prompt);

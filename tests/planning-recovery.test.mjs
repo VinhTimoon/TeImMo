@@ -16,7 +16,7 @@ function project(t,tail,maxAttempts=3){
  ok('new','Planning recovery');
  const adapter=path.join(root,'.harness/adapter.mjs');
  fs.writeFileSync(adapter,fs.readFileSync(path.join(base,'tests/fixture-agent.mjs'),'utf8').replace('console.log(JSON.stringify(response));',tail));
- fs.writeFileSync(path.join(root,'.harness/config.json'),JSON.stringify({maxAttempts,agentTimeoutMs:10000,adapters:{fixture:{command:process.execPath,args:[adapter,'{promptFile}']}},routes:{}}));ok('switch','fixture');
+ fs.writeFileSync(path.join(root,'.harness/config.json'),JSON.stringify({maxAttempts,stageFolders:true,agentTimeoutMs:10000,adapters:{fixture:{command:process.execPath,args:[adapter,'{promptFile}']}},routes:{}}));ok('switch','fixture');
  return {root,run,ok,state:()=>JSON.parse(fs.readFileSync(path.join(root,'.harness/state.json')))};
 }
 test('malformed JSON is diagnosed with its original syntax error and successful transport is retryable',t=>{
@@ -77,7 +77,7 @@ function timeoutProject(t,enabled){
 test('bounded test timeout becomes real failure evidence and repairs a hanging product without changing frozen tests',t=>{
  const f=timeoutProject(t,true);const frozen=fs.readFileSync(path.join(f.root,'tests/acceptance.mjs'),'utf8');f.ok('run');
  const s=f.state();assert.equal(s.status,'PASS');assert.ok(s.history.some(e=>e.stage==='verification'&&e.status==='FAIL'&&e.detail.includes('"timedOut":true')));assert.ok(s.history.some(e=>e.stage==='repair'&&e.status==='RUNNING'));assert.ok(s.checks.every(c=>c.code===0&&c.evidence.valid));assert.equal(fs.readFileSync(path.join(f.root,'tests/acceptance.mjs'),'utf8'),frozen);
- const repair=fs.readdirSync(path.join(f.root,'.harness/calls')).find(x=>x.startsWith('repair-')&&x.endsWith('.prompt.txt'));assert.match(fs.readFileSync(path.join(f.root,'.harness/calls',repair),'utf8'),/EXECUTION.*"timedOut":true/);
+ const repair=fs.readdirSync(path.join(f.root,'.harness/calls/repair')).find(x=>x.startsWith('repair-')&&x.endsWith('.prompt.txt'));assert.match(fs.readFileSync(path.join(f.root,'.harness/calls/repair',repair),'utf8'),/EXECUTION.*"timedOut":true/);
 });
 test('legacy timeout policy still blocks instead of silently enabling repair',t=>{
  const f=timeoutProject(t,false);assert.equal(f.run('run').status,1);assert.equal(f.state().status,'BLOCKED');assert.equal(f.state().history.filter(e=>e.stage==='repair'&&e.status==='RUNNING').length,0);
