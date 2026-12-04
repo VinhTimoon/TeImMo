@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.9 — candidate, unpublished
+
+- Expose discovery marker and pending business-draft signals in read-only context. A draft equal to the saved domain is not treated as pending; metadata inspection never rewrites chat records.
+
+- Put native file bootstrap guidance before tool calls; avoid unnecessary shell listings when restoring brainstorming context. Keep a pending domain draft when validation is not permitted; do not bypass a denied command or claim readiness.
+- Diagnose Antigravity empty SUCCESS responses with denied_actions as a permission failure, rather than retrying them as malformed model JSON. Valid file-reading fallback responses remain accepted.
+- Document the distinction between local metadata commands and model execution loops, and the remaining interactive host permission requirements measured in live onboarding.
+
 ## 0.7.8 — experimental beta
 
 - Add `setup [idea]` to initialize Git/discovery, business records and eight project skills in one command without calling a model. Missing ideas remain explicitly unknown for brainstorming.

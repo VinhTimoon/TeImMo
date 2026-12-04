@@ -169,6 +169,7 @@ npx --yes teimmo@latest serve 0
 ## Những điều cần biết khi bắt đầu
 
 - Brainstorm dùng agent đang chat. Runner gọi CLI riêng: cần Codex CLI (`codex`) hoặc Antigravity CLI (`agy`) đã đăng nhập và toolchain sản phẩm sẵn sàng. App/IDE không tự bảo đảm CLI đã cài. Runner mặc định dùng Codex; để giao cho Antigravity, yêu cầu agent đặt route bằng `switch antigravity gemini-4-hydrogen-low` qua bridge trước khi chạy. Kiểm tra ID bằng `agy models`; model phải thuộc quyền tài khoản.
+- Antigravity có thể hỏi quyền terminal ngay cả trong mode accept-edits. Chỉ xem xét và cấp quyền cho lệnh đúng workspace/phạm vi; đọc context và `domain save` là thao tác metadata, còn `run`/`recheck` có thể gọi model hoặc sửa sản phẩm. Nếu muốn brainstorm nhưng vẫn lưu domain đã validation, nói “chưa chạy loop triển khai”, thay vì cấm mọi lệnh runner. Trong CLI headless, một quyền bị từ chối có thể làm provider trả câu trả lời rỗng: đó không phải brainstorm thành công. Nếu không có quyền validate, agent chỉ lưu draft và phải báo rõ.
 - Nếu không thấy skill: kiểm tra đang mở đúng gốc sản phẩm, reload skill/chat và kiểm tra `.agents/skills`. Menu do client quản lý; `@` không phải cú pháp chung của TeImMo.
 - Có thể chạy lại `setup` để liên kết lại skill. Khi dùng npx, bridge trỏ vào npm cache; nếu xóa/di chuyển cache, chạy lại setup. Không ghi đè skill tùy chỉnh khi installer báo cần đối chiếu.
 - Nghiệp vụ chưa rõ phải hỏi người dùng. Setup không tự duyệt; không sửa state hoặc bỏ assertion để ép PASS. Review/test vẫn cần đánh giá chất lượng.
@@ -180,6 +181,7 @@ Nếu đã cài global bằng `npm i -g teimmo`, dùng `teimmo setup`. Nếu cà
 
 - [Hướng dẫn sử dụng chi tiết](https://github.com/VinhTimoon/TeImMo/blob/main/docs/USER-GUIDE.vi.md): routing, ngân sách, native mode, recovery và thay đổi yêu cầu.
 - [Nghiên cứu, so sánh và bằng chứng](https://github.com/VinhTimoon/TeImMo/blob/main/docs/RESEARCH.md): toàn bộ phần nghiên cứu tách khỏi README này.
+- [Kiểm thử onboarding live](https://github.com/VinhTimoon/TeImMo/blob/main/docs/ONBOARDING-LIVE.vi.md): kết quả Codex, Hydrogen, quyền host và những điểm chưa qualify.
 - [Đóng góp](https://github.com/VinhTimoon/TeImMo/blob/main/CONTRIBUTING.md) · [Bảo mật](https://github.com/VinhTimoon/TeImMo/blob/main/SECURITY.md) · [Changelog](https://github.com/VinhTimoon/TeImMo/blob/main/CHANGELOG.md).
 
 Mã nguồn TeImMo dùng [Apache-2.0](LICENSE); giữ [NOTICE](NOTICE). **Beta dùng có giám sát.**
