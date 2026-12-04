@@ -497,6 +497,7 @@ function importSpec(source) {
 }
 const help = [
   'TeImMo — The Immortal Moon (sddh remains a CLI alias)',
+  'teimmo setup [idea] (initialize discovery, business record and project skills; safe to rerun)',
   'sddh new <idea> | discuss <answer> | run | approve | replan | status',
   'sddh switch <agent> [model] | route <stage|review> <agent> [model]',
   'sddh analyze | change <request> | import <spec-folder> | pause | recover | recheck',
@@ -596,13 +597,13 @@ async function main() {
   let state;
   try {
     relativeFile(root, 'harness-spec');
-    recoverChange();
-    recoverWrites(root);
-    recoverReplan(root);
+    if(command==='setup')assert(!fs.readdirSync(home).some(name=>name.startsWith('pending-')),'Pending transaction found; inspect and recover before setup');
+    else { recoverChange(); recoverWrites(root); recoverReplan(root); }
     if(command==='skills'){console.log(JSON.stringify(installSkills(root),null,2));return;}
-    if (command === 'new') {
-      assert(!fs.existsSync(stateFile), 'Already initialized');
-      assert(args.join(' ').trim(), 'Provide an idea');
+    if (command === 'new' || command === 'setup') {
+      const setup=command==='setup',created=!fs.existsSync(stateFile);
+      assert(setup||created, 'Already initialized');
+      assert(setup||args.join(' ').trim(), 'Provide an idea');
       const git = spawnSync('git', ['rev-parse','--show-toplevel'], { encoding: 'utf8' });
       if (git.status === 0) {
         // Windows short names and macOS /var aliases can name the same directory
@@ -612,13 +613,24 @@ async function main() {
         assert(gitRoot.dev===cwd.dev&&gitRoot.ino===cwd.ino,'Run at Git root');
       }
       else assert(spawnSync('git', ['init','-q']).status === 0, 'Git init failed');
+      if(created){
       assert(!fs.existsSync(spec), 'Existing harness-spec folder found; preserve it and use an empty workspace for new initialization');
+      assert(!fs.existsSync(path.join(home,'config.json')),'Existing local config without state; preserve it and restore the project before setup');
+      const idea=args.join(' ').trim();
       write(path.join(home, '.gitignore'), '*\n');
-      write(path.join(spec, 'conversation.md'), '# Idea\n\n' + args.join(' ') + '\n');
+      write(path.join(spec, 'conversation.md'), idea?'# Idea\n\n'+idea+'\n':'# Discovery\n\nNo product idea has been supplied. Ask the user through brainstorm before defining product scope or business decisions.\n');
       write(path.join(spec,'WORKSPACE.md'),workspaceGuide);
       write(path.join(home, 'config.json'), JSON.stringify({ maxAttempts: 5, agentTimeoutMs: 900000, repairTestTimeouts:true, stageFolders:true, maxCallsPerRun:30, maxRunMs:1800000, executionMode:'tasks', adapters: {}, routes: {} }, null, 2));
-      state = { version: 3, title: args.join(' '), phase: 'discussion', status: 'NEW', agent: 'codex', model: null, history: [], metrics: { calls: 0, agentMs: 0 } };
-      save(state); report(state); return;
+      state = { version: 3, title: idea||'Project discovery: '+path.basename(root), phase: 'discussion', status: 'NEW', agent: 'codex', model: null, history: [], metrics: { calls: 0, agentMs: 0 } };
+      save(state); report(state);
+      }else state=readJson(stateFile);
+      if(!setup)return;
+      let domain='preserved';const domainFile=path.join(spec,'domain.json');
+      if(!fs.existsSync(domainFile)&&state.phase==='discussion'&&!state.contractHash){
+        write(domainFile,JSON.stringify(domainTemplate(),null,2));state.domainRequired=true;save(state);report(state);domain='initialized';
+      }else if(!fs.existsSync(domainFile))domain='not enabled: preserve current contract';
+      const skills=installSkills(root);
+      console.log(JSON.stringify({ready:true,created,domain,skills,ideaApplied:created&&Boolean(args.join(' ').trim()),next:{codex:'$teimmo-brainstorm',antigravity:'/teimmo-brainstorm'},note:'Open this project in your agent; reload skills or start a new chat. No model was called and no plan was approved.'},null,2));return;
     }
     state = readJson(stateFile);
     if(command==='regressions'){
@@ -734,7 +746,7 @@ async function main() {
   } catch (error) {
     if (error instanceof PauseRequested) return;
     if (error instanceof BudgetReached) {process.exitCode=1;return;}
-    if (state) event(state, state.phase, 'BLOCKED', error.message);
+    if (state && command!=='setup') event(state, state.phase, 'BLOCKED', error.message);
     throw error;
   } finally {
     fs.closeSync(fd); fs.unlinkSync(lock);

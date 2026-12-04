@@ -21,6 +21,13 @@ const run=(...args)=>{
  const result=spawnSync(process.execPath,[cli,...args],{cwd,encoding:'utf8',timeout:30000});
  assert.equal(result.status,0,result.stderr+'\n'+result.stdout);return result.stdout;
 };
+const discovery=path.join(cwd,'discovery-probe');fs.mkdirSync(discovery);assert.equal(spawnSync('git',['init','-q'],{cwd:discovery}).status,0);
+for(let attempt=0;attempt<2;attempt++){
+ const r=spawnSync(process.execPath,[cli,'setup'],{cwd:discovery,encoding:'utf8',timeout:30000});assert.equal(r.status,0,r.stderr);
+ const result=JSON.parse(r.stdout);assert.equal(result.created,attempt===0);assert.equal(result.skills.installed.length,8);
+}
+assert.equal(JSON.parse(fs.readFileSync(path.join(discovery,'.harness/state.json'))).metrics.calls,0);
+fs.rmSync(discovery,{recursive:true,force:true});
 run('new','Packaged task delivery smoke test');
 const skills=JSON.parse(run('skills','install'));assert.equal(skills.installed.length,8);
 const manifest=JSON.parse(fs.readFileSync(path.join(cwd,'.harness/skills.json')));
