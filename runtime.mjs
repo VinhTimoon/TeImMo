@@ -42,6 +42,7 @@ export function parseResponse(text) {
   }
   assert(object && typeof object === 'object' && !Array.isArray(object), 'Expected response object');
   if (object.event === 'result') return parseResponse(JSON.stringify(object.result));
+  assert(!(object.denied_actions?.length&&typeof object.response==='string'&&!object.response.trim()),'Provider returned no answer after tool permission denial: '+JSON.stringify(object.denied_actions));
   if (object.status !== undefined) assert(object.status === 'SUCCESS', 'Provider did not complete successfully: ' + object.status + ' ' + (object.error || ''));
   assert(!object.is_error && !object.error, 'Provider reported an error: ' + (object.error || object.result || 'unknown'));
   if (object?.type === 'text') return parseResponse(object.part?.text || object.text || '');

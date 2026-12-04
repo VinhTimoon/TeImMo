@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import {isDeepStrictEqual} from 'node:util';
 import { analyze, applyFiles, assert, contractDigest, digest, inventory, readJson, recoverWrites, relativeFile, snapshot, testDigest, write } from './artifacts.mjs';
 import { agentCommand, invoke, ResponseProtocolError } from './runtime.mjs';
 export { agentCommand, execute } from './runtime.mjs';
@@ -21,6 +22,7 @@ const root = process.cwd();
 const home = path.join(root, '.harness');
 const spec = path.join(root, 'harness-spec');
 const stateFile = path.join(home, 'state.json');
+const discoveryPlaceholder='# Discovery\n\nNo product idea has been supplied. Ask the user through brainstorm before defining product scope or business decisions.\n';
 const stages = ['discussion', 'requirements', 'design', 'tasks', 'analysis', 'approval', 'implementation', 'verification', 'review-spec', 'review-quality', 'complete'];
 const instructions = {
   discussion: 'Discuss the idea. Identify users, problem, alternatives, smallest useful MVP and assumptions. Ask up to 3 consequential unanswered questions. If user decisions suffice, set ready=true and questions=[]. Write ONLY harness-spec/brief.md. Do not implement.',
@@ -544,7 +546,14 @@ async function main() {
     for(const name of ['conversation.md','brief.md','requirements.md','design.md','tasks.md','baseline.md']) {
       const file=path.join(spec,name);if(fs.existsSync(file))documents[name]=fs.readFileSync(file,'utf8');
     }
-    console.log(JSON.stringify({title:current.title,phase:current.phase,status:verdictOf(current),routing:routing(current),planError,domain:fs.existsSync(domainFile)?readJson(domainFile):null,business:inspectDomain(root,plan,current.domainRequired),documents,taskRuns:current.taskRuns||[],obligations:obligations(root),approvalReceipt:current.approvalReceipt||null,findings:current.findings||[],checks:current.checks||[],recentEvents:current.history.slice(-8),instruction:'Load before continuing a chat or switching agents. A missing/unresolved decision is not consent. Structural case coverage does not prove all business cases.'},null,2));
+    const domainRecord=fs.existsSync(domainFile)?readJson(domainFile):null,draftFile=path.join(home,'domain-candidate.json');
+    let pendingBusinessDraft=null;
+    if(fs.existsSync(draftFile)){
+      try{const draft=readJson(draftFile);if(!isDeepStrictEqual(draft,domainRecord))pendingBusinessDraft={path:'.harness/domain-candidate.json',validated:false};}
+      catch{pendingBusinessDraft={path:'.harness/domain-candidate.json',validated:false,readable:false};}
+    }
+    const discovery={ideaRecorded:Boolean(domainRecord?.purpose?.trim()),conversationIsSetupPlaceholder:documents['conversation.md']?.trim()===discoveryPlaceholder.trim(),pendingBusinessDraft};
+    console.log(JSON.stringify({title:current.title,phase:current.phase,status:verdictOf(current),routing:routing(current),discovery,planError,domain:fs.existsSync(domainFile)?readJson(domainFile):null,business:inspectDomain(root,plan,current.domainRequired),documents,taskRuns:current.taskRuns||[],obligations:obligations(root),approvalReceipt:current.approvalReceipt||null,findings:current.findings||[],checks:current.checks||[],recentEvents:current.history.slice(-8),instruction:'Load before continuing a chat or switching agents. A missing/unresolved decision is not consent. Structural case coverage does not prove all business cases.'},null,2));
     return;
   }
   if (command === 'doctor') {
@@ -618,7 +627,7 @@ async function main() {
       assert(!fs.existsSync(path.join(home,'config.json')),'Existing local config without state; preserve it and restore the project before setup');
       const idea=args.join(' ').trim();
       write(path.join(home, '.gitignore'), '*\n');
-      write(path.join(spec, 'conversation.md'), idea?'# Idea\n\n'+idea+'\n':'# Discovery\n\nNo product idea has been supplied. Ask the user through brainstorm before defining product scope or business decisions.\n');
+      write(path.join(spec, 'conversation.md'), idea?'# Idea\n\n'+idea+'\n':discoveryPlaceholder);
       write(path.join(spec,'WORKSPACE.md'),workspaceGuide);
       write(path.join(home, 'config.json'), JSON.stringify({ maxAttempts: 5, agentTimeoutMs: 900000, repairTestTimeouts:true, stageFolders:true, maxCallsPerRun:30, maxRunMs:1800000, executionMode:'tasks', adapters: {}, routes: {} }, null, 2));
       state = { version: 3, title: idea||'Project discovery: '+path.basename(root), phase: 'discussion', status: 'NEW', agent: 'codex', model: null, history: [], metrics: { calls: 0, agentMs: 0 } };

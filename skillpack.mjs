@@ -54,6 +54,16 @@ const runnerReference=`# TeImMo runner bridge
 
 ${workspaceGuide}
 
+## Discovery bootstrap without a shell
+
+For brainstorming in a workspace already prepared by setup, start with the host's native file-reading tools on harness-spec/WORKSPACE.md, harness-spec/conversation.md, harness-spec/domain.json, .harness/state.json and .harness/config.json. These known files are enough to begin asking questions. Do not start with a terminal directory listing, version probe or tests merely to restore context. Use native directory/source reading only when an existing product actually needs inspection.
+
+Use the bridge below when terminal execution is already permitted. Never retry a denied command through a different shell or tool. If terminal permission is not available, keep brainstorming with allowed file tools: save the brief and a COMPLETE candidate business record at .harness/domain-candidate.json. Clearly label that candidate as pending validation; do not directly replace domain.json to bypass domain save, and do not claim the business gate is ready. Read a pending candidate alongside the brief when continuing discovery, treating it as an unvalidated draft. A permitted domain save is required before planning approval.
+
+For each artifact, use one create/update operation per file per patch batch. Append the actual user idea to conversation.md once; never recreate the whole workflow or invent answers to close questions. Resource/permission failure is not completion: report which artifacts were actually saved and which command remains unavailable.
+
+The context command exposes discovery.ideaRecorded, conversationIsSetupPlaceholder and pendingBusinessDraft. A setup marker alongside a real idea in brief/domain is stale boilerplate, not permission to reset. A pending draft must be read and reconciled, but is not an approved or validated business contract.
+
 Run commands from the actual project root using:
 
     node <absolute-skill-directory>/scripts/teimmo.mjs COMMAND
@@ -92,7 +102,7 @@ export function installSkills(root) {
  for(const [mode,detail] of Object.entries(modes)) {
   const name='teimmo-'+mode,folder='.agents/skills/'+name;
   const files={
-   'SKILL.md':`---\nname: ${name}\ndescription: ${detail.description}\n---\n\n# TeImMo — ${mode}\n\nUse the user's language. This is the ${mode} workflow of TeImMo — The Immortal Moon. Preserve the user's chosen scope and supported decisions.\n\nRead [runner commands](references/runner.md) for executable operations and [business record](references/domain.md) when reading or recording domain decisions/cases. Load project context before continuing an existing project.\n\n${detail.procedure}\n\nNext relevant workflow: teimmo-${detail.next}; use it only when the user task calls for that stage.\n`,
+   'SKILL.md':`---\nname: ${name}\ndescription: ${detail.description}\n---\n\n# TeImMo — ${mode}\n\nUse the user's language. This is the ${mode} workflow of TeImMo — The Immortal Moon. Preserve the user's chosen scope and supported decisions.\n\nWhen the host provides native file-reading tools, use them FIRST on the known TeImMo files in harness-spec and .harness. Do not launch a terminal directory listing in parallel with reading these instructions. Terminal commands require separate host permission; never retry a denied command through another tool.\n\nRead [runner commands](references/runner.md) for executable operations and [business record](references/domain.md) when reading or recording domain decisions/cases. Load project context before continuing an existing project.\n\n${detail.procedure}\n\nNext relevant workflow: teimmo-${detail.next}; use it only when the user task calls for that stage.\n`,
    'references/domain.md':domainReference,
    'references/runner.md':runnerReference,
    'agents/openai.yaml':`interface:\n  display_name: "TeImMo ${mode}"\n  short_description: "TeImMo ${mode} workflow with durable context"\n  default_prompt: "Use $${name} for the current project."\n`,

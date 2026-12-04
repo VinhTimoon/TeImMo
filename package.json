@@ -1,6 +1,6 @@
 {
   "name": "teimmo",
-  "version": "0.7.8",
+  "version": "0.7.9",
   "description": "TeImMo - The Immortal Moon: durable business context, chat skills and verified delivery loops",
   "type": "module",
   "engines": {
