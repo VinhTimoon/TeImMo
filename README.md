@@ -83,6 +83,12 @@ Use the provider's official installation/login flow: [Codex](https://developers.
 
 ## Install from npm
 
+**One-command workspace setup (0.7.8+):** from the folder you want to work in, run `teimmo setup`. It prepares Git if necessary, a discovery record, the business gate and all eight project skills. An idea is optional: `teimmo setup "Your actual idea"`. Rerunning setup preserves existing decisions, configuration and checkpoints; it does not approve or run a plan.
+
+Without a global installation, use `npx --yes teimmo@latest setup`. This executes the npm version from npm's cache; if you clear/move that cache, rerun setup to relink the skill bridge. With a local dependency use `npx teimmo setup` after updating that dependency to 0.7.8+. Installing TeImMo alone does not inject skills into every workspace automatically.
+
+Open this product folder in Codex or Antigravity, reload skills/start a new chat, then send `$teimmo-brainstorm Your idea...` in Codex or `/teimmo-brainstorm Your idea...` in Antigravity. No model quota is used during setup. If discovery was initialized without an idea, the agent asks for your actual goal before defining scope.
+
 The npm archive contains only the harness runtime, generated-skill support, dashboard, Python evidence adapter, README and licensing files. It has no production dependencies and includes no contributor tests, benchmarks, research docs, source scripts, cc-sdd or legacy workflow. The full contributor material remains on GitHub.
 
 New projects receive `harness-spec/WORKSPACE.md` with the stage/output map. Private call artifacts are grouped under `.harness/calls/<stage>/`; the design must define a concrete product module/file tree before tasks implement it. Existing projects retain prior evidence paths; `stageFolders: true` opts future calls into grouping. Product directories follow the actual language/framework and are created for approved files, not as empty workflow folders.
@@ -100,11 +106,8 @@ Start in a new project directory:
 mkdir my-app
 cd my-app
 git init
-teimmo new "A short description of the product idea"
-teimmo domain init
-teimmo skills install
+teimmo setup
 teimmo doctor codex
-teimmo run
 teimmo status
 ```
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.8 — experimental beta
+
+- Add `setup [idea]` to initialize Git/discovery, business records and eight project skills in one command without calling a model. Missing ideas remain explicitly unknown for brainstorming.
+- Repeated setup preserves existing contracts, configuration, state and customized skills; pending transactions and orphaned specification/config records require explicit recovery instead of reset.
+- Keep the core-only npm file list and installed-bin/skill/acceptance smoke. Document host skill reload and npm-cache bridge relinking.
+
 ## 0.7.7 — experimental beta
 
 - Ship only core runtime files on npm; exclude contributor tests, research docs, scripts, cc-sdd and legacy. Keep source-only compatibility and positive manifest checks.

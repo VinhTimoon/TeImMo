@@ -1,5 +1,7 @@
 # Bắt đầu với TeImMo — The Immortal Moon
 
+**Quick start từ 0.7.8:** chạy `teimmo setup` trong thư mục dự án; hoặc `npx --yes teimmo@latest setup` để không cài global. Mở workspace trong agent, reload skill/chat rồi gọi `$teimmo-brainstorm` hoặc `/teimmo-brainstorm`. Một lệnh thay cho chuỗi new + domain init + skills install; có thể để ý tưởng sang lúc chat và chạy lại setup không reset workflow.
+
 TeImMo giúp giữ mạch nghiệp vụ và bằng chứng xuyên suốt từ ý tưởng đến nghiệm thu, kể cả khi đổi chat hoặc đổi agent. Phiên bản 0.7.7 là beta có giám sát. Xem [hướng dẫn đầy đủ từng bước](USER-GUIDE.vi.md), [benchmark từ ý tưởng mới](P0-FIXED-BENCHMARK.vi.md) và [kết quả skill/native mới nhất](VALIDATION-v0.7.7.md).
 
 Bản 0.6 yêu cầu test có tên và kết quả thực thi có cấu trúc. Lệnh chỉ trả exit code 0 không đủ chứng minh nghiệp vụ. Dự án mới chạy từng task có phạm vi file/check rõ; test đã nghiệm thu được giữ qua change; context báo file đã đọc, đọc một phần hoặc bị bỏ. Xem [giao thức và cách nâng cấp dự án cũ](EVIDENCE-v0.6.md) trước khi chuyển từ 0.5. Bộ kiểm tra này không chứng minh assertion luôn đúng hoặc bao phủ mọi nghiệp vụ.

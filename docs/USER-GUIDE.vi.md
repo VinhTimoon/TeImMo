@@ -1,5 +1,9 @@
 # TeImMo — Hướng dẫn sử dụng đầy đủ
 
+**Từ 0.7.8, bắt đầu bằng một lệnh:** trong thư mục sản phẩm chạy `teimmo setup` (đã cài CLI), hoặc `npx --yes teimmo@latest setup` nếu không cài global. Lệnh gộp khởi tạo Git khi cần, tạo discovery/domain và cài 8 skill; ý tưởng có thể cung cấp sau trong brainstorm. Nếu dùng bản npx từ cache, xóa/di chuyển cache có thể làm bridge mất đường dẫn: chạy lại setup để nối lại.
+
+Sau setup, mở workspace đó trong agent, tải lại skill/chat rồi gọi `$teimmo-brainstorm` (Codex) hoặc `/teimmo-brainstorm` (Antigravity). Không chạy lại new/domain init trên workspace đã được setup. Có thể chạy setup nhiều lần: nó giữ nguyên yêu cầu, config và checkpoint, không tự duyệt hay gọi model. Các bước new/domain init/skills install bên dưới vẫn dành cho thao tác nâng cao và tương thích phiên bản cũ.
+
 Áp dụng cho **0.7.7**, beta dùng có giám sát. TeImMo giữ yêu cầu, quyết định nghiệp vụ, test và tiến độ trong file của dự án; agent có thể đọc lại khi đổi chat. Bạn vẫn quyết định nghiệp vụ, kiểm tra kế hoạch và phê duyệt nghiệm thu. Xem [kết quả đo và giới hạn](VALIDATION-v0.7.7.md).
 
 ## 1. Chuẩn bị
