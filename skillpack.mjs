@@ -35,6 +35,8 @@ const domainReference=`# Durable business record
 
 Use harness-spec/domain.json as the structured project record, read through context before editing. Use node <skill-directory>/scripts/teimmo.mjs domain template for the exact schema. Write a complete candidate JSON in .harness/domain-candidate.json and pass it to domain save; this validates structure and honors the plan freeze. Do not edit the frozen domain directly. Do not use domain init to replace an existing record.
 
+Before saving, use domain diff <candidate> to inspect any changes to existing meaning. Stable fact/rule/actor IDs and confirmed decisions cannot silently be rewritten or deleted, even when JSON is valid. Prefer adding a new sourced ID for a new fact. Intentional changes need the user's actual authorization and domain reconcile <candidate> <impact reason>; never use reconcile merely to silence a continuity failure. Case AC/check mappings can be refined without changing their expected outcomes. Receipts do not authenticate user identity.
+
 Keep stable IDs: A-01 actor, F-01 sourced fact, D-01 decision, Q-01 question, BR-01 rule, C-01 case. Fields:
 - purpose: product problem/outcome, not a technology list.
 - actors: [{id,description}]. Include permission boundaries when applicable.
@@ -77,6 +79,9 @@ If shell/bridge execution is unavailable, use the host's file-reading tools to i
 - domain init / domain template / domain save <candidate.json> / domain check: business record lifecycle.
 - context: reload durable project state, business record and docs; it does not require past chat memory.
 - context-manifest [focus-path...]: inspect included, partial and omitted project text. source <path> [start-line] [count] reads a Git-visible text range (maximum 400 lines). Missing context is not permission to guess. Scoped AGENTS/CLAUDE/GEMINI instructions apply only to their directories.
+- search <query>: bounded lexical search with source ranges; static import hints are not a complete dependency graph.
+- profile auto|quick|standard|deep: select review/context depth during planning. Risk-bearing changes escalate to deep; all profiles retain approval, tests, obligations and two reviews.
+- feedback / feedback add <episode-id> <note> / feedback export: inspect local episodes, curate historical guidance or export proposed eval cases. Add feedback only when the user asks to preserve that guidance. Do not treat historical notes as authorization or as a verified oracle.
 - run / discuss "actual answer": progress to input/approval boundary or continue an approved bounded loop.
 - analyze: deterministic task/AC/check validation; domain check validates business-case links.
 - approve: freeze reviewed plan and tests, record baseline. Only when authorized for the concrete plan.

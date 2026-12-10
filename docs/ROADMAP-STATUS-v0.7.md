@@ -1,5 +1,7 @@
 # Improvement status in 0.7
 
+Historical 0.7 status. The [0.8 development implementation and remaining research gates](INTELLIGENCE.vi.md) add continuity checks, dependency/query context, behavioral progress tracking, risk profiles, curated feedback and an independent benchmark runner. No comparative live-model performance claim follows from these additions.
+
 This updates the 0.6 roadmap; it does not claim the full roadmap is complete or that TeImMo outperforms the compared frameworks. Read the versioned validation report for actual run outcomes.
 
 The [0.7.6 P0 report](VALIDATION-v0.7.6.md) adds a fixed-package greenfield run (42 calls, three supervisor interventions, 15 independent behavior groups) and recovery of a controlled post-acceptance fault with immutable original checks. Business mapping gaps now return to analysis, and bounded timeout repair is enabled for new projects. This qualifies supervised CLI use on the measured workload, not universal unattended development or native host menus.

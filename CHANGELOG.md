@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.0 — development, unpublished
+
+- Reject changes to established business identity/content before saving model or CLI proposals; provide read-only domain diffs and explicit reasoned reconciliation receipts.
+- Rank context using task imports, failure queries and source ranges; keep omitted/scoped instruction status visible.
+- Detect repeated behavioral failures despite source churn or short repair oscillations. Preserve bounded budgets and explicit routing changes.
+- Allow explicitly configured repair escalation routes after a measured stall, without increasing budgets or implicitly selecting a provider/model.
+- Add auto/quick/standard/deep planning profiles with risk escalation and unchanged acceptance/review obligations.
+- Capture local failure episodes, curate stage/file-scoped feedback and export proposed evaluation cases without automatically modifying the harness.
+- Add a source-only paired benchmark runner with frozen input snapshots, separate hash-checked named oracles, retained failed trials and explicit unknown cost/effort metrics.
+
+See [implementation and research limits](docs/INTELLIGENCE.vi.md). Fixture checks do not establish live-model performance or statistical superiority.
+
 ## 0.7.9 — candidate, unpublished
 
 - Expose discovery marker and pending business-draft signals in read-only context. A draft equal to the saved domain is not treated as pending; metadata inspection never rewrites chat records.

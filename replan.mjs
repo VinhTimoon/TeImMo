@@ -41,6 +41,8 @@ export function reopenPlan(root,state,checks){
  for(const file of new Set(checks.flatMap(check=>check.files)))tests[file]=fs.readFileSync(relativeFile(root,file),'utf8');
  const next=structuredClone(state);
  Object.assign(next,{phase:'discussion',status:'REOPENED',contractHash:null,testsHash:null,taskRuns:null,approvalReceipt:null,verifiedHash:null,verifiedEnvironmentHash:null,regressionChecks:[],regressionSupersessions:[],regressionHash:null,findings:[],checks:[],contextCarry:null,noProgress:0});
+ delete next.repairProgress;
+ delete next.workflowProfile;
  next.history.push({at,stage:'plan',status:'REOPENED',detail:id});
  const data={version:1,id,archive:{state:structuredClone(state),documents,tests},obligations:carryObligations(root,checks,id),state:next};
  write(relativeFile(root,'.harness/pending-replan.json'),JSON.stringify(data,null,2));

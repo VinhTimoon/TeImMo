@@ -4,6 +4,8 @@
 
 TeImMo là harness chạy local cho Codex và Antigravity: thảo luận ý tưởng, lưu quyết định, lập kế hoạch có test, triển khai theo task, sửa lỗi có giới hạn và theo dõi kết quả. Bản **0.7.8** là beta có giám sát.
 
+Source **0.8.0** đang phát triển, chưa publish npm; có thêm kiểm tra bảo toàn nghiệp vụ, truy xuất context, nhận biết repair không hội tụ và profile rủi ro. Lệnh `@latest` bên dưới dùng bản đã publish, không tự bao gồm các thay đổi đang phát triển.
+
 [npm](https://www.npmjs.com/package/teimmo) · [Hướng dẫn đầy đủ](https://github.com/VinhTimoon/TeImMo/blob/main/docs/USER-GUIDE.vi.md) · [Nghiên cứu và bằng chứng](https://github.com/VinhTimoon/TeImMo/blob/main/docs/RESEARCH.md)
 
 ## Bắt đầu bằng một lệnh
@@ -173,7 +175,7 @@ npx --yes teimmo@latest serve 0
 - Nếu không thấy skill: kiểm tra đang mở đúng gốc sản phẩm, reload skill/chat và kiểm tra `.agents/skills`. Menu do client quản lý; `@` không phải cú pháp chung của TeImMo.
 - Có thể chạy lại `setup` để liên kết lại skill. Khi dùng npx, bridge trỏ vào npm cache; nếu xóa/di chuyển cache, chạy lại setup. Không ghi đè skill tùy chỉnh khi installer báo cần đối chiếu.
 - Nghiệp vụ chưa rõ phải hỏi người dùng. Setup không tự duyệt; không sửa state hoặc bỏ assertion để ép PASS. Review/test vẫn cần đánh giá chất lượng.
-- Gói npm chỉ có **20 file core**, không có test, research, benchmark, legacy hoặc production dependency. Tài liệu và bộ test phát triển nằm trên GitHub. Không tự deploy hay publish sản phẩm.
+- Gói npm chỉ gồm core runtime, không có test, research, benchmark, legacy hoặc production dependency. Tài liệu và bộ test phát triển nằm trên GitHub. Không tự deploy hay publish sản phẩm.
 
 ## Cách dùng khác và tài liệu
 
@@ -181,6 +183,7 @@ Nếu đã cài global bằng `npm i -g teimmo`, dùng `teimmo setup`. Nếu cà
 
 - [Hướng dẫn sử dụng chi tiết](https://github.com/VinhTimoon/TeImMo/blob/main/docs/USER-GUIDE.vi.md): routing, ngân sách, native mode, recovery và thay đổi yêu cầu.
 - [Nghiên cứu, so sánh và bằng chứng](https://github.com/VinhTimoon/TeImMo/blob/main/docs/RESEARCH.md): toàn bộ phần nghiên cứu tách khỏi README này.
+- [Nâng cấp trên nhánh phát triển](https://github.com/VinhTimoon/TeImMo/blob/dev/docs/INTELLIGENCE.vi.md): bảo toàn nghiệp vụ, truy xuất context, chẩn đoán repair, profile rủi ro, feedback và benchmark độc lập. Chưa có benchmark model chứng minh ưu thế định lượng.
 - [Kiểm thử onboarding live](https://github.com/VinhTimoon/TeImMo/blob/main/docs/ONBOARDING-LIVE.vi.md): kết quả Codex, Hydrogen, quyền host và những điểm chưa qualify.
 - [Đóng góp](https://github.com/VinhTimoon/TeImMo/blob/main/CONTRIBUTING.md) · [Bảo mật](https://github.com/VinhTimoon/TeImMo/blob/main/SECURITY.md) · [Changelog](https://github.com/VinhTimoon/TeImMo/blob/main/CHANGELOG.md).
 

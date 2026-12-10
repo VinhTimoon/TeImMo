@@ -6,12 +6,41 @@ export const dimensions=['happy','error','boundary','permission','state','concur
 export function domainTemplate() {
  return {version:1,purpose:'',actors:[],scope:{in:[],out:[]},terms:[],facts:[],decisions:[],questions:[],rules:[],cases:[],dimensions:dimensions.map(id=>({id,status:'unreviewed',rationale:''}))};
 }
-export function domainProposals(stage,response){
+export function domainProposals(stage,response,root=null){
  assert(!response.files.some(file=>file.path.toLowerCase()==='harness-spec/domain.json'),'Use validated top-level domain field for business records');
  if(response.domain===undefined)return response.files;
  assert(['discussion','requirements','design','tasks','analysis'].includes(stage),'Domain updates belong to planning only; reopen planning for business changes');
  validateDomain(response.domain);
+ if(root){const file=path.join(root,'harness-spec/domain.json');if(fs.existsSync(file))assertDomainContinuity(readJson(file),response.domain);}
  return [...response.files,{path:'harness-spec/domain.json',content:JSON.stringify(response.domain,null,2)}];
+}
+const normalized=value=>typeof value==='string'?value.trim().replace(/\s+/g,' '):JSON.stringify(value);
+export class BusinessContinuityError extends Error {}
+export function domainDelta(previous,next){
+ validateDomain(previous);validateDomain(next);
+ const changes=[];
+ const changed=(group,id,before,after)=>{if(normalized(before)!==normalized(after))changes.push({group,id,before,after:after??null});};
+ if(previous.purpose.trim())changed('purpose','purpose',previous.purpose,next.purpose);
+ for(const group of ['actors','facts','rules','decisions','cases','questions'])for(const old of previous[group]){
+  if(group==='decisions'&&old.status!=='confirmed')continue;
+  const current=next[group].find(x=>x.id===old.id);
+  if(!current){changes.push({group,id:old.id,before:old,after:null});continue;}
+  const keys={actors:['description'],facts:['statement','source'],rules:['statement','source'],decisions:['statement','source','status'],cases:['given','when','then'],questions:['question']}[group];
+  for(const key of keys)changed(group,old.id+'.'+key,old[key],current[key]);
+  if(group==='rules')changed(group,old.id+'.actors',[...old.actors].sort(),[...current.actors].sort());
+  if(group==='questions'&&old.blocking&&!current.blocking)changed(group,old.id+'.blocking',true,false);
+  for(const key of group==='cases'?['rules','kinds']:[])
+   for(const value of old[key])if(!current[key].includes(value))changes.push({group,id:old.id+'.'+key,before:value,after:null});
+  if(group==='questions'&&old.resolution.trim())for(const key of ['resolution','source'])changed(group,old.id+'.'+key,old[key],current[key]);
+ }
+ for(const direction of ['in','out'])for(const item of previous.scope[direction])if(!next.scope[direction].some(x=>normalized(x)===normalized(item)))changes.push({group:'scope',id:direction,before:item,after:null});
+ for(const term of previous.terms){const current=next.terms.find(x=>x.term===term.term);changed('terms',term.term,term.meaning,current?.meaning);}
+ return changes;
+}
+export function assertDomainContinuity(previous,next){
+ const changes=domainDelta(previous,next);
+ if(changes.length)throw new BusinessContinuityError('Business continuity blocked: '+changes.map(c=>c.group+'/'+c.id).join(', ')+'. Preserve existing meaning and IDs; inspect domain diff and use explicit domain reconcile <candidate> <user-authorized impact reason> for intentional changes.');
+ return next;
 }
 export function validateDomain(value) {
  assert(value && value.version===1,'Domain version must be 1');

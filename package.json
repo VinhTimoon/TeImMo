@@ -1,6 +1,6 @@
 {
   "name": "teimmo",
-  "version": "0.7.9",
+  "version": "0.8.0",
   "description": "TeImMo - The Immortal Moon: durable business context, chat skills and verified delivery loops",
   "type": "module",
   "engines": {
@@ -22,6 +22,7 @@
     "README.md",
     "NOTICE",
     "domain.mjs",
+    "intelligence.mjs",
     "skillpack.mjs",
     "evidence.mjs",
     "context.mjs",
@@ -35,7 +36,9 @@
     "test": "node --test tests/*.test.mjs",
     "check:release": "node scripts/check-release.mjs",
     "test:package": "node scripts/package-smoke.mjs",
-    "test:oracle": "node scripts/dashboard-oracle.mjs"
+    "test:oracle": "node scripts/dashboard-oracle.mjs",
+    "test:intelligence": "node --test tests/intelligence.test.mjs tests/agent-benchmark.test.mjs",
+    "benchmark": "node scripts/agent-benchmark.mjs"
   },
   "license": "Apache-2.0",
   "repository": {
