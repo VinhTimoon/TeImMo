@@ -4,6 +4,8 @@ Tệp này tập trung nội dung nghiên cứu từng nằm trong README: cơ c
 
 ## Bản hiện hành và cách đọc
 
+- [Đo lại planning gọn ngày 10/12/2026](BENCHMARK-SMALL-PLANNING-20261210.vi.md): thêm 12 lượt cùng bài/model/ngân sách, có native mới làm đối chứng. Candidate qua planning 6/6, oracle tăng 15/60 → 54/60, nhưng nghiệm thu vẫn 0/6; native 6/6. Thời gian mỗi lần thử giảm 24,74% so với TeImMo cũ, gồm thất bại. Test sinh ra, metadata file đóng băng và review lại là các điểm nghẽn mới; chưa chứng minh tiết kiệm hay vượt native.
+
 - [Pilot model thật ngày 10/12/2026](BENCHMARK-PILOT-20261210.vi.md): 12 lượt với cùng gpt-5.6-sol/low và ngân sách năm phút. Codex gốc đạt 6/6; TeImMo deep đạt 0/6, cả sáu dừng tại planning trước implementation. Chưa ghi nhận cải thiện; ưu tiên giảm overhead cho công việc brownfield có yêu cầu rõ. Báo cáo giữ dữ liệu âm, chi phí quy đổi thiếu usage ở call bị cắt, và tách riêng hiệu chuẩn/tạm dừng.
 
 - Bản npm 0.7.8 cung cấp setup một lệnh; gói chỉ có 20 file core và không có production dependency. Test, research và legacy chỉ nằm ở source GitHub.

@@ -37,3 +37,9 @@ Nếu dừng vì câu hỏi, bổ sung câu trả lời thật vào request rồ
 - Không tự tăng ngân sách, chọn model khác, deploy hoặc publish.
 
 Luồng bình thường vẫn dùng cho discovery/greenfield, thay đổi nhiều module hoặc chưa rõ nghiệp vụ. `replan` xóa chế độ nhỏ của hợp đồng cũ để người dùng chọn lại phù hợp. Cơ chế gọn này giảm số lượt planning, không chứng minh assertion tự sinh luôn đủ mạnh; benchmark độc lập và review vẫn cần thiết.
+
+## Kết quả đo ngày 10/12/2026
+
+[Pilot chạy lại cùng bài/model/ngân sách](BENCHMARK-SMALL-PLANNING-20261210.vi.md) có đủ 12 lượt. Cả sáu lượt candidate dùng một invocation planning và tới approval, trung bình 84,58 giây. Oracle tăng từ 15/60 lên 54/60 so với TeImMo cũ, nhưng nghiệm thu vẫn 0/6; native mới đạt 6/6. Thời gian trung bình mỗi lần thử giảm 24,74%, gồm cả lượt bị chặn; chưa đo được thời gian hoàn thành thành công của candidate.
+
+Các điểm còn thiếu là fixture/reporter lỗi, assertion mâu thuẫn, metadata đóng băng nhầm file sản phẩm và thời gian review lại sau repair. Trước approval cần đọc assertion và bảo đảm `checks.files` chỉ chứa tài sản kiểm chứng cần đóng băng, không chứa file sản phẩm sẽ sửa. Đây vẫn là cơ chế thử nghiệm trên `dev`; số liệu chưa chứng minh nhanh hơn, rẻ hơn hoặc giao hàng tốt hơn native.

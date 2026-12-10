@@ -6,6 +6,8 @@ Kết quả local và giới hạn được ghi tại [validation 0.8.0](VALIDAT
 
 [Pilot model thật 10/12/2026](BENCHMARK-PILOT-20261210.vi.md) đã chạy đủ 12 lượt. Trong ngân sách năm phút với profile deep, native đạt 6/6 và TeImMo đạt 0/6 do dừng trong planning. Đây là kết quả âm cần dùng để giảm overhead, chưa chứng minh lợi ích về chất lượng, thời gian hoặc chi phí của các cơ chế mới.
 
+[Đo lại với planning gọn](BENCHMARK-SMALL-PLANNING-20261210.vi.md) cũng đủ 12 lượt trên cùng bài, model và ngân sách: sáu candidate qua planning, oracle 54/60, nhưng nghiệm thu vẫn 0/6 so với native mới 6/6. Thời gian mỗi lần thử giảm 24,74% so với TeImMo cũ; lỗi test/metadata và review lại còn chặn giao hàng. Không coi việc dừng sớm là hoàn thành nhanh và chưa có bằng chứng tiết kiệm chi phí.
+
 ## 1. Giữ ý nghĩa nghiệp vụ qua các lượt
 
 `domain save` và các response planning kiểm tra hồ sơ mới so với hồ sơ đang lưu trước khi ghi. Chúng chặn việc xóa hoặc sửa fact, rule, actor, quyết định đã confirmed, nội dung case và câu hỏi cũ; giữ scope/vocabulary đã ghi nhận. Case có thể bổ sung dimension và cập nhật mapping AC/check. Quyết định proposed có thể được làm rõ; câu hỏi chưa trả lời có thể nhận câu trả lời có nguồn.

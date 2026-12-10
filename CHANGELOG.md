@@ -5,6 +5,7 @@
 - Add opt-in `plan-small` to combine concise design, sourced business cases and executable test planning for a bounded existing-code change; materialize repetitive contract documents in the controller. Keep explicit approval, deterministic coverage, frozen checks, native scope, execution and both reviews.
 - Constrain built-in Codex compact-planning output with a typed JSON schema, retaining deterministic validation for semantic references and coverage. Keep invalid-output experiments separate from later benchmark candidates.
 - Reuse the only task's two reviews after a fresh integration run only when source, environment and the full check set match the reviewed snapshot. Changed evidence still requires fresh reviews.
+- Repeat the live pilot with unchanged tasks/model/budgets and fresh native controls: compact planning reaches approval in 6/6 candidate trials and oracle coverage rises from 15/60 to 54/60, but accepted delivery remains 0/6 against native 6/6. Retain generated-test, metadata and review-deadline failures and incomplete usage costs; see [measured follow-up](docs/BENCHMARK-SMALL-PLANNING-20261210.vi.md).
 
 - Add opt-in Codex reasoning/JSON usage controls and subagent disabling for controlled model comparisons, preserving existing default invocation behavior.
 - Report the 12-trial live-model pilot, including the negative delivery result within a five-minute budget, partial usage costs, calibration exclusions and explicit pause/resume history. See [measured results](docs/BENCHMARK-PILOT-20261210.vi.md).
