@@ -88,9 +88,10 @@ test('context follows relative imports before unrelated alphabetical files under
  assert.equal(c.manifest.entries.find(x=>x.path==='unrelated/AGENTS.md').reason,'instructions-outside-focused-scope');assert.match(c.text,/Instructions for this module/);
 });
 test('bounded search and context excerpts retrieve late failure symbols with real source ranges',t=>{
- const f=fixture(t);f.put('large.mjs','// padding\n'.repeat(3000)+'export function recoverLease(){return "permission boundary";}\n');f.put('.env','recoverLease=secret');
+ const f=fixture(t);f.put('large.mjs','// padding\n'.repeat(3000)+'export function recoverLease(){return "permission boundary";}\n');
+ for(const name of ['.env','.npmrc','.netrc','.aws/credentials','.ssh/config','id_rsa'])f.put(name,'recoverLease=private');
  const result=searchSources(f.root,'recoverLease');assert.equal(result.matches[0].path,'large.mjs');assert.ok(result.matches[0].startLine>2000);assert.match(result.matches[0].content,/recoverLease/);
- assert.equal(result.matches.some(x=>x.path==='.env'),false);
+ assert.equal(result.matches.length,1);
  const c=buildContext(f.root,{focus:['large.mjs'],query:'recoverLease',budget:1200,focusChunk:500});assert.match(c.text,/recoverLease/);assert.equal(c.manifest.entries[0].status,'partial');assert.ok(c.manifest.entries[0].startLine>2000);
 });
 test('curated feedback remains local, scoped and proposed when exported to evaluation candidates',t=>{

@@ -6,7 +6,7 @@ import {assert,digest,inventory,relativeFile,write} from '../artifacts.mjs';
 import {execute} from '../runtime.mjs';
 import {parseEvidence} from '../evidence.mjs';
 
-const ignored=name=>/(^|\/)(\.git|\.harness|\.cache|node_modules|\.agents|\.codex|\.aws|\.ssh)(\/|$)|(^|\/)\.env(?:\.|$)|\.(pem|key|p12|pfx)$/i.test(name);
+const ignored=name=>/(^|\/)(\.git|\.harness|\.cache|node_modules|\.agents|\.codex|\.aws|\.ssh)(\/|$)|(^|\/)\.env(?:\.|$)|(^|\/)(\.npmrc|\.netrc|id_rsa|id_ed25519|id_ecdsa|id_dsa)$|\.(pem|key|p12|pfx)$/i.test(name);
 const inside=(parent,child)=>{const rel=path.relative(parent,child);return !rel||!rel.startsWith('..'+path.sep)&&rel!=='..'&&!path.isAbsolute(rel);};
 function sourceFiles(project){
  return inventory(project).filter(n=>!ignored(n)).map(name=>{

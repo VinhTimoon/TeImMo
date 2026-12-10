@@ -4,6 +4,7 @@
 
 - Reject changes to established business identity/content before saving model or CLI proposals; provide read-only domain diffs and explicit reasoned reconciliation receipts.
 - Rank context using task imports, failure queries and source ranges; keep omitted/scoped instruction status visible.
+- Consistently omit project credential/configuration files from context, native snapshots and benchmark source copies, including .npmrc/.netrc and private-key filenames.
 - Detect repeated behavioral failures despite source churn or short repair oscillations. Preserve bounded budgets and explicit routing changes.
 - Allow explicitly configured repair escalation routes after a measured stall, without increasing budgets or implicitly selecting a provider/model.
 - Add auto/quick/standard/deep planning profiles with risk escalation and unchanged acceptance/review obligations.

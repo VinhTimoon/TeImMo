@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {assert,inventory,relativeFile,digest} from './artifacts.mjs';
 const instruction=name=>/^(AGENTS|CLAUDE|GEMINI)\.md$/.test(path.basename(name));
-const excluded=name=>/(^|\/)(node_modules|\.git|\.harness|\.agents|\.codex|\.cache)(\/|$)/.test(name)||/(^|\/)(\.env(?:\..*)?|id_rsa|id_ed25519)$/.test(name)||/\.(pem|key|p12|pfx)$/i.test(name);
+const excluded=name=>/(^|\/)(node_modules|\.git|\.harness|\.agents|\.codex|\.cache|\.aws|\.ssh)(\/|$)/i.test(name)||/(^|\/)(\.env(?:\..*)?|\.npmrc|\.netrc|id_rsa|id_ed25519|id_ecdsa|id_dsa)$/i.test(name)||/\.(pem|key|p12|pfx)$/i.test(name);
 function textFile(root,name,maxBytes=4*1024*1024){
  assert(!excluded(name),'Context path excluded: '+name);
  const file=relativeFile(root,name),stat=fs.statSync(file);assert(stat.isFile(),'Context must be a file');
