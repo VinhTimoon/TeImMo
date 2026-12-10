@@ -20,6 +20,8 @@ teimmo run
 
 Planner tạo một thiết kế ngắn, test thực thi, metadata check và hồ sơ domain trong một lượt. Controller giữ nguyên yêu cầu gốc và tạo brief/requirements, một task có ranh giới file và mapping AC–check. Nếu còn quyết định nghiệp vụ hoặc thiếu context, planner phải hỏi/đọc thêm; lượt thêm vẫn tính vào ngân sách. Command không viết code sản phẩm hoặc tự phê duyệt.
 
+Adapter Codex tích hợp dùng output schema có kiểu dữ liệu đầy đủ ở lượt compact planning để giảm retry vì JSON đúng cú pháp nhưng sai field/type. Validator vẫn kiểm tra IDs, continuity và mapping; output schema không chứng minh assertion đủ mạnh hoặc quyết định nghiệp vụ đúng.
+
 Nếu dừng vì câu hỏi, bổ sung câu trả lời thật vào request rồi gọi lại `plan-small` khi chưa có approval; hoặc `replan` để trở về luồng đầy đủ. Không sửa state để ép đi tiếp.
 
 Ở `WAITING_APPROVAL`, đọc assertion và phạm vi trước khi dùng `approve` theo quyền người dùng đã cho. Sau đó `run` thực thi và sửa có giới hạn như bình thường.

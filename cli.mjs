@@ -18,7 +18,7 @@ import {obligations,inheritedChecks,checkObligations,carryObligations,retireObli
 import {activeRegressionChecks,carryableChecks,validateRegressionSupersessions,supersedeRegression,deriveRegressionCommand} from './regression-supersession.mjs';
 import {reopenPlan,recoverReplan,planReviewContext} from './replan.mjs';
 import {workspaceGuide} from './workspace-layout.mjs';
-import {smallRequest,smallPlanInstruction,materializeSmallPlan} from './small-plan.mjs';
+import {smallRequest,smallPlanInstruction,smallPlanSchema,materializeSmallPlan} from './small-plan.mjs';
 
 const root = process.cwd();
 const home = path.join(root, '.harness');
@@ -233,7 +233,12 @@ async function ask(state, stage) {
     const before = snapshot(root);
     let call;
     try {
-      call = await invoke(root, route, prompt, cfg, id,native);
+      let invocationConfig=cfg;
+      if(stage==='planning'&&route.agent==='codex'&&!Object.hasOwn(cfg.adapters,'codex')){
+        const schemaFile=path.join(home,'small-plan-schema.json');write(schemaFile,JSON.stringify(smallPlanSchema));
+        invocationConfig={...cfg,codexOutputSchema:schemaFile};
+      }
+      call = await invoke(root, route, prompt, invocationConfig, id,native);
       assert(before === snapshot(root), 'Source changed while the agent was running. Proposal mode requires a stable workspace; inspect concurrent edits and tool activity before retrying.');
       let response = call.response;
       if(response.contextRequests?.length){

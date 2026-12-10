@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {spawnSync} from 'node:child_process';
-import {domainTemplate} from '../domain.mjs';import {smallRequest} from '../small-plan.mjs';
+import {domainTemplate} from '../domain.mjs';import {smallRequest,smallPlanSchema} from '../small-plan.mjs';
 const cli=path.resolve(import.meta.dirname,'../cli.mjs');
 function fixture(t,tag=''){
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'teimmo-small-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));spawnSync('git',['init','-q'],{cwd:root});
@@ -30,6 +30,11 @@ test('small planning preserves original criteria bindings and cannot write produ
 test('small planning refuses ambiguous, unbounded, nonexistent and unresolved requests before invoking a model',t=>{
  const f=fixture(t);for(const value of [{request:'Fix it',files:['product.mjs']},{request:'AC-01 Something',files:['missing.mjs']},{request:'AC-01 Something',files:['../outside.mjs']},{request:'AC-01 Something',files:['harness-spec/domain.json']}])assert.throws(()=>smallRequest(f.root,value));
  const d=domainTemplate();d.questions=[{id:'Q1',question:'Policy?',blocking:true,resolution:'',source:''}];fs.writeFileSync(path.join(f.root,'harness-spec/domain.json'),JSON.stringify(d));assert.throws(()=>smallRequest(f.root,f.request),/Resolve blocking/);assert.equal(f.state().metrics.calls,0);
+});
+test('planning output schema structurally requires term and meaning strings instead of accepting vocabulary aliases',()=>{
+ const domain=smallPlanSchema.properties.domain.anyOf[0],terms=domain.properties.terms.items;
+ assert.deepEqual(terms.required,['term','meaning']);assert.equal(terms.properties.term.type,'string');assert.equal(terms.properties.meaning.type,'string');assert.equal(terms.additionalProperties,false);
+ function strict(s){if(s.type==='object'){assert.deepEqual(s.required,Object.keys(s.properties));assert.equal(s.additionalProperties,false);Object.values(s.properties).forEach(strict);}if(s.items)strict(s.items);if(s.anyOf)s.anyOf.forEach(strict);}strict(smallPlanSchema);
 });
 test('frozen small-plan tests and review rejection remain acceptance blockers',t=>{
  const f=fixture(t,'[reject]');f.ok('plan-small','.harness/request.json');f.ok('run');f.ok('approve');assert.notEqual(f.run('run').status,0);assert.notEqual(f.state().status,'PASS');

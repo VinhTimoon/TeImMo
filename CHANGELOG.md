@@ -3,6 +3,7 @@
 ## 0.8.0 — development, unpublished
 
 - Add opt-in `plan-small` to combine concise design, sourced business cases and executable test planning for a bounded existing-code change; materialize repetitive contract documents in the controller. Keep explicit approval, deterministic coverage, frozen checks, native scope, execution and both reviews.
+- Constrain built-in Codex compact-planning output with a typed JSON schema, retaining deterministic validation for semantic references and coverage. Keep invalid-output experiments separate from later benchmark candidates.
 - Reuse the only task's two reviews after a fresh integration run only when source, environment and the full check set match the reviewed snapshot. Changed evidence still requires fresh reviews.
 
 - Add opt-in Codex reasoning/JSON usage controls and subagent disabling for controlled model comparisons, preserving existing default invocation behavior.

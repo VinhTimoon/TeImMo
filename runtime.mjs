@@ -65,6 +65,7 @@ export function invocation(route, prompt, config, promptFile, answerFile) {
     if(config.codexReasoningEffort)argv.splice(argv.length-1,0,'-c','model_reasoning_effort='+JSON.stringify(config.codexReasoningEffort));
     if(config.codexJsonEvents)argv.splice(argv.length-1,0,'--json');
     if(config.codexDisableSubagents)argv.splice(argv.length-1,0,'--disable','multi_agent');
+    if(config.codexOutputSchema)argv.splice(argv.length-1,0,'--output-schema',config.codexOutputSchema);
     input = prompt;
   } else if (route.agent === 'antigravity') {
     argv = ['agy', '--input-format', 'stream-json', '--output-format', 'stream-json', '--disable-slash-commands',
