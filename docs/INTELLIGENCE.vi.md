@@ -4,6 +4,8 @@ Các cơ chế này được phát triển trên `dev`. Chỉ tích hợp vào `
 
 Kết quả local và giới hạn được ghi tại [validation 0.8.0](VALIDATION-v0.8.md).
 
+[Pilot model thật 10/12/2026](BENCHMARK-PILOT-20261210.vi.md) đã chạy đủ 12 lượt. Trong ngân sách năm phút với profile deep, native đạt 6/6 và TeImMo đạt 0/6 do dừng trong planning. Đây là kết quả âm cần dùng để giảm overhead, chưa chứng minh lợi ích về chất lượng, thời gian hoặc chi phí của các cơ chế mới.
+
 ## 1. Giữ ý nghĩa nghiệp vụ qua các lượt
 
 `domain save` và các response planning kiểm tra hồ sơ mới so với hồ sơ đang lưu trước khi ghi. Chúng chặn việc xóa hoặc sửa fact, rule, actor, quyết định đã confirmed, nội dung case và câu hỏi cũ; giữ scope/vocabulary đã ghi nhận. Case có thể bổ sung dimension và cập nhật mapping AC/check. Quyết định proposed có thể được làm rõ; câu hỏi chưa trả lời có thể nhận câu trả lời có nguồn.
@@ -120,4 +122,4 @@ Mỗi trial nhận một bản source độc lập, cùng hash đầu vào. Orac
 
 Agent/adapter có thể xuất một dòng `{"teimmoBenchmark":1,"claimedComplete":true}`. Với TeImMo, trạng thái complete/PASS cũng được xem là lời tuyên bố. Runner giữ các lượt thất bại, luân phiên thứ tự configuration qua repetition, lưu log và snapshot trial, ghi acceptance và false acceptance bằng tử số/mẫu số. Oracle không chạy được hoặc thiếu evidence được ghi blocked/unverified và không dùng làm nhãn sản phẩm sai. False acceptance rate dùng các lời tuyên bố có kết quả oracle đánh giá được làm mẫu số. Chi phí/token/phút can thiệp chưa đo được được ghi null; exit 0 không tự được coi là đã hoàn thành.
 
-Ma trận nghiên cứu tiếp theo nên có ít nhất 12 workload độc lập: greenfield, utility, brownfield, API/DB, UI/API, regression nhiều revision, context lớn, diagnosis, handoff, recovery, acceptance đối kháng và onboarding. Lặp ba lần với cùng model/ngân sách. Bộ fixture hiện có chỉ nghiệm thu cơ chế runner, chưa phải kết quả so sánh model trên ma trận này.
+Ma trận nghiên cứu tiếp theo nên có ít nhất 12 workload độc lập: greenfield, utility, brownfield, API/DB, UI/API, regression nhiều revision, context lớn, diagnosis, handoff, recovery, acceptance đối kháng và onboarding. Lặp ba lần với cùng model/ngân sách. Pilot ba workload × hai lần đã có kết quả riêng; chưa phải ma trận lớn này. Bộ fixture chỉ nghiệm thu cơ chế runner.

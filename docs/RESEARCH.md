@@ -4,6 +4,8 @@ Tệp này tập trung nội dung nghiên cứu từng nằm trong README: cơ c
 
 ## Bản hiện hành và cách đọc
 
+- [Pilot model thật ngày 10/12/2026](BENCHMARK-PILOT-20261210.vi.md): 12 lượt với cùng gpt-5.6-sol/low và ngân sách năm phút. Codex gốc đạt 6/6; TeImMo deep đạt 0/6, cả sáu dừng tại planning trước implementation. Chưa ghi nhận cải thiện; ưu tiên giảm overhead cho công việc brownfield có yêu cầu rõ. Báo cáo giữ dữ liệu âm, chi phí quy đổi thiếu usage ở call bị cắt, và tách riêng hiệu chuẩn/tạm dừng.
+
 - Bản npm 0.7.8 cung cấp setup một lệnh; gói chỉ có 20 file core và không có production dependency. Test, research và legacy chỉ nằm ở source GitHub.
 - Bản 0.7.8 đạt 129/129 regression local; [CI 6/6 job](https://github.com/VinhTimoon/TeImMo/actions/runs/47267660871) trên Windows/macOS/Linux × Node 22/24. Các job Unix có test đặc thù nền tảng bị skip; đây là kiểm chứng controller/package bằng fixture, không phải live agent trên mọi OS.
 - Lệnh `npx --yes teimmo@latest setup` đã được kiểm thử từ registry: tự tạo Git khi cần, cài 8 skill, bật business record, chạy lại giữ checkpoint và bridge đọc được context. Setup không gọi model, không tự duyệt kế hoạch.

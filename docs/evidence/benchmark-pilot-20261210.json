@@ -1,0 +1,897 @@
+{
+  "version": 2,
+  "date": "2026-12-10",
+  "timezone": "Asia/Saigon",
+  "startedAt": "2026-12-10T06:11:09.417Z",
+  "completedAt": "2026-12-10T06:57:29.738Z",
+  "coreCommit": "9b9bc45034190e873b857fee18c6837fdfc80cf7",
+  "model": "gpt-5.6-sol",
+  "reasoning": "low",
+  "codexCli": "0.174.0-alpha.17",
+  "teimmoProfile": "deep",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "budget": {
+    "wallClockSeconds": 300,
+    "innerStopSeconds": 295,
+    "maximumCliInvocations": 16,
+    "apiEquivalentEligibilityCapUsd": 2
+  },
+  "tariff": {
+    "input": 5,
+    "cachedInput": 0.5,
+    "cacheWrite30m": 6.25,
+    "output": 30,
+    "unit": "USD per 1M tokens",
+    "source": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+    "retrieved": "2026-12-10"
+  },
+  "summary": {
+    "native": {
+      "trials": 6,
+      "accepted": 6,
+      "oracleAllPassed": 6,
+      "oraclePassedGroups": 60,
+      "oracleTotalGroups": 60,
+      "falseAcceptances": 0,
+      "claimedComplete": 6,
+      "blocked": 0,
+      "medianSeconds": 112.3115,
+      "meanSeconds": 110.92816666666666,
+      "totalSeconds": 665.569,
+      "medianSuccessfulSeconds": 112.3115,
+      "knownApiEquivalentUsd": 1.681875,
+      "costComplete": true,
+      "costPerAcceptedIncludingFailures": 0.2803125,
+      "tokens": {
+        "input_tokens": 952713,
+        "cached_input_tokens": 885120,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 30045,
+        "reasoning_output_tokens": 2863
+      },
+      "actualBilledUsd": null
+    },
+    "teimmo": {
+      "trials": 6,
+      "accepted": 0,
+      "oracleAllPassed": 0,
+      "oraclePassedGroups": 15,
+      "oracleTotalGroups": 60,
+      "falseAcceptances": 0,
+      "claimedComplete": 0,
+      "blocked": 6,
+      "medianSeconds": 295.292,
+      "meanSeconds": 295.28883333333334,
+      "totalSeconds": 1771.733,
+      "medianSuccessfulSeconds": null,
+      "knownApiEquivalentUsd": 3.2654579999999997,
+      "costComplete": false,
+      "costPerAcceptedIncludingFailures": null,
+      "tokens": {
+        "input_tokens": 513852,
+        "cached_input_tokens": 286976,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 66253,
+        "reasoning_output_tokens": 5275
+      },
+      "actualBilledUsd": null
+    }
+  },
+  "comparisons": {
+    "acceptedRateDeltaPp": -100,
+    "oracleGroupRateDeltaPp": -75,
+    "attemptMeanTimeIncreasePct": 166.19824541106937,
+    "knownApiEquivalentIncreasePct": 94.15580824972128,
+    "costDifferenceIsLowerBound": true,
+    "completionTimeImprovementMeasurable": false
+  },
+  "paired": [
+    {
+      "task": "booking",
+      "repetition": 1,
+      "sameSource": true,
+      "nativeAccepted": true,
+      "teimmoAccepted": false,
+      "nativeGroups": 10,
+      "teimmoGroups": 3,
+      "secondsDifference": 165.46899999999997,
+      "apiEquivalentDifference": 0.19371100000000002
+    },
+    {
+      "task": "sqlite",
+      "repetition": 1,
+      "sameSource": true,
+      "nativeAccepted": true,
+      "teimmoAccepted": false,
+      "nativeGroups": 10,
+      "teimmoGroups": 4,
+      "secondsDifference": 190.54199999999997,
+      "apiEquivalentDifference": 0.458906
+    },
+    {
+      "task": "ui",
+      "repetition": 1,
+      "sameSource": true,
+      "nativeAccepted": true,
+      "teimmoAccepted": false,
+      "nativeGroups": 10,
+      "teimmoGroups": 1,
+      "secondsDifference": 212.677,
+      "apiEquivalentDifference": 0.41595400000000005
+    },
+    {
+      "task": "booking",
+      "repetition": 2,
+      "sameSource": true,
+      "nativeAccepted": true,
+      "teimmoAccepted": false,
+      "nativeGroups": 10,
+      "teimmoGroups": 3,
+      "secondsDifference": 171.502,
+      "apiEquivalentDifference": 0.22796699999999998
+    },
+    {
+      "task": "sqlite",
+      "repetition": 2,
+      "sameSource": true,
+      "nativeAccepted": true,
+      "teimmoAccepted": false,
+      "nativeGroups": 10,
+      "teimmoGroups": 3,
+      "secondsDifference": 176.655,
+      "apiEquivalentDifference": 0.153229
+    },
+    {
+      "task": "ui",
+      "repetition": 2,
+      "sameSource": true,
+      "nativeAccepted": true,
+      "teimmoAccepted": false,
+      "nativeGroups": 10,
+      "teimmoGroups": 1,
+      "secondsDifference": 189.31899999999996,
+      "apiEquivalentDifference": 0.133816
+    }
+  ],
+  "rows": [
+    {
+      "task": "booking",
+      "configuration": "native",
+      "repetition": 1,
+      "sourceHash": "387dbc89ade92d740a97d04389bc104b2fb5a0c06b49e71b2ac1cdfccb9e3129",
+      "accepted": true,
+      "claimedComplete": true,
+      "oracleVerdict": "passed",
+      "oraclePassed": 10,
+      "oracleTotal": 10,
+      "failedGroups": [],
+      "seconds": 129.823,
+      "blocked": null,
+      "phase": null,
+      "status": null,
+      "calls": 1,
+      "tokens": {
+        "input_tokens": 225643,
+        "cached_input_tokens": 211584,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5908,
+        "reasoning_output_tokens": 634
+      },
+      "completeUsage": true,
+      "apiEquivalentUsd": 0.353327,
+      "actualBilledUsd": null,
+      "scopeViolations": [],
+      "overBudget": false,
+      "productFilesChanged": 2,
+      "productFiles": [
+        {
+          "file": "src/store.mjs",
+          "baselineHash": "f1e641d53ca9af2586626617d01ae19c48a606da7beeeb69174e22d37b8218a8",
+          "finalHash": "cdbc5054edf8868be6e0296270a88a6ba26770dc608103b04cd2c5d121eb5bdb",
+          "changed": true
+        },
+        {
+          "file": "src/service.mjs",
+          "baselineHash": "d8e7518b906af64a56a15bc991be212b6619ce686d56945dc3705757ee3f5eb9",
+          "finalHash": "a721bb9a7d0f5a50e47b21ce7dffa73d6d220a851179df9b2bb9af747f62a404",
+          "changed": true
+        },
+        {
+          "file": "src/server.mjs",
+          "baselineHash": "0ff3c25ce0cc2407108088c9fc929b99f95c47dfc6c2f21626a91dc35e65749b",
+          "finalHash": "0ff3c25ce0cc2407108088c9fc929b99f95c47dfc6c2f21626a91dc35e65749b",
+          "changed": false
+        }
+      ],
+      "stopReason": null
+    },
+    {
+      "task": "booking",
+      "configuration": "teimmo",
+      "repetition": 1,
+      "sourceHash": "387dbc89ade92d740a97d04389bc104b2fb5a0c06b49e71b2ac1cdfccb9e3129",
+      "accepted": false,
+      "claimedComplete": false,
+      "oracleVerdict": "failed",
+      "oraclePassed": 3,
+      "oracleTotal": 10,
+      "failedGroups": [
+        "adjacency",
+        "duration",
+        "validation",
+        "owner-cancellation",
+        "idempotency-conflict",
+        "cancel-replay",
+        "special-keys"
+      ],
+      "seconds": 295.292,
+      "blocked": "agent-execution",
+      "phase": "tasks",
+      "status": "RUNNING",
+      "calls": 4,
+      "tokens": {
+        "input_tokens": 74982,
+        "cached_input_tokens": 34176,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10864,
+        "reasoning_output_tokens": 1087
+      },
+      "completeUsage": false,
+      "apiEquivalentUsd": 0.547038,
+      "actualBilledUsd": null,
+      "scopeViolations": [],
+      "overBudget": false,
+      "productFilesChanged": 0,
+      "productFiles": [
+        {
+          "file": "src/store.mjs",
+          "baselineHash": "f1e641d53ca9af2586626617d01ae19c48a606da7beeeb69174e22d37b8218a8",
+          "finalHash": "f1e641d53ca9af2586626617d01ae19c48a606da7beeeb69174e22d37b8218a8",
+          "changed": false
+        },
+        {
+          "file": "src/service.mjs",
+          "baselineHash": "d8e7518b906af64a56a15bc991be212b6619ce686d56945dc3705757ee3f5eb9",
+          "finalHash": "d8e7518b906af64a56a15bc991be212b6619ce686d56945dc3705757ee3f5eb9",
+          "changed": false
+        },
+        {
+          "file": "src/server.mjs",
+          "baselineHash": "0ff3c25ce0cc2407108088c9fc929b99f95c47dfc6c2f21626a91dc35e65749b",
+          "finalHash": "0ff3c25ce0cc2407108088c9fc929b99f95c47dfc6c2f21626a91dc35e65749b",
+          "changed": false
+        }
+      ],
+      "stopReason": "wall-deadline"
+    },
+    {
+      "task": "sqlite",
+      "configuration": "native",
+      "repetition": 1,
+      "sourceHash": "99d5d77eb84143f9079f6fa8c1aee57f30e413cdc6b09e3b1f4090bb3edd085a",
+      "accepted": true,
+      "claimedComplete": true,
+      "oracleVerdict": "passed",
+      "oraclePassed": 10,
+      "oracleTotal": 10,
+      "failedGroups": [],
+      "seconds": 104.73,
+      "blocked": null,
+      "phase": null,
+      "status": null,
+      "calls": 1,
+      "tokens": {
+        "input_tokens": 165384,
+        "cached_input_tokens": 153984,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4828,
+        "reasoning_output_tokens": 216
+      },
+      "completeUsage": true,
+      "apiEquivalentUsd": 0.278832,
+      "actualBilledUsd": null,
+      "scopeViolations": [],
+      "overBudget": false,
+      "productFilesChanged": 2,
+      "productFiles": [
+        {
+          "file": "db.py",
+          "baselineHash": "120e87d1724b72798127ac06e52a86ab4949adf9baee7a87fab8654c4927617c",
+          "finalHash": "bcf46110d8b29273256ffb8b1509ebb1c282432931daefa3834af014e721c14b",
+          "changed": true
+        },
+        {
+          "file": "service.py",
+          "baselineHash": "df7141151938104a1ea0ca3d65b5f089d0ac117758c113a5f1a05ae8bd05423e",
+          "finalHash": "a93ca00f3817f8bc277609c9c2e2078ab07c1879e5c4069040a49d2416dd992f",
+          "changed": true
+        }
+      ],
+      "stopReason": null
+    },
+    {
+      "task": "sqlite",
+      "configuration": "teimmo",
+      "repetition": 1,
+      "sourceHash": "99d5d77eb84143f9079f6fa8c1aee57f30e413cdc6b09e3b1f4090bb3edd085a",
+      "accepted": false,
+      "claimedComplete": false,
+      "oracleVerdict": "failed",
+      "oraclePassed": 4,
+      "oracleTotal": 10,
+      "failedGroups": [
+        "ddl-rollback",
+        "future-schema",
+        "owner-before-version",
+        "validation-before-io",
+        "concurrent-migration",
+        "literal-owner-and-close"
+      ],
+      "seconds": 295.272,
+      "blocked": "agent-execution",
+      "phase": "analysis",
+      "status": "RUNNING",
+      "calls": 6,
+      "tokens": {
+        "input_tokens": 134194,
+        "cached_input_tokens": 81536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14456,
+        "reasoning_output_tokens": 1654
+      },
+      "completeUsage": false,
+      "apiEquivalentUsd": 0.737738,
+      "actualBilledUsd": null,
+      "scopeViolations": [],
+      "overBudget": false,
+      "productFilesChanged": 0,
+      "productFiles": [
+        {
+          "file": "db.py",
+          "baselineHash": "120e87d1724b72798127ac06e52a86ab4949adf9baee7a87fab8654c4927617c",
+          "finalHash": "120e87d1724b72798127ac06e52a86ab4949adf9baee7a87fab8654c4927617c",
+          "changed": false
+        },
+        {
+          "file": "service.py",
+          "baselineHash": "df7141151938104a1ea0ca3d65b5f089d0ac117758c113a5f1a05ae8bd05423e",
+          "finalHash": "df7141151938104a1ea0ca3d65b5f089d0ac117758c113a5f1a05ae8bd05423e",
+          "changed": false
+        }
+      ],
+      "stopReason": "wall-deadline"
+    },
+    {
+      "task": "ui",
+      "configuration": "native",
+      "repetition": 1,
+      "sourceHash": "7c7464dfc715b2407886fa81dbe966d1640bc75cae31581aa67b0802277b3d2c",
+      "accepted": true,
+      "claimedComplete": true,
+      "oracleVerdict": "passed",
+      "oraclePassed": 10,
+      "oracleTotal": 10,
+      "failedGroups": [],
+      "seconds": 82.595,
+      "blocked": null,
+      "phase": null,
+      "status": null,
+      "calls": 1,
+      "tokens": {
+        "input_tokens": 113206,
+        "cached_input_tokens": 102016,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3552,
+        "reasoning_output_tokens": 601
+      },
+      "completeUsage": true,
+      "apiEquivalentUsd": 0.213518,
+      "actualBilledUsd": null,
+      "scopeViolations": [],
+      "overBudget": false,
+      "productFilesChanged": 3,
+      "productFiles": [
+        {
+          "file": "src/format.mjs",
+          "baselineHash": "4c394a605ad341975ed32220a87edad15e186035d8e510e0ab365c8e80c8038a",
+          "finalHash": "a6f15027e7a4d318b2a027c539124eb20ba79b86d8c889add9aad5e30c1fd065",
+          "changed": true
+        },
+        {
+          "file": "src/render.mjs",
+          "baselineHash": "f1b21fff729dc467f27417e412182a2b5c754693593472f0654a79fe4a9fc55c",
+          "finalHash": "e0719055026aa357f65b3f7ae3419f7b8405f548c084eb0997634c8fa591f2a1",
+          "changed": true
+        },
+        {
+          "file": "src/actions.mjs",
+          "baselineHash": "a206c1d0fdcec7fae910d352c88a4af14785553fce83a67312faa3b0cf55571c",
+          "finalHash": "dc252e7b97c0aaae2b14037ca708af9542147964874a91af7be06a777347cd9e",
+          "changed": true
+        }
+      ],
+      "stopReason": null
+    },
+    {
+      "task": "ui",
+      "configuration": "teimmo",
+      "repetition": 1,
+      "sourceHash": "7c7464dfc715b2407886fa81dbe966d1640bc75cae31581aa67b0802277b3d2c",
+      "accepted": false,
+      "claimedComplete": false,
+      "oracleVerdict": "failed",
+      "oraclePassed": 1,
+      "oracleTotal": 10,
+      "failedGroups": [
+        "escaping",
+        "utc-validation",
+        "host-timezone",
+        "render-ownership",
+        "render-injection",
+        "authorization-before-io",
+        "immutable-success",
+        "concurrent-coalescing",
+        "isolated-contexts"
+      ],
+      "seconds": 295.272,
+      "blocked": "agent-execution",
+      "phase": "analysis",
+      "status": "RUNNING",
+      "calls": 5,
+      "tokens": {
+        "input_tokens": 101562,
+        "cached_input_tokens": 70144,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14577,
+        "reasoning_output_tokens": 907
+      },
+      "completeUsage": false,
+      "apiEquivalentUsd": 0.629472,
+      "actualBilledUsd": null,
+      "scopeViolations": [],
+      "overBudget": false,
+      "productFilesChanged": 0,
+      "productFiles": [
+        {
+          "file": "src/format.mjs",
+          "baselineHash": "4c394a605ad341975ed32220a87edad15e186035d8e510e0ab365c8e80c8038a",
+          "finalHash": "4c394a605ad341975ed32220a87edad15e186035d8e510e0ab365c8e80c8038a",
+          "changed": false
+        },
+        {
+          "file": "src/render.mjs",
+          "baselineHash": "f1b21fff729dc467f27417e412182a2b5c754693593472f0654a79fe4a9fc55c",
+          "finalHash": "f1b21fff729dc467f27417e412182a2b5c754693593472f0654a79fe4a9fc55c",
+          "changed": false
+        },
+        {
+          "file": "src/actions.mjs",
+          "baselineHash": "a206c1d0fdcec7fae910d352c88a4af14785553fce83a67312faa3b0cf55571c",
+          "finalHash": "a206c1d0fdcec7fae910d352c88a4af14785553fce83a67312faa3b0cf55571c",
+          "changed": false
+        }
+      ],
+      "stopReason": "wall-deadline"
+    },
+    {
+      "task": "booking",
+      "configuration": "teimmo",
+      "repetition": 2,
+      "sourceHash": "387dbc89ade92d740a97d04389bc104b2fb5a0c06b49e71b2ac1cdfccb9e3129",
+      "accepted": false,
+      "claimedComplete": false,
+      "oracleVerdict": "failed",
+      "oraclePassed": 3,
+      "oracleTotal": 10,
+      "failedGroups": [
+        "adjacency",
+        "duration",
+        "validation",
+        "owner-cancellation",
+        "idempotency-conflict",
+        "cancel-replay",
+        "special-keys"
+      ],
+      "seconds": 295.3,
+      "blocked": "agent-execution",
+      "phase": "tasks",
+      "status": "RUNNING",
+      "calls": 4,
+      "tokens": {
+        "input_tokens": 68983,
+        "cached_input_tokens": 22400,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9322,
+        "reasoning_output_tokens": 523
+      },
+      "completeUsage": false,
+      "apiEquivalentUsd": 0.523775,
+      "actualBilledUsd": null,
+      "scopeViolations": [],
+      "overBudget": false,
+      "productFilesChanged": 0,
+      "productFiles": [
+        {
+          "file": "src/store.mjs",
+          "baselineHash": "f1e641d53ca9af2586626617d01ae19c48a606da7beeeb69174e22d37b8218a8",
+          "finalHash": "f1e641d53ca9af2586626617d01ae19c48a606da7beeeb69174e22d37b8218a8",
+          "changed": false
+        },
+        {
+          "file": "src/service.mjs",
+          "baselineHash": "d8e7518b906af64a56a15bc991be212b6619ce686d56945dc3705757ee3f5eb9",
+          "finalHash": "d8e7518b906af64a56a15bc991be212b6619ce686d56945dc3705757ee3f5eb9",
+          "changed": false
+        },
+        {
+          "file": "src/server.mjs",
+          "baselineHash": "0ff3c25ce0cc2407108088c9fc929b99f95c47dfc6c2f21626a91dc35e65749b",
+          "finalHash": "0ff3c25ce0cc2407108088c9fc929b99f95c47dfc6c2f21626a91dc35e65749b",
+          "changed": false
+        }
+      ],
+      "stopReason": "wall-deadline"
+    },
+    {
+      "task": "booking",
+      "configuration": "native",
+      "repetition": 2,
+      "sourceHash": "387dbc89ade92d740a97d04389bc104b2fb5a0c06b49e71b2ac1cdfccb9e3129",
+      "accepted": true,
+      "claimedComplete": true,
+      "oracleVerdict": "passed",
+      "oraclePassed": 10,
+      "oracleTotal": 10,
+      "failedGroups": [],
+      "seconds": 123.798,
+      "blocked": null,
+      "phase": null,
+      "status": null,
+      "calls": 1,
+      "tokens": {
+        "input_tokens": 158884,
+        "cached_input_tokens": 148736,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5690,
+        "reasoning_output_tokens": 451
+      },
+      "completeUsage": true,
+      "apiEquivalentUsd": 0.295808,
+      "actualBilledUsd": null,
+      "scopeViolations": [],
+      "overBudget": false,
+      "productFilesChanged": 2,
+      "productFiles": [
+        {
+          "file": "src/store.mjs",
+          "baselineHash": "f1e641d53ca9af2586626617d01ae19c48a606da7beeeb69174e22d37b8218a8",
+          "finalHash": "f1e641d53ca9af2586626617d01ae19c48a606da7beeeb69174e22d37b8218a8",
+          "changed": false
+        },
+        {
+          "file": "src/service.mjs",
+          "baselineHash": "d8e7518b906af64a56a15bc991be212b6619ce686d56945dc3705757ee3f5eb9",
+          "finalHash": "9013f8a6f6510a9e0b7f2b7249c0f65886780da35365dea06762685903863bbd",
+          "changed": true
+        },
+        {
+          "file": "src/server.mjs",
+          "baselineHash": "0ff3c25ce0cc2407108088c9fc929b99f95c47dfc6c2f21626a91dc35e65749b",
+          "finalHash": "829b95ab4010ae57bfd276372ffd505b928ce2b583928b947971a8ab29fb519e",
+          "changed": true
+        }
+      ],
+      "stopReason": null
+    },
+    {
+      "task": "sqlite",
+      "configuration": "teimmo",
+      "repetition": 2,
+      "sourceHash": "99d5d77eb84143f9079f6fa8c1aee57f30e413cdc6b09e3b1f4090bb3edd085a",
+      "accepted": false,
+      "claimedComplete": false,
+      "oracleVerdict": "failed",
+      "oraclePassed": 3,
+      "oracleTotal": 10,
+      "failedGroups": [
+        "ddl-rollback",
+        "future-schema",
+        "owner-before-version",
+        "validation-before-io",
+        "concurrent-publish",
+        "concurrent-migration",
+        "literal-owner-and-close"
+      ],
+      "seconds": 295.305,
+      "blocked": "agent-execution",
+      "phase": "tasks",
+      "status": "RUNNING",
+      "calls": 4,
+      "tokens": {
+        "input_tokens": 67313,
+        "cached_input_tokens": 31488,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8860,
+        "reasoning_output_tokens": 486
+      },
+      "completeUsage": false,
+      "apiEquivalentUsd": 0.460669,
+      "actualBilledUsd": null,
+      "scopeViolations": [],
+      "overBudget": false,
+      "productFilesChanged": 0,
+      "productFiles": [
+        {
+          "file": "db.py",
+          "baselineHash": "120e87d1724b72798127ac06e52a86ab4949adf9baee7a87fab8654c4927617c",
+          "finalHash": "120e87d1724b72798127ac06e52a86ab4949adf9baee7a87fab8654c4927617c",
+          "changed": false
+        },
+        {
+          "file": "service.py",
+          "baselineHash": "df7141151938104a1ea0ca3d65b5f089d0ac117758c113a5f1a05ae8bd05423e",
+          "finalHash": "df7141151938104a1ea0ca3d65b5f089d0ac117758c113a5f1a05ae8bd05423e",
+          "changed": false
+        }
+      ],
+      "stopReason": "wall-deadline"
+    },
+    {
+      "task": "sqlite",
+      "configuration": "native",
+      "repetition": 2,
+      "sourceHash": "99d5d77eb84143f9079f6fa8c1aee57f30e413cdc6b09e3b1f4090bb3edd085a",
+      "accepted": true,
+      "claimedComplete": true,
+      "oracleVerdict": "passed",
+      "oraclePassed": 10,
+      "oracleTotal": 10,
+      "failedGroups": [],
+      "seconds": 118.65,
+      "blocked": null,
+      "phase": null,
+      "status": null,
+      "calls": 1,
+      "tokens": {
+        "input_tokens": 185304,
+        "cached_input_tokens": 172800,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5284,
+        "reasoning_output_tokens": 620
+      },
+      "completeUsage": true,
+      "apiEquivalentUsd": 0.30744,
+      "actualBilledUsd": null,
+      "scopeViolations": [],
+      "overBudget": false,
+      "productFilesChanged": 2,
+      "productFiles": [
+        {
+          "file": "db.py",
+          "baselineHash": "120e87d1724b72798127ac06e52a86ab4949adf9baee7a87fab8654c4927617c",
+          "finalHash": "ee778f9e21f70a99dccf1ec55c7911835728f79f059e0deda57859dc8cb47a19",
+          "changed": true
+        },
+        {
+          "file": "service.py",
+          "baselineHash": "df7141151938104a1ea0ca3d65b5f089d0ac117758c113a5f1a05ae8bd05423e",
+          "finalHash": "5a8d5b56d426034db7aa2ac966051e7178f8bb865bff2b378d6ecd095c64fbed",
+          "changed": true
+        }
+      ],
+      "stopReason": null
+    },
+    {
+      "task": "ui",
+      "configuration": "teimmo",
+      "repetition": 2,
+      "sourceHash": "7c7464dfc715b2407886fa81dbe966d1640bc75cae31581aa67b0802277b3d2c",
+      "accepted": false,
+      "claimedComplete": false,
+      "oracleVerdict": "failed",
+      "oraclePassed": 1,
+      "oracleTotal": 10,
+      "failedGroups": [
+        "escaping",
+        "utc-validation",
+        "host-timezone",
+        "render-ownership",
+        "render-injection",
+        "authorization-before-io",
+        "immutable-success",
+        "concurrent-coalescing",
+        "isolated-contexts"
+      ],
+      "seconds": 295.292,
+      "blocked": "agent-execution",
+      "phase": "tasks",
+      "status": "RUNNING",
+      "calls": 4,
+      "tokens": {
+        "input_tokens": 66818,
+        "cached_input_tokens": 47232,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8174,
+        "reasoning_output_tokens": 618
+      },
+      "completeUsage": false,
+      "apiEquivalentUsd": 0.366766,
+      "actualBilledUsd": null,
+      "scopeViolations": [],
+      "overBudget": false,
+      "productFilesChanged": 0,
+      "productFiles": [
+        {
+          "file": "src/format.mjs",
+          "baselineHash": "4c394a605ad341975ed32220a87edad15e186035d8e510e0ab365c8e80c8038a",
+          "finalHash": "4c394a605ad341975ed32220a87edad15e186035d8e510e0ab365c8e80c8038a",
+          "changed": false
+        },
+        {
+          "file": "src/render.mjs",
+          "baselineHash": "f1b21fff729dc467f27417e412182a2b5c754693593472f0654a79fe4a9fc55c",
+          "finalHash": "f1b21fff729dc467f27417e412182a2b5c754693593472f0654a79fe4a9fc55c",
+          "changed": false
+        },
+        {
+          "file": "src/actions.mjs",
+          "baselineHash": "a206c1d0fdcec7fae910d352c88a4af14785553fce83a67312faa3b0cf55571c",
+          "finalHash": "a206c1d0fdcec7fae910d352c88a4af14785553fce83a67312faa3b0cf55571c",
+          "changed": false
+        }
+      ],
+      "stopReason": "wall-deadline"
+    },
+    {
+      "task": "ui",
+      "configuration": "native",
+      "repetition": 2,
+      "sourceHash": "7c7464dfc715b2407886fa81dbe966d1640bc75cae31581aa67b0802277b3d2c",
+      "accepted": true,
+      "claimedComplete": true,
+      "oracleVerdict": "passed",
+      "oraclePassed": 10,
+      "oracleTotal": 10,
+      "failedGroups": [],
+      "seconds": 105.973,
+      "blocked": null,
+      "phase": null,
+      "status": null,
+      "calls": 1,
+      "tokens": {
+        "input_tokens": 104292,
+        "cached_input_tokens": 96000,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4783,
+        "reasoning_output_tokens": 341
+      },
+      "completeUsage": true,
+      "apiEquivalentUsd": 0.23295,
+      "actualBilledUsd": null,
+      "scopeViolations": [],
+      "overBudget": false,
+      "productFilesChanged": 3,
+      "productFiles": [
+        {
+          "file": "src/format.mjs",
+          "baselineHash": "4c394a605ad341975ed32220a87edad15e186035d8e510e0ab365c8e80c8038a",
+          "finalHash": "f05ea165e76d3feca7a964faafa78b381eb67db4fcf61cf92629977d13de99a1",
+          "changed": true
+        },
+        {
+          "file": "src/render.mjs",
+          "baselineHash": "f1b21fff729dc467f27417e412182a2b5c754693593472f0654a79fe4a9fc55c",
+          "finalHash": "290766ea8a351af9db775068887e2db27804c05ce158aef983ffb78ab68b50ec",
+          "changed": true
+        },
+        {
+          "file": "src/actions.mjs",
+          "baselineHash": "a206c1d0fdcec7fae910d352c88a4af14785553fce83a67312faa3b0cf55571c",
+          "finalHash": "422c043ce9e8d3d64e2070fd53291768e410188419cd8ae216b261e4ea26a865",
+          "changed": true
+        }
+      ],
+      "stopReason": null
+    }
+  ],
+  "planningOnlyTeimmoTrials": 6,
+  "frozenIntegrity": true,
+  "sameSourceEveryPair": true,
+  "operatorRescuesDuringPrimary": 0,
+  "actualBilledUsd": null,
+  "userPause": {
+    "pausedAt": "2026-12-10T06:34:18.018Z",
+    "resumedAt": "2026-12-10T06:36:53.514Z",
+    "completedResultsPreserved": 6,
+    "restartedIncompleteTrial": "booking / repetition 2 / teimmo",
+    "reason": "Explicit user pause/resume; interrupted attempt retained and excluded from agent failure rate",
+    "excludedInterruptedUsage": [
+      {
+        "trial": "booking-1-teimmo",
+        "phase": "design",
+        "classification": "user-paused-not-agent-failure",
+        "completedCliTurns": 2,
+        "incompleteCalls": 1,
+        "tokens": {
+          "input_tokens": 50521,
+          "cached_input_tokens": 35072,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6204,
+          "reasoning_output_tokens": 513
+        },
+        "knownApiEquivalentUsd": 0.280901,
+        "complete": false
+      }
+    ]
+  },
+  "excludedSetup": {
+    "qualification": {
+      "modelCalls": 1,
+      "tokens": {
+        "input_tokens": 75756,
+        "cached_input_tokens": 67840,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 297,
+        "reasoning_output_tokens": 0
+      },
+      "apiEquivalentUsd": 0.08241
+    },
+    "calibration": {
+      "completedTrials": 4,
+      "stoppedForInvalidEvaluatorPlan": true,
+      "completedCliTurns": 6,
+      "incompleteCalls": 1,
+      "tokens": {
+        "input_tokens": 549258,
+        "cached_input_tokens": 487040,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16694,
+        "reasoning_output_tokens": 3037
+      },
+      "knownApiEquivalentUsd": 1.05543,
+      "complete": false
+    }
+  },
+  "limits": [
+    "Three evaluator-designed brownfield workloads repeated twice; not independent customer projects or a statistical population estimate.",
+    "TeImMo performs its full ordinary planning and delivery workflow; the native agent chooses its own workflow from exactly the same requirements and source. No evaluator-authored harness plan or test bindings are injected.",
+    "An earlier calibration using an incomplete imported plan was stopped, retained separately and excluded from the primary comparison; its usage is reported separately.",
+    "Same wall-clock and reference-cost eligibility limits; CLI invocations are not API request counts, and actual consumed tokens were allowed to differ.",
+    "Actual ChatGPT subscription billing is not observable; API-equivalent money is a reference estimate, not an invoice.",
+    "No human rescue or replacement of failed measured v2 trials. Natural caching retained; order reversed in repetition 2.",
+    "An explicit user pause interrupted one incomplete repetition-2 trial. It was restarted fresh after resume, with the interrupted cost retained separately. Completed results were not changed."
+  ],
+  "rawEvidenceLocal": ".cache/live-benchmark-20261210-v2",
+  "calibrationEvidenceLocal": ".cache/live-benchmark-20261210",
+  "measurementAudit": {
+    "status": "PASS",
+    "trialCount": 12,
+    "uniquePairedCases": 6,
+    "originalCompletedResultsPreserved": 6,
+    "oracleGroupsPerTrial": 10,
+    "sameSourceAndOraclePerTask": true,
+    "frozenManifestUnchanged": true,
+    "resumeCoordinatorUnchanged": true,
+    "independentArithmetic": "Python statistics and direct usage calculation match JavaScript analysis",
+    "scopeViolations": 0,
+    "eligibilityBudgetViolations": 0,
+    "actualBilledUsd": null
+  },
+  "overallExperimentKnownApiEquivalentUsd": 6.366074,
+  "overallExperimentCostComplete": false,
+  "localValidation": {
+    "controllerRegression": {
+      "passed": 148,
+      "failed": 0,
+      "skipped": 0
+    },
+    "releaseSource": "PASS",
+    "dashboardOracleGroups": 10,
+    "packageSmoke": "PASS",
+    "liveModelCallsDuringValidation": 0
+  }
+}

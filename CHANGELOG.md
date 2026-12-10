@@ -2,6 +2,9 @@
 
 ## 0.8.0 — development, unpublished
 
+- Add opt-in Codex reasoning/JSON usage controls and subagent disabling for controlled model comparisons, preserving existing default invocation behavior.
+- Report the 12-trial live-model pilot, including the negative delivery result within a five-minute budget, partial usage costs, calibration exclusions and explicit pause/resume history. See [measured results](docs/BENCHMARK-PILOT-20261210.vi.md).
+
 - Reject changes to established business identity/content before saving model or CLI proposals; provide read-only domain diffs and explicit reasoned reconciliation receipts.
 - Rank context using task imports, failure queries and source ranges; keep omitted/scoped instruction status visible.
 - Consistently omit project credential/configuration files from context, native snapshots and benchmark source copies, including .npmrc/.netrc and private-key filenames.
