@@ -9,7 +9,7 @@ export function domainTemplate() {
 export function domainProposals(stage,response,root=null){
  assert(!response.files.some(file=>file.path.toLowerCase()==='harness-spec/domain.json'),'Use validated top-level domain field for business records');
  if(response.domain===undefined)return response.files;
- assert(['discussion','requirements','design','tasks','analysis'].includes(stage),'Domain updates belong to planning only; reopen planning for business changes');
+ assert(['discussion','requirements','design','tasks','analysis','planning'].includes(stage),'Domain updates belong to planning only; reopen planning for business changes');
  validateDomain(response.domain);
  if(root){const file=path.join(root,'harness-spec/domain.json');if(fs.existsSync(file))assertDomainContinuity(readJson(file),response.domain);}
  return [...response.files,{path:'harness-spec/domain.json',content:JSON.stringify(response.domain,null,2)}];

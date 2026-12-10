@@ -184,6 +184,7 @@ Nếu đã cài global bằng `npm i -g teimmo`, dùng `teimmo setup`. Nếu cà
 - [Hướng dẫn sử dụng chi tiết](https://github.com/VinhTimoon/TeImMo/blob/main/docs/USER-GUIDE.vi.md): routing, ngân sách, native mode, recovery và thay đổi yêu cầu.
 - [Nghiên cứu, so sánh và bằng chứng](https://github.com/VinhTimoon/TeImMo/blob/main/docs/RESEARCH.md): toàn bộ phần nghiên cứu tách khỏi README này.
 - [Nâng cấp trên nhánh phát triển](https://github.com/VinhTimoon/TeImMo/blob/dev/docs/INTELLIGENCE.vi.md): bảo toàn nghiệp vụ, truy xuất context, chẩn đoán repair, profile rủi ro, feedback và benchmark độc lập. Chưa có benchmark model chứng minh ưu thế định lượng.
+- [Planning gọn cho thay đổi nhỏ](https://github.com/VinhTimoon/TeImMo/blob/dev/docs/SMALL-CHANGE.vi.md): `plan-small` cho yêu cầu có AC và phạm vi file rõ, giữ các gate kiểm chứng.
 - [Kiểm thử onboarding live](https://github.com/VinhTimoon/TeImMo/blob/main/docs/ONBOARDING-LIVE.vi.md): kết quả Codex, Hydrogen, quyền host và những điểm chưa qualify.
 - [Đóng góp](https://github.com/VinhTimoon/TeImMo/blob/main/CONTRIBUTING.md) · [Bảo mật](https://github.com/VinhTimoon/TeImMo/blob/main/SECURITY.md) · [Changelog](https://github.com/VinhTimoon/TeImMo/blob/main/CHANGELOG.md).
 

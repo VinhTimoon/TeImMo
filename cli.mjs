@@ -18,6 +18,7 @@ import {obligations,inheritedChecks,checkObligations,carryObligations,retireObli
 import {activeRegressionChecks,carryableChecks,validateRegressionSupersessions,supersedeRegression,deriveRegressionCommand} from './regression-supersession.mjs';
 import {reopenPlan,recoverReplan,planReviewContext} from './replan.mjs';
 import {workspaceGuide} from './workspace-layout.mjs';
+import {smallRequest,smallPlanInstruction,materializeSmallPlan} from './small-plan.mjs';
 
 const root = process.cwd();
 const home = path.join(root, '.harness');
@@ -52,6 +53,7 @@ instructions.repair += ' Each regressionTests item also needs evidence with its 
 instructions.repair += ' Added tests must assert confirmed observable requirements, not introduce new platform exclusions or require a particular implementation API. If requirements conflict, request replan with the conflicting criteria instead of freezing a new policy in a regression test.';
 for(const key of Object.keys(instructions))instructions[key]+=' If essential source is missing/partial, return files:[] and contextRequests:[{path:"relative/file",startLine:1,count:120}] instead of guessing. At most 3 ranges per request.';
 for(const stage of ['discussion','requirements','design','tasks','analysis'])instructions[stage]+=' When harness-spec/domain.json is supplied, return its COMPLETE updated object in top-level domain (not files). Preserve version1 and stable IDs. Fields: purpose; actors[{id,description}]; scope{in:[],out:[]}; terms[{term,meaning}]; facts/decisions/rules use statement and source pointing to actual conversation; decisions status proposed|confirmed, rules actors:[actor IDs]; questions[{id,question,blocking,resolution,source}]; cases[{id,rules:[rule IDs],kinds:[dimension IDs],given,when,then,criteria:[AC IDs],checks:[check IDs]}]; dimensions[{id,status:unreviewed|covered|na,rationale}]. Dimensions happy,error,boundary,permission,state,concurrency,retry,integration,data,performance,compatibility must all be examined proportionally. Do not invent a user answer: unresolved questions retain empty resolution/source; proposed decisions remain proposed. Record confirmed facts from conversation. Unknowns should stop discovery for questions, not be marked na. Case mappings may be empty during discussion; tasks must bind each case in checks.json evidence.tests cases/criteria, analysis maps domain cases to the actual generated AC/check IDs. This domain field is the only exception to the stage file list; implementation/review may never return it.';
+instructions.planning=smallPlanInstruction+' If essential source is partial, return files:[] and contextRequests:[{path,startLine,count}] instead of guessing (at most three ranges).';
 class PauseRequested extends Error {}
 class BudgetReached extends Error {}
 let runStarted=Date.now(),runCalls=0;
@@ -147,9 +149,16 @@ function event(state, stage, status, detail = '', route = state) {
   console.log(stage + ' ' + status + ' ' + detail);
 }
 function context(state, stage) {
+  if(stage==='planning'){
+    const domainFile=path.join(spec,'domain.json');
+    const source=buildContext(root,{focus:state.smallPlan.files,budget:90000,focusChunk:60000});
+    write(path.join(home,'context-manifest.json'),JSON.stringify(source.manifest,null,2));
+    return 'EXPLICIT SMALL CHANGE\n'+JSON.stringify(state.smallPlan)+'\nEXISTING DOMAIN\n'+(fs.existsSync(domainFile)?fs.readFileSync(domainFile,'utf8'):'none')+'\n'+source.text;
+  }
   const pieces = [];
   for (const name of fs.readdirSync(spec).sort()) {
     if (name === 'questions.json') continue;
+    if(state.smallPlan&&['WORKSPACE.md','conversation.md','brief.md'].includes(name))continue;
     const full = path.join(spec, name);
     if (fs.statSync(full).isFile()) pieces.push('FILE harness-spec/' + name + '\n' + fs.readFileSync(full, 'utf8'));
   }
@@ -226,13 +235,13 @@ async function ask(state, stage) {
     try {
       call = await invoke(root, route, prompt, cfg, id,native);
       assert(before === snapshot(root), 'Source changed while the agent was running. Proposal mode requires a stable workspace; inspect concurrent edits and tool activity before retrying.');
-      const response = call.response;
+      let response = call.response;
       if(response.contextRequests?.length){
         assert(Array.isArray(response.contextRequests)&&response.contextRequests.length<=3,'At most 3 context requests');
         assert(response.files.length===0,'Context request cannot also propose writes');
         correction+='\nREQUESTED SOURCE RANGES\n'+JSON.stringify(response.contextRequests.map(r=>{
           if(currentTask(state)?.files.includes(r.path)&&!fs.existsSync(relativeFile(root,r.path)))return {path:r.path,status:'not-created',instruction:'Approved new file: create it from the specification; no existing source to read.'};
-          return readSource(root,r.path,r.startLine||1,r.count||120,{allowAbsent:['discussion','requirements','design','tasks','analysis'].includes(stage)});
+          return readSource(root,r.path,r.startLine||1,r.count||120,{allowAbsent:['discussion','requirements','design','tasks','analysis','planning'].includes(stage)});
         }));
         assert(correction.length<100000,'Requested context too large');
         state.contextCarry={stage,taskId:currentTask(state)?.id||null,sourceHash:before,text:correction};
@@ -240,6 +249,15 @@ async function ask(state, stage) {
         event(state,stage,'CONTEXT_LOADED',response.contextRequests.map(r=>r.path).join(', '),route);continue;
       }
       if (stage === 'discussion') assert(Array.isArray(response.questions) && typeof response.ready === 'boolean', 'Discussion requires questions and ready');
+      if(stage==='planning'){
+        assert(typeof response.ready==='boolean'&&Array.isArray(response.questions)&&typeof response.approved==='boolean'&&Array.isArray(response.findings),'Small planner must report readiness, questions and findings');
+        if(!response.ready||response.questions.length||!response.approved||response.findings.length){
+          assert(response.files.length===0,'Unresolved small planning cannot apply artifacts');
+          state.metrics.agentMs+=Date.now()-started;state.lastResponse=call.answer;delete state.contextCarry;
+          event(state,stage,'RECORDED',response.summary+' | '+call.answer,route);return response;
+        }
+        response=materializeSmallPlan(root,state.smallPlan,response);
+      }
       if (stage === 'analysis' || stage.startsWith('review-')) assert(typeof response.approved === 'boolean' && Array.isArray(response.findings), 'Review requires approved and findings');
       const additions = [];
       assert(response.regressionTests === undefined || Array.isArray(response.regressionTests), 'regressionTests must be an array');
@@ -306,6 +324,7 @@ function approved(state) {
   checkObligations(root);
   const plan = analyze(root);
   const business=inspectDomain(root,plan,state.domainRequired);
+  if(state.smallPlan)assertSmallScope(state,plan);
   assert(business.ready,'Business coverage blocked: '+business.gaps.join('; '));
   assert(state.contractHash === contractDigest(root) && state.testsHash === testDigest(root, [...plan.checks,...inheritedChecks(root)]),
     'Approved specification or tests changed. Replan and approve the revised contract.');
@@ -314,8 +333,22 @@ function approved(state) {
   validateRegressionSupersessions(state);
   return plan;
 }
+function assertSmallScope(state,plan){
+  assert(plan.trace.tasks.length===1&&plan.trace.tasks[0].files.length===state.smallPlan.files.length&&plan.trace.tasks[0].files.every(f=>state.smallPlan.files.includes(f)),'Small plan exceeded the explicit file scope');
+  assert(plan.trace.criteria.length===state.smallPlan.criteria.length&&plan.trace.criteria.every(ac=>state.smallPlan.criteria.includes(ac)),'Small plan changed the original acceptance criteria');
+}
 async function run(state) {
   const cfg = config();
+  if(state.phase==='planning'){
+    const response=await ask(state,'planning');
+    if(!response.ready||response.questions.length||!response.approved||response.findings.length){
+      state.findings=response.findings;write(path.join(spec,'questions.json'),JSON.stringify(response.questions,null,2));
+      event(state,'planning',response.questions.length?'WAITING_INPUT':'NEEDS_REPLAN',JSON.stringify({questions:response.questions,findings:response.findings}));return;
+    }
+    const plan=analyze(root);assertSmallScope(state,plan);
+    const business=inspectDomain(root,plan,true);assert(business.ready,'Business coverage blocked: '+business.gaps.join('; '));
+    state.coverage=plan.coverage;state.taskOrder=plan.order;state.findings=[];state.phase='approval';save(state);
+  }
   if (state.phase === 'discussion') {
     const response = await ask(state, 'discussion');
     if (response.questions.length || !response.ready) {
@@ -435,15 +468,20 @@ async function run(state) {
       state.phase=currentTask(state)?'implementation':'verification';
       event(state,'task','ACCEPTED',task.id);
       if(currentTask(state)){state.phase='implementation';state.noProgress=0;delete state.repairProgress;save(state);continue;}
+      const reviewedSnapshot={source:state.verifiedHash,environment:state.verifiedEnvironmentHash,checks:state.checks.map(c=>c.id).sort().join('\n')};
       const finalVerification=await verify(state);
       if(finalVerification==='FAIL'){state.phase='repair';event(state,'integration','FAIL','Integrated checks failed; repairing with all accepted task evidence.');continue;}
       if(finalVerification!=='PASS'){state.phase='verification';event(state,'integration','BLOCKED','Integrated check execution/evidence unavailable.');return;}
+      // The only task's two reviews already cover this exact full check set and snapshot.
+      const reuseSmallReviews=state.smallPlan&&state.taskRuns.length===1&&state.verifiedHash===reviewedSnapshot.source&&state.verifiedEnvironmentHash===reviewedSnapshot.environment&&state.checks.map(c=>c.id).sort().join('\n')===reviewedSnapshot.checks&&state.checks.every(c=>c.code===0&&c.evidence.valid);
       let integrationRejected=false;
       for(const review of ['review-spec','review-quality']){
+        if(reuseSmallReviews)continue;
         state.phase=review;save(state);
         const response=await ask(state,review);
         if(!response.approved||response.findings.length){state.findings=response.findings;state.phase='repair';event(state,'integration','FAIL',JSON.stringify(response.findings));integrationRejected=true;break;}
       }
+      if(reuseSmallReviews)event(state,'integration','REVIEWS_REUSED','Both fresh reviews cover the same source/environment and identical full check set; integration was executed again.');
       if(integrationRejected)continue;
       state.phase='complete';
     }
@@ -537,6 +575,7 @@ const help = [
   'teimmo skills install | context | domain template|init|save <json-file>|check',
   'teimmo source <path> [start-line] [count] | context-manifest [focus-path...]',
   'teimmo search <query> | profile auto|quick|standard|deep (planning only)',
+  'teimmo plan-small <json-file> (explicit request with AC IDs and 1..5 existing product files)',
   'teimmo domain diff <candidate> | reconcile <candidate> <authorized impact reason>',
   'teimmo feedback [add <episode-id> <note> | export] (local curated evaluation candidates)',
   'teimmo obligations [retire <id> <impact reason>]',
@@ -684,12 +723,19 @@ async function main() {
       console.log(JSON.stringify({ready:true,created,domain,skills,ideaApplied:created&&Boolean(args.join(' ').trim()),next:{codex:'$teimmo-brainstorm',antigravity:'/teimmo-brainstorm'},note:'Open this project in your agent; reload skills or start a new chat. No model was called and no plan was approved.'},null,2));return;
     }
     state = readJson(stateFile);
+    if(command==='plan-small'){
+      assert(['discussion','planning'].includes(state.phase)&&!state.contractHash,'Use small planning only before approval; reopen planning for a frozen change');
+      assert(args.length===1,'Use plan-small <json-file>');
+      const request=smallRequest(root,readJson(path.resolve(args[0])));
+      state.smallPlan=request;state.phase='planning';state.domainRequired=true;
+      event(state,'planning','PREPARED','One bounded planning invocation; approval and runtime verification remain mandatory');return;
+    }
     if(command==='feedback'){
       assert(args[0]==='add'&&args[1],'Use feedback add <episode-id> <note>');
       console.log(JSON.stringify(addFeedback(root,args[1],args.slice(2).join(' ')),null,2));return;
     }
     if(command==='profile'){
-      assert(['discussion','requirements','design','tasks','analysis','approval'].includes(state.phase),'Change workflow profile only during planning');
+      assert(['discussion','requirements','design','tasks','analysis','approval','planning'].includes(state.phase),'Change workflow profile only during planning');
       assert(args.length===1&&profileNames.includes(args[0]),'Use profile auto|quick|standard|deep');
       const cfg=config();cfg.profile=args[0];write(path.join(home,'config.json'),JSON.stringify(cfg,null,2));
       console.log(JSON.stringify(profileFor(),null,2));return;
@@ -716,7 +762,7 @@ async function main() {
         const result=inspectDomain(root,plan,state.domainRequired);console.log(JSON.stringify(result,null,2));
         if(!result.ready)process.exitCode=1;return;
       }
-      assert(['discussion','requirements','design','tasks','analysis','approval'].includes(state.phase),'Business contract frozen; reopen planning before changing it');
+      assert(['discussion','requirements','design','tasks','analysis','approval','planning'].includes(state.phase),'Business contract frozen; reopen planning before changing it');
       if(args[0]==='init') {
         assert(!fs.existsSync(filename),'Domain record already exists; read context before editing');
         write(filename,JSON.stringify(domainTemplate(),null,2));
@@ -772,6 +818,7 @@ async function main() {
         save(state);report(state);return;
       }
       state.phase = 'discussion'; state.contractHash = null; state.testsHash = null;
+      delete state.smallPlan;
       state.taskRuns=null;state.approvalReceipt=null;state.verifiedHash=null;
       event(state, 'plan', 'REOPENED'); return;
     }
@@ -787,6 +834,7 @@ async function main() {
     if (command === 'approve') {
       assert(state.phase === 'approval', 'Plan must reach approval first');
       const plan = analyze(root);
+      if(state.smallPlan)assertSmallScope(state,plan);
       const business=inspectDomain(root,plan,state.domainRequired);
       assert(business.ready,'Business coverage blocked: '+business.gaps.join('; '));
       state.contractHash = contractDigest(root);
@@ -794,7 +842,7 @@ async function main() {
       state.testsHash = testDigest(root, [...plan.checks,...inheritedChecks(root)]);
       state.approvalReceipt={version:1,at:new Date().toISOString(),contractHash:state.contractHash,testsHash:state.testsHash,mechanism:'explicit-cli-action',identityVerified:false};
       state.workflowProfile=profileFor();
-      if(config().executionMode==='tasks'){
+      if(config().executionMode==='tasks'||state.smallPlan){
         assert(plan.trace.tasks.every(t=>t.files?.length&&t.checks?.length),'Task execution needs files and checks for every task');
         state.taskRuns=plan.order.map(id=>({...plan.trace.tasks.find(t=>t.id===id),status:'pending'}));
       } else state.taskRuns=null;

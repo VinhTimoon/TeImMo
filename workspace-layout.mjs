@@ -1,4 +1,4 @@
-const callStages=['review-spec','review-quality','implementation','requirements','discussion','verification','analysis','repair','design','tasks'];
+const callStages=['review-spec','review-quality','implementation','requirements','discussion','verification','analysis','repair','design','tasks','planning'];
 export function callGroup(id){return callStages.find(stage=>id.startsWith(stage+'-'))||'other';}
 export const workspaceGuide=`# TeImMo workspace map
 

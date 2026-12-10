@@ -23,6 +23,7 @@
     "NOTICE",
     "domain.mjs",
     "intelligence.mjs",
+    "small-plan.mjs",
     "skillpack.mjs",
     "evidence.mjs",
     "context.mjs",

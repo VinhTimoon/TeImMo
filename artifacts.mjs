@@ -161,7 +161,8 @@ export function applyFiles(root, stage, files, frozen = []) {
     requirements: ['harness-spec/requirements.md'],
     design: ['harness-spec/design.md'],
     tasks: ['harness-spec/tasks.md', 'harness-spec/checks.json'],
-    analysis: ['harness-spec/traceability.json', 'harness-spec/analysis.md']
+    analysis: ['harness-spec/traceability.json', 'harness-spec/analysis.md'],
+    planning: ['harness-spec/brief.md','harness-spec/requirements.md','harness-spec/design.md','harness-spec/tasks.md','harness-spec/checks.json','harness-spec/traceability.json','harness-spec/analysis.md']
   };
   for (const name of required[stage] || []) assert(files.some(file => file.path === name), 'Missing proposed artifact: ' + name);
   const seen = new Set();
@@ -184,7 +185,9 @@ export function applyFiles(root, stage, files, frozen = []) {
     if (['implementation', 'repair'].includes(stage)) {
       assert(!folded.startsWith('harness-spec/') && !frozen.some(item => item.toLowerCase() === folded), 'Frozen acceptance contract');
     }
-    if (stage === 'tasks') {
+    if (stage === 'tasks'||stage==='planning') {
+      if(stage==='planning')assert(required.planning.includes(name)||name==='harness-spec/domain.json'||name.startsWith('tests/')||name.startsWith('acceptance/'),'Small planning may create only contract and acceptance files');
+      else
       assert(name === 'harness-spec/tasks.md' || name === 'harness-spec/checks.json' || name==='harness-spec/domain.json' ||
         name.startsWith('tests/') || name.startsWith('acceptance/'), 'Planning may create only tasks, checks and acceptance test files');
       if (!name.startsWith('harness-spec/')) assert(!fs.existsSync(destination)||fs.readFileSync(destination,'utf8')===file.content, 'Use a new acceptance test file; preserve existing tests');
