@@ -3,7 +3,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {assert,digest,inventory,relativeFile} from './artifacts.mjs';
 
-const omitted = name => name.split('/').some(p=>['.git','.harness','node_modules','.cache','.codex','.aws','.ssh'].includes(p.toLowerCase())) || /(^|\/)\.env(?:\.|$)|\.(pem|key|p12|pfx)$|(^|\/)id_(rsa|ed25519)$/i.test(name);
+const omitted = name => name.split('/').some(p=>['.git','.harness','node_modules','.cache','.codex','.aws','.ssh'].includes(p.toLowerCase())) || /(^|\/)\.env(?:\.|$)|(^|\/)(\.npmrc|\.netrc)$|\.(pem|key|p12|pfx)$|(^|\/)id_(rsa|ed25519|ecdsa|dsa)$/i.test(name);
 const fingerprint = file => {const s=fs.lstatSync(file);assert(s.isFile(),'Native workspace requires ordinary files');return digest(fs.readFileSync(file))+':'+(s.mode&0o111);};
 
 // An independent snapshot, never a checkout/reset/commit in the user's repository.

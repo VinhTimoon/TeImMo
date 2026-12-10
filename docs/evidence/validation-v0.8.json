@@ -1,0 +1,40 @@
+{
+  "version": "0.8.0",
+  "date": "2026-12-10",
+  "timezone": "Asia/Saigon",
+  "scope": "Local engineering acceptance of continuity, retrieval, progress, profiles, curated feedback and independent evaluation infrastructure",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.18.0",
+    "fullSuiteExecution": "Outside restricted task sandbox; Windows taskkill permissions required",
+    "packageCache": "Writable temporary npm cache; offline local artifact install"
+  },
+  "regression": {"passed": 147, "failed": 0, "skipped": 0},
+  "newIntelligenceTests": {"passed": 16, "includedInRegression": true},
+  "releaseSourceChecks": "PASS",
+  "dashboardOracle": {"passedGroups": 10, "freshnessMutations": 100},
+  "packageSmoke": {"status": "PASS", "acceptedTasks": 2, "skills": 8, "provider": "deterministic fixture"},
+  "benchmarkFixture": {
+    "repetitions": 2,
+    "goodAccepted": 2,
+    "badAccepted": 0,
+    "falseClaimsDetected": 2,
+    "blockedTrialsRetained": 2,
+    "oracleUnavailableClassifiedSeparately": true,
+    "liveProviderPerformanceMeasured": false
+  },
+  "newLiveModelCalls": 0,
+  "tokens": null,
+  "cost": null,
+  "humanMinutes": null,
+  "npmPublished": false,
+  "globalInstalled": false,
+  "remoteCI": "Verify the exact committed head separately before merge",
+  "limitations": [
+    "No 12-workload comparative live-model benchmark has been run",
+    "Content continuity checks do not prove arbitrary semantic equivalence or citation authenticity",
+    "Static dependency hints are not a complete reference graph",
+    "Oracle separation needs a real host sandbox for hostile agents",
+    "Curated feedback produces proposed eval cases, not automatically trusted oracles"
+  ]
+}

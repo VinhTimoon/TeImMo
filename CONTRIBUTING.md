@@ -16,4 +16,6 @@ The default tests use deterministic adapters and need no provider login. Live pr
 
 Keep changes focused. Reproduce bugs with behavioral assertions, preserve approved checks and include evidence for the changed behavior. A passing command alone does not prove business coverage. Document platform limits and distinguish fixture tests from live provider results. Do not remove failing assertions to obtain PASS.
 
+Develop improvements on `dev`. Merge into `main` through a reviewed pull request after required checks pass; do not publish npm merely because a branch is merged. For the context/business/progress improvements, run `npm run test:intelligence` and follow the [independent evaluation protocol](docs/INTELLIGENCE.vi.md). Keep hidden oracle files outside product snapshots and report raw success/failure counts, human interventions and unknown cost data honestly.
+
 Submit a pull request describing the problem, resulting behavior and checks run. Contributions are provided under [Apache-2.0](LICENSE); retain third-party notices. See [release procedure](docs/RELEASING.md) for packaging.

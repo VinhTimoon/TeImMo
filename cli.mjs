@@ -9,10 +9,11 @@ import { analyze, applyFiles, assert, contractDigest, digest, inventory, readJso
 import { agentCommand, invoke, ResponseProtocolError } from './runtime.mjs';
 export { agentCommand, execute } from './runtime.mjs';
 import { execute } from './runtime.mjs';
-import {domainTemplate,validateDomain,inspectDomain,domainProposals} from './domain.mjs';
+import {domainTemplate,validateDomain,inspectDomain,domainProposals,domainDelta,assertDomainContinuity,BusinessContinuityError} from './domain.mjs';
 import {installSkills,skillNames} from './skillpack.mjs';
 import {evidenceFor,environmentFingerprint,validateEvidence} from './evidence.mjs';
-import {buildContext,readSource} from './context.mjs';
+import {buildContext,readSource,searchSources} from './context.mjs';
+import {workflowProfile,profileNames,repairRoute,recordProgress,captureEpisode,readLearning,addFeedback,relevantLessons,evaluationCandidates} from './intelligence.mjs';
 import {obligations,inheritedChecks,checkObligations,carryObligations,retireObligation} from './obligations.mjs';
 import {activeRegressionChecks,carryableChecks,validateRegressionSupersessions,supersedeRegression,deriveRegressionCommand} from './regression-supersession.mjs';
 import {reopenPlan,recoverReplan,planReviewContext} from './replan.mjs';
@@ -82,7 +83,22 @@ function config() {
   assert(value.codexMode===undefined||['proposal','workspace'].includes(value.codexMode),'Unknown codexMode');
   assert(value.codexWindowsSandbox===undefined||['elevated','unelevated','mxc'].includes(value.codexWindowsSandbox),'Unknown codexWindowsSandbox');
   assert(value.evidenceInputs===undefined||Array.isArray(value.evidenceInputs)&&value.evidenceInputs.every(x=>typeof x==='string'),'evidenceInputs must be a path array');
+  assert(value.profile===undefined||profileNames.includes(value.profile),'Unknown workflow profile');
+  if(value.repairEscalation!==undefined){
+    assert(Array.isArray(value.repairEscalation)&&value.repairEscalation.length<=3,'repairEscalation must contain at most three explicit routes');
+    const thresholds=new Set();
+    for(const route of value.repairEscalation){
+      assert(route&&Number.isInteger(route.afterStalls)&&route.afterStalls>=1&&route.afterStalls<=3&&!thresholds.has(route.afterStalls),'Escalation requires unique afterStalls thresholds 1..3');thresholds.add(route.afterStalls);
+      assert(typeof route.agent==='string'&&(route.model===undefined||route.model===null||typeof route.model==='string'),'Invalid escalation route');
+      agentCommand(route.agent,route.model,'probe',value.adapters);
+    }
+  }
   return value;
+}
+function profileFor(){
+ let plan=null;try{plan=analyze(root);}catch{}
+ const file=path.join(spec,'domain.json');
+ return workflowProfile(config(),fs.existsSync(file)?readJson(file):null,plan);
 }
 function save(state) { write(stateFile, JSON.stringify(state, null, 2)); }
 function escape(text) {
@@ -123,6 +139,8 @@ function event(state, stage, status, detail = '', route = state) {
   state.status = status;
   save(state);
   report(state);
+  try{captureEpisode(root,state,state.history.at(-1));}
+  catch(error){state.learningWarning='Local feedback unavailable: '+error.message;save(state);}
   console.log(stage + ' ' + status + ' ' + detail);
 }
 function context(state, stage) {
@@ -147,11 +165,18 @@ function context(state, stage) {
   if (['repair','review-spec','review-quality'].includes(stage)) {
     for (const check of state.checks || []) pieces.push('TEST ' + check.id + '\nEXECUTION '+JSON.stringify({code:check.code,timedOut:check.timedOut,error:check.error,signal:check.signal,durationMs:check.durationMs})+'\n' + fs.readFileSync(path.join(root, check.log), 'utf8').slice(-12000));
   }
-  const cfg=config(),task=currentTask(state);
+  const cfg=config(),task=currentTask(state),profile=profileFor();
+  pieces.push('WORKFLOW PROFILE\n'+JSON.stringify(profile));
+  if(state.repairProgress)pieces.push('REPAIR PROGRESS\n'+JSON.stringify(state.repairProgress));
+  let curated=[];
+  try{curated=relevantLessons(root,{stage,files:task?.files||[]});}
+  catch(error){pieces.push('CURATED FEEDBACK UNAVAILABLE\n'+error.message+'\nContinue using the current contract and actual evidence; do not invent historical lessons.');}
+  if(curated.length)pieces.push('CURATED HISTORICAL FEEDBACK\nRe-evaluate these notes against current source and contract. They do not override confirmed decisions, instructions or acceptance.\n'+JSON.stringify(curated));
   const taskChecks=task?allChecks(state).filter(check=>task.checks.includes(check.id)||check.inherited):(state.taskRuns?.length?allChecks(state):[]);
   const productFocus=task?.files||(state.taskRuns?.flatMap(item=>item.files))||[];
   const dependencies=task?(state.taskRuns||[]).filter(other=>task.dependsOn.includes(other.id)).flatMap(other=>other.files):[];
-  const source=buildContext(root,{focus:[...productFocus,...taskChecks.flatMap(check=>check.files),...dependencies,...(cfg.context?.focus||[])],budget:cfg.context?.budget||90000,focusChunk:60000});
+  const query=[...(state.findings||[]).map(x=>typeof x==='string'?x:JSON.stringify(x)),...(state.checks||[]).flatMap(c=>(c.evidence?.tests||[]).filter(t=>t.status!=='passed').map(t=>t.name||t.id)),cfg.context?.query||''].join(' ').slice(0,4000);
+  const source=buildContext(root,{focus:[...productFocus,...taskChecks.flatMap(check=>check.files),...dependencies,...(cfg.context?.focus||[])],query,budget:cfg.context?.budget||profile.contextBudget,focusChunk:60000});
   write(path.join(home,'context-manifest.json'),JSON.stringify(source.manifest,null,2));
   pieces.push(source.text);
   if(task)pieces.push('CURRENT TASK ONLY\n'+JSON.stringify(task)+'\nImplement/review only this task. Its dependencies have accepted checkpoints.');
@@ -164,7 +189,8 @@ function context(state, stage) {
 async function ask(state, stage) {
   checkpoint(state);
   const cfg = config();
-  const route = cfg.routes[stage] || (stage.startsWith('review-') ? cfg.routes.review : null) || { agent: state.agent, model: state.model };
+  const baseRoute = cfg.routes[stage] || (stage.startsWith('review-') ? cfg.routes.review : null) || { agent: state.agent, model: state.model };
+  const route = stage==='repair'?repairRoute(cfg,state,baseRoute):baseRoute;
   const contract = ['implementation','repair'].includes(stage) ? analyze(root) : null;
   const frozen = [...(contract?.checks || []), ...(state.regressionChecks || []), ...inheritedChecks(root)].flatMap(check => check.files);
   const input = context(state, stage);
@@ -228,7 +254,7 @@ async function ask(state, stage) {
       const task=currentTask(state);
       const boundary=task?.files||(state.taskRuns?.flatMap(t=>t.files));
       if(boundary&&['implementation','repair'].includes(stage))for(const file of response.files)assert(boundary.includes(file.path)||additions.some(a=>a.files.includes(file.path)),'File outside approved task boundary: '+file.path);
-      const proposed=domainProposals(stage,response);
+      const proposed=domainProposals(stage,response,root);
       applyFiles(root, stage, proposed, frozen);
       if(response.domain!==undefined)state.domainRequired=true;
       if (additions.length) {
@@ -244,7 +270,7 @@ async function ask(state, stage) {
       return response;
     } catch (error) {
       state.metrics.agentMs += Date.now() - started;
-      if ((!call && !(error instanceof ResponseProtocolError)) || before !== snapshot(root)) throw error;
+      if (error instanceof BusinessContinuityError||(!call && !(error instanceof ResponseProtocolError)) || before !== snapshot(root)) throw error;
       event(state, stage, 'INVALID_RESPONSE', error.message, route);
       correction += '\nPrevious response rejected: ' + error.message + '. Correct the response and obey the allowed files for CURRENT STAGE.';
       if (attempt === 3) throw error;
@@ -280,6 +306,7 @@ function approved(state) {
   assert(business.ready,'Business coverage blocked: '+business.gaps.join('; '));
   assert(state.contractHash === contractDigest(root) && state.testsHash === testDigest(root, [...plan.checks,...inheritedChecks(root)]),
     'Approved specification or tests changed. Replan and approve the revised contract.');
+  assert(!state.workflowProfile||state.workflowProfile.effective===profileFor().effective,'Approved workflow profile changed. Replan and approve the revised review depth.');
   if (state.regressionChecks?.length) assert(state.regressionHash === testDigest(root, state.regressionChecks), 'Frozen regression tests changed');
   validateRegressionSupersessions(state);
   return plan;
@@ -357,7 +384,6 @@ async function run(state) {
     attempts++;
     enforceBudget(state);
     const task=currentTask(state);
-    const attemptSource = snapshot(root);
     if(task){assert(task.dependsOn.every(id=>state.taskRuns.find(t=>t.id===id)?.status==='accepted'),'Task dependency not accepted');task.status='running';save(state);}
     if (state.phase === 'implementation' || state.phase === 'repair') {
       await ask(state, state.phase);
@@ -370,8 +396,8 @@ async function run(state) {
       if (verdict === 'BLOCKED') { state.phase = 'verification'; save(state); return; }
       if (verdict === 'FAIL') {
         state.phase = 'repair';
-        state.noProgress = attemptSource === snapshot(root) ? (state.noProgress || 0) + 1 : 0;
-        if (state.noProgress >= 2) { event(state, 'loop', 'NO_PROGRESS', 'Repeated failure without source changes'); return; }
+        recordProgress(state,{taskId:task?.id||null,checks:state.checks,sourceHash:snapshot(root)});
+        if (state.noProgress >= 2) { event(state, 'loop', 'NO_PROGRESS', state.repairProgress.recommendation); return; }
         save(state);
         continue;
       }
@@ -394,8 +420,8 @@ async function run(state) {
       save(state);
     }
     if (rejected) {
-      state.noProgress = attemptSource === snapshot(root) ? (state.noProgress || 0) + 1 : 0;
-      if (state.noProgress >= 2) { event(state, 'loop', 'NO_PROGRESS', 'Repeated review rejection without source changes'); return; }
+      recordProgress(state,{taskId:task?.id||null,checks:state.checks,findings:state.findings,sourceHash:snapshot(root)});
+      if (state.noProgress >= 2) { event(state, 'loop', 'NO_PROGRESS', state.repairProgress.recommendation); return; }
       continue;
     }
     assert(state.phase === 'complete', 'Invalid execution checkpoint');
@@ -405,7 +431,7 @@ async function run(state) {
       // Persist task acceptance with the NEXT executable phase, never an interim complete phase.
       state.phase=currentTask(state)?'implementation':'verification';
       event(state,'task','ACCEPTED',task.id);
-      if(currentTask(state)){state.phase='implementation';state.noProgress=0;save(state);continue;}
+      if(currentTask(state)){state.phase='implementation';state.noProgress=0;delete state.repairProgress;save(state);continue;}
       const finalVerification=await verify(state);
       if(finalVerification==='FAIL'){state.phase='repair';event(state,'integration','FAIL','Integrated checks failed; repairing with all accepted task evidence.');continue;}
       if(finalVerification!=='PASS'){state.phase='verification';event(state,'integration','BLOCKED','Integrated check execution/evidence unavailable.');return;}
@@ -425,6 +451,7 @@ async function run(state) {
     state.environmentHash=environmentFingerprint(root,config());state.evidenceVersion=1;
     state.findings = [];
     state.noProgress = 0;
+    delete state.repairProgress;
     event(state, 'acceptance', 'PASS', 'All checks passed with specification and quality reviews');
     return;
   }
@@ -506,6 +533,9 @@ const help = [
   'sddh doctor [agent] (check executable availability; does not prove authentication)',
   'teimmo skills install | context | domain template|init|save <json-file>|check',
   'teimmo source <path> [start-line] [count] | context-manifest [focus-path...]',
+  'teimmo search <query> | profile auto|quick|standard|deep (planning only)',
+  'teimmo domain diff <candidate> | reconcile <candidate> <authorized impact reason>',
+  'teimmo feedback [add <episode-id> <note> | export] (local curated evaluation candidates)',
   'teimmo obligations [retire <id> <impact reason>]',
   'teimmo regressions supersede <old-id> <replacement-id> <reason> (frozen audit record)',
   'teimmo adopt-plan (validate an authored plan, then require agent analysis and approval)',
@@ -539,6 +569,15 @@ async function main() {
   if(command==='skills'&&args[0]!=='install'){console.log(skillNames.join('\n'));return;}
   if(command==='source'){console.log(JSON.stringify(readSource(root,args[0],Number(args[1]||1),Number(args[2]||120)),null,2));return;}
   if(command==='context-manifest'){console.log(JSON.stringify(buildContext(root,{focus:args}).manifest,null,2));return;}
+  if(command==='search'){console.log(JSON.stringify(searchSources(root,args.join(' ')),null,2));return;}
+  if(command==='domain'&&args[0]==='diff'){
+    assert(args[1],'Use domain diff <candidate>');
+    console.log(JSON.stringify(domainDelta(readJson(path.join(spec,'domain.json')),readJson(path.resolve(args[1]))),null,2));return;
+  }
+  if(command==='feedback'&&args[0]!=='add'){
+    assert(!args.length||args[0]==='export','Use feedback [add <episode-id> <note> | export]');
+    console.log(JSON.stringify(args[0]==='export'?evaluationCandidates(root):readLearning(root),null,2));return;
+  }
   if(command==='context') {
     const current=readJson(stateFile),domainFile=path.join(spec,'domain.json');
     let plan=null,planError=null;try{plan=analyze(root);}catch(error){planError=error.message;}
@@ -553,7 +592,7 @@ async function main() {
       catch{pendingBusinessDraft={path:'.harness/domain-candidate.json',validated:false,readable:false};}
     }
     const discovery={ideaRecorded:Boolean(domainRecord?.purpose?.trim()),conversationIsSetupPlaceholder:documents['conversation.md']?.trim()===discoveryPlaceholder.trim(),pendingBusinessDraft};
-    console.log(JSON.stringify({title:current.title,phase:current.phase,status:verdictOf(current),routing:routing(current),discovery,planError,domain:fs.existsSync(domainFile)?readJson(domainFile):null,business:inspectDomain(root,plan,current.domainRequired),documents,taskRuns:current.taskRuns||[],obligations:obligations(root),approvalReceipt:current.approvalReceipt||null,findings:current.findings||[],checks:current.checks||[],recentEvents:current.history.slice(-8),instruction:'Load before continuing a chat or switching agents. A missing/unresolved decision is not consent. Structural case coverage does not prove all business cases.'},null,2));
+    console.log(JSON.stringify({title:current.title,phase:current.phase,status:verdictOf(current),routing:routing(current),profile:profileFor(),repairProgress:current.repairProgress||null,discovery,planError,domain:fs.existsSync(domainFile)?readJson(domainFile):null,business:inspectDomain(root,plan,current.domainRequired),documents,taskRuns:current.taskRuns||[],obligations:obligations(root),approvalReceipt:current.approvalReceipt||null,findings:current.findings||[],checks:current.checks||[],recentEvents:current.history.slice(-8),instruction:'Load before continuing a chat or switching agents. A missing/unresolved decision is not consent. Structural case coverage does not prove all business cases.'},null,2));
     return;
   }
   if (command === 'doctor') {
@@ -629,7 +668,7 @@ async function main() {
       write(path.join(home, '.gitignore'), '*\n');
       write(path.join(spec, 'conversation.md'), idea?'# Idea\n\n'+idea+'\n':discoveryPlaceholder);
       write(path.join(spec,'WORKSPACE.md'),workspaceGuide);
-      write(path.join(home, 'config.json'), JSON.stringify({ maxAttempts: 5, agentTimeoutMs: 900000, repairTestTimeouts:true, stageFolders:true, maxCallsPerRun:30, maxRunMs:1800000, executionMode:'tasks', adapters: {}, routes: {} }, null, 2));
+      write(path.join(home, 'config.json'), JSON.stringify({ maxAttempts: 5, agentTimeoutMs: 900000, repairTestTimeouts:true, stageFolders:true, maxCallsPerRun:30, maxRunMs:1800000, executionMode:'tasks', profile:'auto', adapters: {}, routes: {} }, null, 2));
       state = { version: 3, title: idea||'Project discovery: '+path.basename(root), phase: 'discussion', status: 'NEW', agent: 'codex', model: null, history: [], metrics: { calls: 0, agentMs: 0 } };
       save(state); report(state);
       }else state=readJson(stateFile);
@@ -642,6 +681,16 @@ async function main() {
       console.log(JSON.stringify({ready:true,created,domain,skills,ideaApplied:created&&Boolean(args.join(' ').trim()),next:{codex:'$teimmo-brainstorm',antigravity:'/teimmo-brainstorm'},note:'Open this project in your agent; reload skills or start a new chat. No model was called and no plan was approved.'},null,2));return;
     }
     state = readJson(stateFile);
+    if(command==='feedback'){
+      assert(args[0]==='add'&&args[1],'Use feedback add <episode-id> <note>');
+      console.log(JSON.stringify(addFeedback(root,args[1],args.slice(2).join(' ')),null,2));return;
+    }
+    if(command==='profile'){
+      assert(['discussion','requirements','design','tasks','analysis','approval'].includes(state.phase),'Change workflow profile only during planning');
+      assert(args.length===1&&profileNames.includes(args[0]),'Use profile auto|quick|standard|deep');
+      const cfg=config();cfg.profile=args[0];write(path.join(home,'config.json'),JSON.stringify(cfg,null,2));
+      console.log(JSON.stringify(profileFor(),null,2));return;
+    }
     if(command==='regressions'){
       if(!args.length){console.log(JSON.stringify({checks:state.regressionChecks||[],supersessions:validateRegressionSupersessions(state)},null,2));return;}
       assert(args[0]==='supersede'&&args[1]&&args[2],'Use regressions supersede <old-id> <replacement-id> <reason>');
@@ -669,9 +718,19 @@ async function main() {
         assert(!fs.existsSync(filename),'Domain record already exists; read context before editing');
         write(filename,JSON.stringify(domainTemplate(),null,2));
       } else {
-        assert(args[0]==='save'&&args[1],'Use domain save <json-file>');
+        assert(['save','reconcile'].includes(args[0])&&args[1],'Use domain save <json-file> or domain reconcile <json-file> <authorized impact reason>');
         const text=fs.readFileSync(path.resolve(args[1]),'utf8');assert(text.length<100000,'Business record exceeds 100k characters');
-        write(filename,JSON.stringify(validateDomain(JSON.parse(text.replace(/^\uFEFF/,''))),null,2));
+        const candidate=validateDomain(JSON.parse(text.replace(/^\uFEFF/,''))),previous=fs.existsSync(filename)?readJson(filename):null;
+        let reconciliation=null;
+        if(args[0]==='reconcile'){
+          const reason=args.slice(2).join(' ').trim();assert(reason,'Reconciliation requires an explicit user-authorized impact reason');
+          const receipt={version:1,at:new Date().toISOString(),reason,changes:previous?domainDelta(previous,candidate):[],beforeHash:previous?digest(JSON.stringify(previous)):null,afterHash:digest(JSON.stringify(candidate)),mechanism:'explicit-cli-action',identityVerified:false};
+          const receiptPath='.harness/domain-reconciliations/'+randomUUID()+'.json';
+          write(relativeFile(root,receiptPath),JSON.stringify(receipt,null,2));
+          reconciliation={at:receipt.at,stage:'domain',status:'RECONCILED',detail:receiptPath+' | '+receipt.changes.length+' changes | '+reason};
+        }else if(previous)assertDomainContinuity(previous,candidate);
+        write(filename,JSON.stringify(candidate,null,2));
+        if(reconciliation)state.history.push(reconciliation);
       }
       state.domainRequired=true;event(state,'domain','RECORDED','Business record saved; run domain check for gaps');return;
     }
@@ -690,6 +749,7 @@ async function main() {
       } else Object.assign(state, route);
       // Routing updates retain the current execution verdict.
       state.noProgress=0; // An explicit strategy change grants a new bounded repair attempt.
+      delete state.repairProgress;
       state.history.push({ at: new Date().toISOString(), stage: 'routing', status: 'CHANGED', detail: command + ' ' + args.join(' '), ...route });
       save(state); report(state); return;
     }
@@ -730,6 +790,7 @@ async function main() {
       checkObligations(root);
       state.testsHash = testDigest(root, [...plan.checks,...inheritedChecks(root)]);
       state.approvalReceipt={version:1,at:new Date().toISOString(),contractHash:state.contractHash,testsHash:state.testsHash,mechanism:'explicit-cli-action',identityVerified:false};
+      state.workflowProfile=profileFor();
       if(config().executionMode==='tasks'){
         assert(plan.trace.tasks.every(t=>t.files?.length&&t.checks?.length),'Task execution needs files and checks for every task');
         state.taskRuns=plan.order.map(id=>({...plan.trace.tasks.find(t=>t.id===id),status:'pending'}));
