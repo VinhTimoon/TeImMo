@@ -82,6 +82,9 @@ function config() {
   assert(value.executionMode===undefined||['tasks','change'].includes(value.executionMode),'Unknown executionMode');
   assert(value.codexMode===undefined||['proposal','workspace'].includes(value.codexMode),'Unknown codexMode');
   assert(value.codexWindowsSandbox===undefined||['elevated','unelevated','mxc'].includes(value.codexWindowsSandbox),'Unknown codexWindowsSandbox');
+  assert(value.codexReasoningEffort===undefined||['none','low','medium','high','xhigh','max','ultra'].includes(value.codexReasoningEffort),'Unknown Codex reasoning effort');
+  assert(value.codexJsonEvents===undefined||typeof value.codexJsonEvents==='boolean','codexJsonEvents must be boolean');
+  assert(value.codexDisableSubagents===undefined||typeof value.codexDisableSubagents==='boolean','codexDisableSubagents must be boolean');
   assert(value.evidenceInputs===undefined||Array.isArray(value.evidenceInputs)&&value.evidenceInputs.every(x=>typeof x==='string'),'evidenceInputs must be a path array');
   assert(value.profile===undefined||profileNames.includes(value.profile),'Unknown workflow profile');
   if(value.repairEscalation!==undefined){

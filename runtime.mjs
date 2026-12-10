@@ -62,6 +62,9 @@ export function invocation(route, prompt, config, promptFile, answerFile) {
   } else if (route.agent === 'codex') {
     argv = agentCommand('codex', route.model, '-');
     argv.splice(argv.length - 1, 0, '--ignore-user-config', '-o', answerFile);
+    if(config.codexReasoningEffort)argv.splice(argv.length-1,0,'-c','model_reasoning_effort='+JSON.stringify(config.codexReasoningEffort));
+    if(config.codexJsonEvents)argv.splice(argv.length-1,0,'--json');
+    if(config.codexDisableSubagents)argv.splice(argv.length-1,0,'--disable','multi_agent');
     input = prompt;
   } else if (route.agent === 'antigravity') {
     argv = ['agy', '--input-format', 'stream-json', '--output-format', 'stream-json', '--disable-slash-commands',
@@ -147,7 +150,7 @@ export async function invoke(root, route, prompt, config, id, native = null) {
     }
     workspace=prepareWorkspace(root,path.join(root,'.harness','native',id,'workspace'),native.frozen);
     argv[argv.indexOf('--sandbox')+1]='workspace-write';
-    argv.splice(argv.length-1,0,'--json');
+    if(!argv.includes('--json'))argv.splice(argv.length-1,0,'--json');
     write(path.join(directory,id+'.workspace.json'),JSON.stringify({...workspace,baseline:undefined,inputFiles:Object.keys(workspace.baseline)},null,2));
   }
   const result = await execute(argv, config.agentTimeoutMs, path.join(directory, id + '.log'), workspace?.directory||root, input);
